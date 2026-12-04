@@ -7,21 +7,22 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic
 
 /-!
-# Main Asymptotic Theorems: Theorems 1–2, Remark 1, and Parameter Margins
+# Abstract Asymptotic Cost Assembly and Parameter Margins
 (Section 2: Theorems 1–2 & Remark 1; Section 3: integer log approximant; Section 4.3: Prop. 1)
 
-Formalizes the headline complexity bounds and parameter margins of `Paper/main.tex`:
+Formalizes the abstract asymptotic reductions and parameter margins of `Paper/main.tex`
+(without formalizing a Turing machine model or tape-level execution semantics):
 1. `power_saving_dominates_log2_pow`: for every fixed `κ > 0` and every `m : ℕ`,
    `(log log M)^m ≤ (log (M + 2))^κ` eventually.
-2. **Theorem 1 (`theorem_linear_prime_enumeration`)**: under ANY fixed power saving `κ > 0`
-   in deterministic MTM integer multiplication, deterministic prime enumeration runs in
-   optimal `O(N)` bit time.
+2. **Abstract Cost Assembly (`theorem_linear_prime_enumeration`)**: given abstract stage-cost
+   functions `T_conv`, `T_out`, `T_aux` with `T_conv = O(N (log log N)^m / (log (√N + 2))^κ)`
+   (`κ > 0`), `T_out = O(N)`, and `T_aux = o(N)`, proves `T_conv + T_out + T_aux = O(N)`.
 3. **Instantiations (Theorem 1 & Remark 1)**:
    - `theorem_linear_openai_kappa`: OpenAI Sept. 23, 2026 (`κ = 2 ^ (-182 : ℤ)`);
    - `theorem_linear_platypii_kappa`: `platypii/integer-mult-bounds-lean` (`κ = 4223103985 / 2^46`);
    - `theorem_linear_crocswap_kappa`: `CrocSwap/integer-mult-bounds` (`κ = 363005817 / 10^11`).
-4. **Working Space (`segmented_space_isLittleO_linear`)**: `N * log log N / log N = o(N)` (Eq. (2.1)).
-5. **Theorem 2 (`gap_output_time_isLittleO_linear`, `stage2_dominates_power_saving`)**:
+4. **Working Space Profile (`segmented_space_isLittleO_linear`)**: `N * log log N / log N = o(N)` (Eq. (2.1)).
+5. **Gap-Output Profile (`gap_output_time_isLittleO_linear`, `stage2_dominates_power_saving`)**:
    - `N * exp (-α * log log N / log log log N) = o(N)` for every `α > 0` (Eq. (2.2));
    - `N * (log log N)^m / (log N)^κ = o(N * exp (-α * log log N / log log log N))` for every
      `κ > 0` and `α > 0`, proving Stage 2 dominates Stage 3 in Theorem 2 and Remark 1.

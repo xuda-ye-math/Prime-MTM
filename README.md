@@ -52,12 +52,14 @@ pdflatex main.tex
 
 ## Verifying the Lean 4 Formalization
 
-All 9 Lean 4 modules (2,750 lines across 10 files, 50 headline theorems) compile cleanly under Lean `v4.33.1` + Mathlib with 0 errors, 0 warnings, 0 `sorry`, and only standard Lean axioms (`[propext, Classical.choice, Quot.sound]`). See [`Lean/verification.log`](Lean/verification.log) for the full transcript, or rebuild locally via:
+All 9 Lean 4 modules (2,751 lines across 10 files, 50 headline theorems) compile cleanly under Lean `v4.33.1` + Mathlib with 0 errors, 0 warnings, 0 `sorry`, and only standard Lean axioms (`[propext, Classical.choice, Quot.sound]`). See [`Lean/README.md`](Lean/README.md) for the module-to-paper map and [`Lean/verification.log`](Lean/verification.log) for the full transcript, or rebuild locally via:
 
 ```bash
 cd Lean
 lake build
 ```
+
+**Verification scope:** The Lean 4 code verifies the **core mathematical lemmas** underlying the paper—specifically the modulus and quadratic-residue bounds, divisor second-moment bound and binary quadratic-form unit uniqueness, Bostan–Schost algebraic identities, exact digit-sum carry detection, Kronecker/block-convolution and $H_3$ dyadic-transform invariants, Legendre's prime-counting identity, characteristic-two syndrome injectivity and one-sided weight certification, Jensen gap-stream and amortized borrow potential bounds, and abstract asymptotic cost-assembly / parameter-margin checks (`MainTheorem.lean`). It does **not** formalize an explicit multitape Turing machine model (e.g., Mathlib's `TM2` / `TM2ComputableInTime`), tape-level algorithm semantics, end-to-end machine correctness, or the cited external theorems (such as OpenAI's integer multiplication bound, AKS primality testing, Selberg's sieve, and the prime number theorem).
 
 ---
 
@@ -115,9 +117,11 @@ pdflatex main.tex
 
 ## 验证 Lean 4 形式化证明
 
-全部 9 个 Lean 4 模块（共 10 个文件、2,750 行代码、50 个主要定理）在 Lean `v4.33.1` + Mathlib 下完整通过编译，零错误、零警告、零 `sorry`，且仅依赖 Lean 标准公理（`[propext, Classical.choice, Quot.sound]`）。完整验证记录见 [`Lean/verification.log`](Lean/verification.log)，也可通过以下命令在本地复现：
+全部 9 个 Lean 4 模块（共 10 个文件、2,751 行代码、50 个主要定理）在 Lean `v4.33.1` + Mathlib 下完整通过编译，零错误、零警告、零 `sorry`，且仅依赖 Lean 标准公理（`[propext, Classical.choice, Quot.sound]`）。模块对照表见 [`Lean/README.md`](Lean/README.md)，完整验证记录见 [`Lean/verification.log`](Lean/verification.log)，也可通过以下命令在本地复现：
 
 ```bash
 cd Lean
 lake build
 ```
+
+**验证范围说明：** 本 Lean 4 形式化验证的是论文背后的**核心数学引理**，包括模数构造与二次剩余密度、二元二次型单位唯一性与除数二阶矩上界、Bostan–Schost 代数恒等式、精确数位和进位检测、Kronecker 与分块卷积及 $H_3$ 二进变换不变量、Legendre 素数计数恒等式、特征 2 伴随式单射性与单边权重认证、Jensen 间隙流与均摊借位势能界，以及抽象代价函数的渐近合并与参数裕度检查（`MainTheorem.lean`）。本代码**不包含**显式多带图灵机模型（如 Mathlib 的 `TM2` / `TM2ComputableInTime`）、磁带级算法实现与端到端机器正确性证明，也不重新形式化论文所引用的外部经典定理（如 OpenAI 整数乘法界、AKS 素性测试、Selberg 筛法与素数定理）。

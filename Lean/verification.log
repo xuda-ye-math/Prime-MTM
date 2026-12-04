@@ -1,6 +1,6 @@
 === Prime-MTM Lean 4 Verification Log ===
 Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Total source lines (10 files): 2750
+Total source lines (10 files): 2751
   PrimeMTM.lean: 9 lines
   PrimeMTM/AmortizedElimination.lean: 284 lines
   PrimeMTM/BlockConvolution.lean: 463 lines
@@ -8,7 +8,7 @@ Total source lines (10 files): 2750
   PrimeMTM/CarryDetection.lean: 210 lines
   PrimeMTM/DivisorMoments.lean: 348 lines
   PrimeMTM/LegendreSieve.lean: 215 lines
-  PrimeMTM/MainTheorem.lean: 395 lines
+  PrimeMTM/MainTheorem.lean: 396 lines
   PrimeMTM/Moduli.lean: 346 lines
   PrimeMTM/SyndromeDecoding.lean: 277 lines
 
