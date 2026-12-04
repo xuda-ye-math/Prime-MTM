@@ -393,4 +393,78 @@ theorem log2_integer_upper_approx {k : ℕ} (hk : 1 ≤ k) {q_hi N : ℝ}
   have hceil_lt : (⌈q_hi * (k : ℝ)⌉₊ : ℝ) < q_hi * (k : ℝ) + 1 := Nat.ceil_lt_add_one hprod_nonneg
   exact ⟨by linarith, by linarith⟩
 
+/-- **Theorems 1 & 2 (`Eqs. (2.1) & (2.3)` Strictly `o(N / log N)` Working Space):**
+For every `α > 0`, `(N / log N) * exp (-α * log log N / log log log N) = o(N / log N)`.
+In particular, Theorem 1 uses strictly fewer than one bit of working space per prime on average. -/
+theorem sub_prime_count_space_isLittleO {α : ℝ} (hα : 0 < α) :
+    (fun N : ℝ => (N / log1 N) * Real.exp (-(α * (log2 N / log3 N)))) =o[atTop]
+      (fun N : ℝ => N / log1 N) := by
+  rw [Asymptotics.isLittleO_iff]
+  intro ε hε
+  have htend : Tendsto (fun x : ℝ => α * (log2 x / log3 x)) atTop atTop :=
+    Tendsto.const_mul_atTop hα tendsto_log2_div_log3_atTop
+  filter_upwards [htend.eventually_gt_atTop (Real.log (ε⁻¹)),
+                  tendsto_log1_atTop.eventually_gt_atTop (0 : ℝ),
+                  eventually_gt_atTop (0 : ℝ)] with N hgt hL hN
+  have hq : 0 ≤ N / log1 N := div_nonneg hN.le hL.le
+  have hexp_pos : 0 ≤ Real.exp (-(α * (log2 N / log3 N))) := (Real.exp_pos _).le
+  rw [Real.norm_of_nonneg (mul_nonneg hq hexp_pos), Real.norm_of_nonneg hq]
+  have hexp_le : Real.exp (-(α * (log2 N / log3 N))) ≤ ε := by
+    have h1 : Real.exp (-(α * (log2 N / log3 N))) ≤ Real.exp (-(Real.log (ε⁻¹))) :=
+      Real.exp_le_exp.mpr (by linarith)
+    have h2 : Real.exp (-(Real.log (ε⁻¹))) = ε := by
+      rw [Real.exp_neg, Real.exp_log (inv_pos.mpr hε), inv_inv]
+    linarith
+  calc (N / log1 N) * Real.exp (-(α * (log2 N / log3 N)))
+      ≤ (N / log1 N) * ε := mul_le_mul_of_nonneg_left hexp_le hq
+    _ = ε * (N / log1 N) := by ring
+
+/-- **Theorem 2 (`Eqs. (2.2)–(2.3)` Time–Space Tradeoff Profiles):**
+For every `θ ∈ (0, 1)` and `α > 0`, the gap-encoded time profile is `o(N)` and the working-space
+profile is simultaneously `o(N / log N)`. -/
+theorem tradeoff_time_space_profiles {θ α : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hα : 0 < α) :
+    (gapTimeProfile ((1 - θ) * α) =o[atTop] (fun N : ℝ => N)) ∧
+    ((fun N : ℝ => (N / log1 N) * Real.exp (-((θ * α) * (log2 N / log3 N)))) =o[atTop]
+      (fun N : ℝ => N / log1 N)) :=
+  ⟨gap_output_time_isLittleO_linear (mul_pos (sub_pos.mpr hθ1) hα),
+   sub_prime_count_space_isLittleO (mul_pos hθ0 hα)⟩
+
+/-- **Section 6.3, Eq. (6.8) (`K_max` Stage 2 Vanishing Bound):**
+With `K_max ≤ W₁ / (ρ * R₁^6)` and `R₁ ≥ N₂ > 0`, Stage 2 at `K = K_max` satisfies
+`K_max * (ρ / W₁) * N₂^4 * N₃ ≤ N₃ / N₂^2`, and `log3 N / (log2 N)^2 = o(1)`. -/
+theorem Kmax_stage2_vanishes :
+    (∀ {Kmax W1 rho R1 N2 N3 : ℝ}, 0 < W1 → 0 < rho → 0 < N2 → N2 ≤ R1 → 0 ≤ N3 →
+      Kmax ≤ W1 / (rho * R1 ^ 6) →
+      Kmax * (rho / W1) * N2 ^ 4 * N3 ≤ N3 / N2 ^ 2) ∧
+    ((fun N : ℝ => log3 N / (log2 N) ^ 2) =o[atTop] (fun _ : ℝ => (1 : ℝ))) := by
+  constructor
+  · intro Kmax W1 rho R1 N2 N3 hW1 hrho hN2 hR1 hN3 hK
+    have hR1_pos : 0 < R1 := lt_of_lt_of_le hN2 hR1
+    have hpow_le : N2 ^ 6 ≤ R1 ^ 6 := pow_le_pow_left₀ hN2.le hR1 6
+    have h1 : Kmax * (rho / W1) ≤ 1 / R1 ^ 6 := by
+      have hmul := mul_le_mul_of_nonneg_right hK (div_nonneg hrho.le hW1.le)
+      have hsimp : W1 / (rho * R1 ^ 6) * (rho / W1) = 1 / R1 ^ 6 := by field_simp
+      linarith
+    have h2 : 1 / R1 ^ 6 ≤ 1 / N2 ^ 6 :=
+      one_div_le_one_div_of_le (pow_pos hN2 6) hpow_le
+    have h3 : Kmax * (rho / W1) ≤ 1 / N2 ^ 6 := le_trans h1 h2
+    have h4 := mul_le_mul_of_nonneg_right h3 (mul_nonneg (pow_nonneg hN2.le 4) hN3)
+    have hsimp2 : (1 / N2 ^ 6) * (N2 ^ 4 * N3) = N3 / N2 ^ 2 := by field_simp
+    linarith
+  · have hlo : (fun y : ℝ => Real.log y) =o[atTop] (fun y : ℝ => y ^ (2 : ℝ)) :=
+      isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 2)
+    rw [Asymptotics.isLittleO_iff]
+    intro ε hε
+    have hev := hlo.bound hε
+    filter_upwards [tendsto_log2_atTop.eventually hev,
+                    tendsto_log2_atTop.eventually_gt_atTop (0 : ℝ),
+                    tendsto_log3_atTop.eventually_gt_atTop (0 : ℝ)] with N hle h2 h3
+    have hnorm1 : ‖Real.log (log2 N)‖ = log3 N := Real.norm_of_nonneg h3.le
+    have hnorm2 : ‖(log2 N) ^ (2 : ℝ)‖ = (log2 N) ^ 2 := by
+      rw [Real.norm_of_nonneg (Real.rpow_nonneg h2.le _), Real.rpow_two]
+    rw [hnorm1, hnorm2] at hle
+    have hq_nonneg : 0 ≤ log3 N / (log2 N) ^ 2 := div_nonneg h3.le (sq_nonneg _)
+    rw [Real.norm_of_nonneg hq_nonneg, Real.norm_of_nonneg zero_le_one, mul_one]
+    exact (div_le_iff₀ (sq_pos_of_pos h2)).mpr (by linarith)
+
 end PrimeMTM

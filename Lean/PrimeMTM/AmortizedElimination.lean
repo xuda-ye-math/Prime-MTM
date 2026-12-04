@@ -281,4 +281,82 @@ theorem gap_counter_exact {W1 q0 ℓ u u0 p p' : ℕ}
   have hmul : (q0 + ℓ) * W1 = q0 * W1 + ℓ * W1 := by ring
   omega
 
+/-- **Section 6.3, Eq. (6.9) (Telescoping Bound on Odd Squared Reciprocals):**
+For every `M : ℕ`, `∑_{k=1}^{M} 1 / (2 k + 1)^2 ≤ 5 / 18` (strictly below `1 / 3`). -/
+theorem odd_recip_sq_sum_le (M : ℕ) :
+    ∑ k ∈ Finset.Icc 1 M, (1 : ℝ) / ((2 * (k : ℝ) + 1) ^ 2) ≤ 5 / 18 := by
+  have haux : ∀ m : ℕ, 1 ≤ m →
+      ∑ k ∈ Finset.Icc 1 m, (1 : ℝ) / ((2 * (k : ℝ) + 1) ^ 2) ≤
+        5 / 18 - 1 / (2 * (2 * (m : ℝ) + 1)) := by
+    intro m hm
+    induction m, hm using Nat.le_induction with
+    | base =>
+      simp only [Finset.Icc_self, Finset.sum_singleton, Nat.cast_one]
+      norm_num
+    | succ m hm ih =>
+      have hsub : Finset.Icc 1 (m + 1) = insert (m + 1) (Finset.Icc 1 m) := by
+        ext x
+        simp only [Finset.mem_Icc, Finset.mem_insert]
+        omega
+      have hnotmem : m + 1 ∉ Finset.Icc 1 m := by
+        simp only [Finset.mem_Icc]
+        omega
+      rw [hsub, Finset.sum_insert hnotmem]
+      have hm_pos : (0 : ℝ) < 2 * (m : ℝ) + 1 := by positivity
+      have hm1_pos : (0 : ℝ) < 2 * ((m + 1 : ℕ) : ℝ) + 1 := by positivity
+      have hstep : (1 : ℝ) / ((2 * ((m + 1 : ℕ) : ℝ) + 1) ^ 2) ≤
+          1 / (2 * (2 * (m : ℝ) + 1)) - 1 / (2 * (2 * ((m + 1 : ℕ) : ℝ) + 1)) := by
+        push_cast
+        have h1 : (0 : ℝ) < 2 * (m : ℝ) + 1 := by positivity
+        have h2 : (0 : ℝ) < 2 * (m : ℝ) + 3 := by positivity
+        have hdiff : 1 / (2 * (2 * (m : ℝ) + 1)) - 1 / (2 * (2 * (m : ℝ) + 3)) =
+            1 / ((2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 3)) := by
+          field_simp
+          ring
+        have hrew : (2 * ((m : ℝ) + 1) + 1) = 2 * (m : ℝ) + 3 := by ring
+        rw [hrew, hdiff]
+        exact one_div_le_one_div_of_le (mul_pos h1 h2) (by nlinarith)
+      linarith
+  rcases Nat.eq_zero_or_pos M with rfl | hM
+  · simp; norm_num
+  · have h := haux M hM
+    have hpos : (0 : ℝ) < 1 / (2 * (2 * (M : ℝ) + 1)) := by positivity
+    linarith
+
+/-- **Section 6.3, Eq. (6.10) (Geometric Recursion Sum and Tuple Count Bound):**
+First, `∑_{d < D} (5 / 18)^d ≤ 18 / 13`; second, if a finite set `S` of recursive tuples
+satisfies `0 < M t`, `(M t)^2 < K`, and `∑_{t ∈ S} 1 / (M t)^2 ≤ 18 / 13`, then `|S| < 2 K`. -/
+theorem recursive_tuple_count_bound {α : Type*} (D : ℕ) (S : Finset α)
+    {M : α → ℝ} {K : ℝ} (hK : 0 < K)
+    (hM_pos : ∀ t ∈ S, 0 < M t)
+    (hM_lt : ∀ t ∈ S, (M t) ^ 2 < K)
+    (hsum : ∑ t ∈ S, (1 : ℝ) / (M t) ^ 2 ≤ 18 / 13) :
+    (∑ d ∈ Finset.range D, (5 / 18 : ℝ) ^ d ≤ 18 / 13) ∧ (S.card : ℝ) < 2 * K := by
+  constructor
+  · rw [geom_sum_eq (by norm_num : (5 / 18 : ℝ) ≠ 1)]
+    have hnonneg : (0 : ℝ) ≤ (5 / 18 : ℝ) ^ D := by positivity
+    have hrew : ((5 / 18 : ℝ) ^ D - 1) / (5 / 18 - 1) = (18 / 13 : ℝ) * (1 - (5 / 18 : ℝ) ^ D) := by ring
+    linarith
+  · have hcard : (S.card : ℝ) ≤ K * ∑ t ∈ S, (1 : ℝ) / (M t) ^ 2 := by
+      rw [Finset.mul_sum]
+      calc (S.card : ℝ) = ∑ _t ∈ S, (1 : ℝ) := by simp
+        _ ≤ ∑ t ∈ S, K * ((1 : ℝ) / (M t) ^ 2) := by
+            refine Finset.sum_le_sum fun t ht => ?_
+            have hm2 : 0 < (M t) ^ 2 := sq_pos_of_pos (hM_pos t ht)
+            have hlt := hM_lt t ht
+            rw [mul_one_div, one_le_div hm2]
+            exact hlt.le
+    have hmul : K * ∑ t ∈ S, (1 : ℝ) / (M t) ^ 2 ≤ K * (18 / 13) :=
+      mul_le_mul_of_nonneg_left hsum hK.le
+    linarith
+
+/-- **Section 6.3 (Recursion Stack Working-Space Geometric Bound):**
+Across active recursion depths `d = 0, …, D - 1`, `∑_{d < D} (1 / 9)^d ≤ 9 / 8`. -/
+theorem recursion_stack_space_sum_le (D : ℕ) :
+    ∑ d ∈ Finset.range D, (1 / 9 : ℝ) ^ d ≤ 9 / 8 := by
+  rw [geom_sum_eq (by norm_num : (1 / 9 : ℝ) ≠ 1)]
+  have hnonneg : (0 : ℝ) ≤ (1 / 9 : ℝ) ^ D := by positivity
+  have hrew : ((1 / 9 : ℝ) ^ D - 1) / (1 / 9 - 1) = (9 / 8 : ℝ) * (1 - (1 / 9 : ℝ) ^ D) := by ring
+  linarith
+
 end PrimeMTM
