@@ -1020,6 +1020,10 @@ of bit length $b_\delta$ in $O\bigl(R_2 (\log(\ell + 2) + 1)\bigr)$ bit operatio
 Finally, for Theorem~\ref{thm:linear}, consume the same gap stream \eqref{eq:gap-delta} and halting rule while maintaining a running binary prime initialized at $2$, updated by each emitted gap, and copying its $O(N_1)$ bits to the output tape. Across all $\pi(N)$ primes $p \Le N$, this takes $\Theta(N)$ bit operations, matching the output-size lower bound \eqref{eq:output-lb} and dominating all other phases, which proves the time bound in \eqref{eq:opt-space}.
 \end{proof}
 
+\section*{Data availability}
+
+The mathematical arguments and complexity reductions of this paper have been verified in Lean~4 with the Mathlib library, without \texttt{sorry} or custom axioms, taking the external integer-multiplication bound of \citet{openai2026intmul} as an input hypothesis. The complete Lean~4 formalization and verification log are available at \url{https://github.com/xuda-ye-math/Prime-MTM}.
+
 \section*{Declaration of AI use}
 
 The authors used Gemini 4 Neon to assist in discovering the proof and writing the accompanying Lean~4 verification code. The authors have reviewed the mathematical arguments and hold full responsibility for the results of this paper.
