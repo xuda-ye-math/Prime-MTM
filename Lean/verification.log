@@ -1,6 +1,6 @@
 === Prime-MTM Lean 4 Verification Log ===
 Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Total source lines (10 files): 2903
+Total source lines (10 files): 2893
   PrimeMTM.lean: 9 lines
   PrimeMTM/AmortizedElimination.lean: 362 lines
   PrimeMTM/BlockConvolution.lean: 463 lines
@@ -8,20 +8,20 @@ Total source lines (10 files): 2903
   PrimeMTM/CarryDetection.lean: 210 lines
   PrimeMTM/DivisorMoments.lean: 348 lines
   PrimeMTM/LegendreSieve.lean: 215 lines
-  PrimeMTM/MainTheorem.lean: 470 lines
+  PrimeMTM/MainTheorem.lean: 460 lines
   PrimeMTM/Moduli.lean: 346 lines
   PrimeMTM/SyndromeDecoding.lean: 277 lines
 
 === 1. lake build ===
-✔ [3136/3138] Built PrimeMTM.AmortizedElimination (1.4s)
-✔ [3137/3138] Built PrimeMTM (785ms)
+✔ [3136/3138] Built PrimeMTM.MainTheorem (1.9s)
+✔ [3137/3138] Built PrimeMTM (842ms)
 Build completed successfully (3138 jobs).
 
 === 2. Forbidden-Token Audit ===
 Tokens checked: sorry, admit, axiom, unsafe, implemented_by, native_decide
 Matches found: 0
 
-=== 3. Axiom Audit (56 headline theorems) ===
+=== 3. Axiom Audit (55 headline theorems) ===
 'PrimeMTM.odd_square_prime_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.t_mul_log_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.jensen_gap_stream_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,7 +68,6 @@ Matches found: 0
 'PrimeMTM.overflow_exponent_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.log2_integer_upper_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.sub_prime_count_space_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PrimeMTM.tradeoff_time_space_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.Kmax_stage2_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.card_squares_zmod_odd_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeMTM.exists_block_modulus_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -84,4 +83,4 @@ Build exit code: 0
 Build warnings: 0
 Axiom check exit code: 0
 Non-standard axioms: 0
-Headline theorems verified: 56
+Headline theorems verified: 55

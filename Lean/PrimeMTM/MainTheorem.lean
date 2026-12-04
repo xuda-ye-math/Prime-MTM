@@ -393,7 +393,7 @@ theorem log2_integer_upper_approx {k : ℕ} (hk : 1 ≤ k) {q_hi N : ℝ}
   have hceil_lt : (⌈q_hi * (k : ℝ)⌉₊ : ℝ) < q_hi * (k : ℝ) + 1 := Nat.ceil_lt_add_one hprod_nonneg
   exact ⟨by linarith, by linarith⟩
 
-/-- **Theorems 1 & 2 (`Eqs. (2.1) & (2.3)` Strictly `o(N / log N)` Working Space):**
+/-- **Theorem 1 (`Eq. (2.1)` Strictly `o(N / log N)` Working Space):**
 For every `α > 0`, `(N / log N) * exp (-α * log log N / log log log N) = o(N / log N)`.
 In particular, Theorem 1 uses strictly fewer than one bit of working space per prime on average. -/
 theorem sub_prime_count_space_isLittleO {α : ℝ} (hα : 0 < α) :
@@ -419,19 +419,9 @@ theorem sub_prime_count_space_isLittleO {α : ℝ} (hα : 0 < α) :
       ≤ (N / log1 N) * ε := mul_le_mul_of_nonneg_left hexp_le hq
     _ = ε * (N / log1 N) := by ring
 
-/-- **Theorem 2 (`Eqs. (2.2)–(2.3)` Time–Space Tradeoff Profiles):**
-For every `θ ∈ (0, 1)` and `α > 0`, the gap-encoded time profile is `o(N)` and the working-space
-profile is simultaneously `o(N / log N)`. -/
-theorem tradeoff_time_space_profiles {θ α : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hα : 0 < α) :
-    (gapTimeProfile ((1 - θ) * α) =o[atTop] (fun N : ℝ => N)) ∧
-    ((fun N : ℝ => (N / log1 N) * Real.exp (-((θ * α) * (log2 N / log3 N)))) =o[atTop]
-      (fun N : ℝ => N / log1 N)) :=
-  ⟨gap_output_time_isLittleO_linear (mul_pos (sub_pos.mpr hθ1) hα),
-   sub_prime_count_space_isLittleO (mul_pos hθ0 hα)⟩
-
-/-- **Section 6.3, Eq. (6.8) (`K_max` Stage 2 Vanishing Bound):**
-With `K_max ≤ W₁ / (ρ * R₁^6)` and `R₁ ≥ N₂ > 0`, Stage 2 at `K = K_max` satisfies
-`K_max * (ρ / W₁) * N₂^4 * N₃ ≤ N₃ / N₂^2`, and `log3 N / (log2 N)^2 = o(1)`. -/
+/-- **Section 6.3, Eq. (6.8) (`K` Stage 2 Vanishing Bound):**
+With `K ≤ W₁ / (ρ * R₁^6)` and `R₁ ≥ N₂ > 0`, Stage 2 for Theorem 1 satisfies
+`K * (ρ / W₁) * N₂^4 * N₃ ≤ N₃ / N₂^2`, and `log3 N / (log2 N)^2 = o(1)`. -/
 theorem Kmax_stage2_vanishes :
     (∀ {Kmax W1 rho R1 N2 N3 : ℝ}, 0 < W1 → 0 < rho → 0 < N2 → N2 ≤ R1 → 0 ≤ N3 →
       Kmax ≤ W1 / (rho * R1 ^ 6) →

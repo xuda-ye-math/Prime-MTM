@@ -5,10 +5,10 @@ This directory contains the Lean 4 (`v4.33.1`, Mathlib) formalization of the **c
 ## Verification Summary
 
 - **Toolchain**: `leanprover/lean4:v4.33.1` with Mathlib
-- **Source size**: 2,903 lines across 9 modules (`PrimeMTM/*.lean`) and root file `PrimeMTM.lean`
+- **Source size**: 2,893 lines across 9 modules (`PrimeMTM/*.lean`) and root file `PrimeMTM.lean`
 - **Build status**: `lake build` succeeds cleanly (0 errors, 0 warnings)
 - **Trust audit**: 0 `sorry`, 0 `admit`, 0 `axiom`, 0 `unsafe`, 0 `implemented_by`, 0 `native_decide`
-- **Axioms**: Every one of the 56 headline theorems depends solely on standard Lean axioms (`[propext, Classical.choice, Quot.sound]` or `[propext, Quot.sound]`)
+- **Axioms**: Every one of the 55 headline theorems depends solely on standard Lean axioms (`[propext, Classical.choice, Quot.sound]` or `[propext, Quot.sound]`)
 - **Full transcript**: see [`verification.log`](verification.log)
 
 ## Module Map to `main.tex`
@@ -23,12 +23,12 @@ This directory contains the Lean 4 (`v4.33.1`, Mathlib) formalization of the **c
 | [`PrimeMTM/LegendreSieve.lean`](PrimeMTM/LegendreSieve.lean) | Section 5 (Eq. (5.2) & Theorem 5, Legendre exact prime-counting identity) | `legendre_sieve_identity` |
 | [`PrimeMTM/SyndromeDecoding.lean`](PrimeMTM/SyndromeDecoding.lean) | Section 3.2, Section 6.1 (Lemma 10), & Section 6.3 (Eq. (6.6), $\mathbb{F}_{2^{R_2}}$ syndrome injectivity, error-locator coprimality, and one-sided weight certification) | `odd_le_two_pow_R2_sub_one`, `syndrome_inj_on_low_weight`, `error_locator_coprime`, `one_sided_weight_certification` |
 | [`PrimeMTM/AmortizedElimination.lean`](PrimeMTM/AmortizedElimination.lean) | Section 6.2–6.3 (Eq. (6.1), Lemma 11, Proposition 2, & Theorems 1–2: odd-square uniqueness, Jensen gap-stream / double-Jensen bounds, geometric epochs, amortized borrow potential bounds, exact gap counter, odd reciprocal square bound, recursive tuple count & stack-space series) | `odd_square_prime_unique`, `t_mul_log_strictMono`, `jensen_gap_stream_bound`, `double_jensen_runs_bound`, `dyadic_r_div_two_pow_lt_two`, `geometric_epoch_sum_le`, `amortized_borrow_case1_bound`, `amortized_borrow_case2_bound`, `gap_counter_exact`, `odd_recip_sq_sum_le`, `recursive_tuple_count_bound`, `recursion_stack_space_sum_le` |
-| [`PrimeMTM/MainTheorem.lean`](PrimeMTM/MainTheorem.lean) | Section 2 (Theorems 1–2 & Remark 1), Section 3, Section 4.3 (Proposition 1), & Section 6.3 (`K_max`): abstract asymptotic cost assembly (`T_conv`, `T_out`, `T_aux`), power-saving absorption at $\kappa = 2^{-182}$, $4223103985/2^{46}$, and $0.00363005817$, sublinear space & gap-output profiles, $o(N / \log N)$ space & tradeoff profiles, `K_max` Stage 2 vanishing, single-exponent overflow margin, and integer log approximant | `power_saving_dominates_log2_pow`, `theorem_linear_prime_enumeration`, `theorem_linear_openai_kappa`, `theorem_linear_platypii_kappa`, `theorem_linear_crocswap_kappa`, `segmented_space_isLittleO_linear`, `gap_output_time_isLittleO_linear`, `stage2_dominates_power_saving`, `overflow_exponent_margin`, `log2_integer_upper_approx`, `sub_prime_count_space_isLittleO`, `tradeoff_time_space_profiles`, `Kmax_stage2_vanishes` |
+| [`PrimeMTM/MainTheorem.lean`](PrimeMTM/MainTheorem.lean) | Section 2 (Theorems 1–2 & Remark 1), Section 3, Section 4.3 (Proposition 1), & Section 6.3 (`K`): abstract asymptotic cost assembly (`T_conv`, `T_out`, `T_aux`), power-saving absorption at $\kappa = 2^{-182}$, $4223103985/2^{46}$, and $0.00363005817$, sublinear space & gap-output profiles, $o(N / \log N)$ space, `K` Stage 2 vanishing, single-exponent overflow margin, and integer log approximant | `power_saving_dominates_log2_pow`, `theorem_linear_prime_enumeration`, `theorem_linear_openai_kappa`, `theorem_linear_platypii_kappa`, `theorem_linear_crocswap_kappa`, `segmented_space_isLittleO_linear`, `gap_output_time_isLittleO_linear`, `stage2_dominates_power_saving`, `overflow_exponent_margin`, `log2_integer_upper_approx`, `sub_prime_count_space_isLittleO`, `Kmax_stage2_vanishes` |
 
 ## Verification Scope
 
 ### What is verified in Lean 4
-- All 56 mathematical, algebraic, combinatorial, number-theoretic, potential-function, and asymptotic lemmas listed in the table above, checked with 0 `sorry` and only standard Lean axioms.
+- All 55 mathematical, algebraic, combinatorial, number-theoretic, potential-function, and asymptotic lemmas listed in the table above, checked with 0 `sorry` and only standard Lean axioms.
 - In particular, `MainTheorem.lean` verifies the **abstract asymptotic cost reductions and parameter margins**: given abstract stage-cost functions `T_conv`, `T_out`, `T_aux` satisfying the asymptotic bounds derived in the paper, it proves their sum is $O(N)$ for any fixed saving exponent $\kappa > 0$ (and instantiates this at OpenAI's $\kappa = 2^{-182}$ and the values in Remark 1), proves the space and gap-output profiles are $o(N)$, and proves the Stage 2 dominance and overflow exponent margin.
 
 ### What is NOT formalized in Lean 4
