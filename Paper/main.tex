@@ -266,11 +266,11 @@ In $\F_2[[x]]$, define
 Then
 \begin{equation}
 \label{eq:harvey-id}
-  H_1(x) + H_2(x) + H_3(x) = \sum_{m \Ge 1\text{ odd}} \sum_{p \Ge 3\text{ prime}} \sum_{e \Ge 1} x^{m^2 p^e}.
+  H_1(x) + H_2(x) + H_3(x) = \sum_{m \Ge 1\text{ odd}} \sum_{p \Ge 3\text{ prime}} \sum_{\nu \Ge 1} x^{m^2 p^\nu}.
 \end{equation}
 \end{theorem}
 
-An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 2$, the higher-power triples $(m, p, e)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $e \Ge 2$, and $m^2 p^e < X$ number $\sum_{p^2 < X} \sum_{e \Ge 2} O(\sqrt{X / p^e}) = O(\sqrt{X} \log\log X)$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $e \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
+An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 2$, the higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$ number $\sum_{p^2 < X} \sum_{\nu \Ge 2} O(\sqrt{X / p^\nu}) = O(\sqrt{X} \log\log X)$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
 
 The second input is the sub-$M \log M$ deterministic integer multiplication theorem of \citet{openai2026intmul}.
 
@@ -453,11 +453,11 @@ By Chebyshev's estimate \citep[Section~2.2]{montgomery2007multiplicative}, $\Pi_
 \end{equation}
 Let $\tau_k(d)$ count ordered $k$-tuples $(a_1, \dotsc, a_k) \in \Z_{\Ge 1}^k$ with $a_1 \dotsm a_k = d$, so that
 \begin{equation*}
-  \tau_k(p^e) = \binom{k + e - 1}{e} \Le k^e.
+  \tau_k(p^\nu) = \binom{k + \nu - 1}{\nu} \Le k^\nu.
 \end{equation*}
 Write each $d$ coprime to $\Pi_1$ uniquely as $d = r t$ with $r$ squarefree, $t$ squarefull, and $\gcd(r, t) = 1$. Since $k \Le \sqrt{W_1} / 2 < p / 2$ for every $p > W_1$, we have
 \begin{equation*}
-  \sum_{e \Ge 2} \frac{\tau_k(p^e)}{p^e} \Le \sum_{e \Ge 2} \biggl(\frac{k}{p}\biggr)^e \Le \frac{2 k^2}{p^2}, \qquad
+  \sum_{\nu \Ge 2} \frac{\tau_k(p^\nu)}{p^\nu} \Le \sum_{\nu \Ge 2} \biggl(\frac{k}{p}\biggr)^\nu \Le \frac{2 k^2}{p^2}, \qquad
   \sum_{p > W_1} \frac{1}{p^2} < \sum_{m > W_1} \frac{1}{m (m - 1)} = \frac{1}{W_1}.
 \end{equation*}
 Using $\tau_k(r) = k^{\omega(r)}$ and $2 k^2 / W_1 \Le 1 / 2$ therefore yields
@@ -548,7 +548,7 @@ For every integer $m \Ge 1$ and each $i \in \{1, 2, 3\}$, the number $r_i(m)$ of
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:multiplicity}]
-In any quadratic ring of integers $\mathcal{O}$ of class number $1$, each prime power $p^e \parallel m$ factors into at most $e + 1$ ideals of norm $p^e$, so $\mathcal{O}$ has at most $\prod_{p^e \parallel m} (e + 1) = \tau(m)$ ideals of norm $m$. For $H_1$, map $(a, b) \mapsto (a + 2 b \sqrt{-1}) \subset \Z[\sqrt{-1}]$; among the four units $\{\pm 1, \pm \sqrt{-1}\}$, at most one places the generator in the open first quadrant, giving $r_1(m) \Le \tau(m)$. For $H_2$, map $(a, b) \mapsto (a + b \sqrt{-2}) \subset \Z[\sqrt{-2}]$; positivity of $a$ selects at most one of the units $\{\pm 1\}$, giving $r_2(m) \Le \tau(m)$.
+In any quadratic ring of integers $\mathcal{O}$ of class number $1$, each prime power $p^\nu \parallel m$ factors into at most $\nu + 1$ ideals of norm $p^\nu$, so $\mathcal{O}$ has at most $\prod_{p^\nu \parallel m} (\nu + 1) = \tau(m)$ ideals of norm $m$. For $H_1$, map $(a, b) \mapsto (a + 2 b \sqrt{-1}) \subset \Z[\sqrt{-1}]$; among the four units $\{\pm 1, \pm \sqrt{-1}\}$, at most one places the generator in the open first quadrant, giving $r_1(m) \Le \tau(m)$. For $H_2$, map $(a, b) \mapsto (a + b \sqrt{-2}) \subset \Z[\sqrt{-2}]$; positivity of $a$ selects at most one of the units $\{\pm 1\}$, giving $r_2(m) \Le \tau(m)$.
 
 For $H_3$, oddness of $a$ and $a \Ge 2 b$ force $a > 2 b > 0$. Map $(a, b) \mapsto (a + b \sqrt{2}) \subset \Z[\sqrt{2}]$, whose fundamental unit $1 + \sqrt{2}$ has norm $-1$, so the norm-$+1$ units are $\pm (1 + \sqrt{2})^{2 k} = \pm (3 + 2 \sqrt{2})^k$ with conjugate $(3 + 2 \sqrt{2})^{-k}$. Two elements of the same ideal with positive norm $m$ therefore satisfy
 \begin{equation*}
@@ -798,7 +798,7 @@ We now evaluate the compressed indicator of odd square-primes $A$ on each segmen
 
 \begin{proposition}
 \label{prop:compressed-A}
-Given the pre-sorted list of higher-power triples $(m, p, e)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $e \Ge 2$, and $m^2 p^e \in \pNC{\mathcal{S}_{\kC{s}}}$, a deterministic MTM can compute for any segment $\pNC{\mathcal{S}_{\kC{s}}}$ with $0 \Le s < \bN{R_1}$ a compressed $\bN{W_1}$-block tape $\pNC{\mathcal{T}_{\kC{s}}}$ of length $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits together with a sorted list $\pNC{\mathcal{F}_{\kC{s}}}$ of flagged $\pNC{W_2}$-block indices inside $\pNC{\mathcal{S}_{\kC{s}}}$ such that:
+Given the pre-sorted list of higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu \in \pNC{\mathcal{S}_{\kC{s}}}$, a deterministic MTM can compute for any segment $\pNC{\mathcal{S}_{\kC{s}}}$ with $0 \Le s < \bN{R_1}$ a compressed $\bN{W_1}$-block tape $\pNC{\mathcal{T}_{\kC{s}}}$ of length $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits together with a sorted list $\pNC{\mathcal{F}_{\kC{s}}}$ of flagged $\pNC{W_2}$-block indices inside $\pNC{\mathcal{S}_{\kC{s}}}$ such that:
 \begin{enumerate}
   \item[\textup{(a)}] for every $j \notin \pNC{\mathcal{F}_{\kC{s}}}$ with $\pNC{\mathcal{B}_{\kC{j}}} \subset \pNC{\mathcal{S}_{\kC{s}}}$ and every $\bN{W_1}$-subblock $i$ inside $\pNC{\mathcal{B}_{\kC{j}}}$, the corresponding $\pNC{B_1}$-bit field of $\pNC{\mathcal{T}_{\kC{s}}}$ equals $\pNC{\Phi}\bigl((A(i \bN{W_1} + u))_{u=0}^{\bN{W_1} - 1}\bigr)$;
   \item[\textup{(b)}] across all $0 \Le s < \bN{R_1}$, the combined overflow count satisfies
@@ -1162,7 +1162,7 @@ This produces a gap-encoded ascending list $(x_1; \delta_2, \dotsc, \delta_m)$ o
 We now assemble the components from Sections~\ref{sec:prelim}--\ref{sec:counting}, \ref{subsec:decoding}, and~\ref{subsec:elim} to prove Theorem~\ref{thm:gap} first, and then invoke it on a short prefix to prove Theorem~\ref{thm:linear}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:gap}]
-Construct the moduli and parameters of Lemma~\ref{lem:moduli} and \eqref{eq:params}, together with the finite fields $\bN{F} \cong \F_{2^{\bN{R_2}}}$ and $\pNC{K} \cong \F_{\pNC{p_0^4}}$ and the primitive root $\pNC{q} \in \pNC{K^{\kC{\times}}}$ via Lemma~\ref{lem:K-mul}, in $\pNC{n^{\kC{1/3 + o(1)}}}$ bit operations and $\pNC{n^{\kC{1/3 + o(1)}}}$ bits of working space. Compute all boundary counts $\pi(j \pNC{W_2} - 1)$ for $1 \Le j \Le \pNC{n} / \pNC{W_2}$ via Theorem~\ref{thm:counting} in $O(\bN{N} / \bN{N_1^2})$ bit operations and $O(\bN{N} / \bN{N_1^2})$ bits of working space. Generate and merge-sort, with multiplicities preserved, the $O(\sqrt{\pNC{n}} \bN{N_2})$ higher-power triples $(m, p, e)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $e \Ge 2$, and $m^2 p^e < \pNC{n}$ once in $O(\sqrt{\pNC{n}} \bN{N_1^2} \bN{N_2})$ bit operations and $O(\sqrt{\pNC{n}} \bN{N_1} \bN{N_2})$ bits of working space.
+Construct the moduli and parameters of Lemma~\ref{lem:moduli} and \eqref{eq:params}, together with the finite fields $\bN{F} \cong \F_{2^{\bN{R_2}}}$ and $\pNC{K} \cong \F_{\pNC{p_0^4}}$ and the primitive root $\pNC{q} \in \pNC{K^{\kC{\times}}}$ via Lemma~\ref{lem:K-mul}, in $\pNC{n^{\kC{1/3 + o(1)}}}$ bit operations and $\pNC{n^{\kC{1/3 + o(1)}}}$ bits of working space. Compute all boundary counts $\pi(j \pNC{W_2} - 1)$ for $1 \Le j \Le \pNC{n} / \pNC{W_2}$ via Theorem~\ref{thm:counting} in $O(\bN{N} / \bN{N_1^2})$ bit operations and $O(\bN{N} / \bN{N_1^2})$ bits of working space. Generate and merge-sort, with multiplicities preserved, the $O(\sqrt{\pNC{n}} \bN{N_2})$ higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < \pNC{n}$ once in $O(\sqrt{\pNC{n}} \bN{N_1^2} \bN{N_2})$ bit operations and $O(\sqrt{\pNC{n}} \bN{N_1} \bN{N_2})$ bits of working space.
 
 Process the $\bN{R_1} = \lceil \bN{N_2} \rceil$ disjoint segments $\pNC{\mathcal{S}_{\kC{s}}}$ in \eqref{eq:segments} in ascending order of $s$. For each segment $\pNC{\mathcal{S}_{\kC{s}}}$, invoke Proposition~\ref{prop:compressed-A} with the slice of pre-sorted higher-power triples falling in $\pNC{\mathcal{S}_{\kC{s}}}$ to build the compressed $\bN{W_1}$-block tape $\pNC{\mathcal{T}_{\kC{s}}}$ of length $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits and the sorted overflow list $\pNC{\mathcal{F}_{\kC{s}}}$, discarding $\pNC{\mathcal{T}_{\kC{s}}}$ and $\pNC{\mathcal{F}_{\kC{s}}}$ before advancing to $\pNC{\mathcal{S}_{\kC{s+1}}}$. By Proposition~\ref{prop:compressed-A}(c), total convolution bit time across all $\bN{R_1}$ segments satisfies \eqref{eq:compressed-A-time} in $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits of working space.
 
@@ -1216,7 +1216,7 @@ which is computable from $\bN{W_1}$ and $\rho(\bN{W_1})$ in $\operatorname{poly}
 \end{equation}
 and partition $[0, \pNC{n})$ into $\bN{K}$ aligned segments $\pNC{\mathcal{S}_{\kC{s}}} := [s \pNC{L_0}, (s + 1) \pNC{L_0})$ for $0 \Le s < \bN{K}$.
 
-First run the Theorem~\ref{thm:gap} algorithm up to $\pNC{N_{\mathrm{base}}}$ in \eqref{eq:L0-def} to construct a base gap-encoded prime archive $\pNC{\mathcal{P}_{\mathrm{base}}}$ holding all primes $p \Le \pNC{N_{\mathrm{base}}}$ in $O(\bN{N} / \bN{K})$ bit operations and $O(\bN{N} \bN{N_2} / (\bN{K} \bN{N_1}))$ bits of working space. Precompute the boundary-count tape $\pi(j \pNC{W_2} - 1)$ for $1 \Le j \Le \pNC{n} / \pNC{W_2}$ via Theorem~\ref{thm:counting} and the sorted higher-power triples tape $(m, p, e)$ with $e \Ge 2$ once up front; both occupy $o(\bN{N} / \bN{N_1^2})$ bits.
+First run the Theorem~\ref{thm:gap} algorithm up to $\pNC{N_{\mathrm{base}}}$ in \eqref{eq:L0-def} to construct a base gap-encoded prime archive $\pNC{\mathcal{P}_{\mathrm{base}}}$ holding all primes $p \Le \pNC{N_{\mathrm{base}}}$ in $O(\bN{N} / \bN{K})$ bit operations and $O(\bN{N} \bN{N_2} / (\bN{K} \bN{N_1}))$ bits of working space. Precompute the boundary-count tape $\pi(j \pNC{W_2} - 1)$ for $1 \Le j \Le \pNC{n} / \pNC{W_2}$ via Theorem~\ref{thm:counting} and the sorted higher-power triples tape $(m, p, \nu)$ with $\nu \Ge 2$ once up front; both occupy $o(\bN{N} / \bN{N_1^2})$ bits.
 
 We define a recursive deterministic procedure $\pNC{\mathcal{E}}(X, L, M)$ for any $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I} = [X, X + L) \subset [\pNC{N_{\mathrm{base}}}, \pNC{n})$ indexed by an odd integer $M < \sqrt{\bN{K}}$ satisfying the invariant
 \begin{equation}
