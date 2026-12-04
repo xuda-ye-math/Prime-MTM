@@ -1,0 +1,18 @@
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.thm
+*.toc
+Paper/*.log
+
+# Lean build artifacts
+Lean/.lake/
+
+# OS / editor metadata
+.DS_Store
+.directory

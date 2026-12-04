@@ -1,0 +1,81 @@
+=== Prime-MTM Lean 4 Verification Log ===
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Total source lines (10 files): 2750
+  PrimeMTM.lean: 9 lines
+  PrimeMTM/AmortizedElimination.lean: 284 lines
+  PrimeMTM/BlockConvolution.lean: 463 lines
+  PrimeMTM/BostanSchost.lean: 203 lines
+  PrimeMTM/CarryDetection.lean: 210 lines
+  PrimeMTM/DivisorMoments.lean: 348 lines
+  PrimeMTM/LegendreSieve.lean: 215 lines
+  PrimeMTM/MainTheorem.lean: 395 lines
+  PrimeMTM/Moduli.lean: 346 lines
+  PrimeMTM/SyndromeDecoding.lean: 277 lines
+
+=== 1. lake build ===
+✔ [3136/3138] Built PrimeMTM.BlockConvolution (1.8s)
+✔ [3137/3138] Built PrimeMTM (799ms)
+Build completed successfully (3138 jobs).
+
+=== 2. Forbidden-Token Audit ===
+Tokens checked: sorry, admit, axiom, unsafe, implemented_by, native_decide
+Matches found: 0
+
+=== 3. Axiom Audit (50 headline theorems) ===
+'PrimeMTM.odd_square_prime_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.t_mul_log_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.jensen_gap_stream_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.double_jensen_runs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.dyadic_r_div_two_pow_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.geometric_epoch_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.amortized_borrow_case1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.amortized_borrow_case2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.gap_counter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.kronecker_f2_mul_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.horizontal_compressed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.h3_dyadic_shift_identity' depends on axioms: [propext, Quot.sound]
+'PrimeMTM.h3_block_transform_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.h3_dyadic_block_index_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.h3_two_pass_intervals_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.h3_stage2_slice_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.bluestein_exponent_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.bluestein_pow_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.barycentric_prod_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.q_binomial_functional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.q_binomial_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.q_binomial_denom_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.base_carry_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.exact_base_carry_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.kronecker_K_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.tau_mul_le_mul_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.h1_first_quadrant_unit_unique' depends on axioms: [propext, Quot.sound]
+'PrimeMTM.h2_pos_unit_unique' depends on axioms: [propext, Quot.sound]
+'PrimeMTM.h3_unit_ratio_mem_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.h3_unit_ratio_no_nontrivial_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.sum_tau_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.legendre_sieve_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.power_saving_dominates_log2_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.theorem_linear_prime_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.theorem_linear_openai_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.theorem_linear_platypii_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.theorem_linear_crocswap_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.segmented_space_isLittleO_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.gap_output_time_isLittleO_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.stage2_dominates_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.overflow_exponent_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.log2_integer_upper_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.card_squares_zmod_odd_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.exists_block_modulus_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.exists_decoupled_verification_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.choose_add_sub_one_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.odd_le_two_pow_R2_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.syndrome_inj_on_low_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.error_locator_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMTM.one_sided_weight_certification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Summary ===
+Build exit code: 0
+Build warnings: 0
+Axiom check exit code: 0
+Non-standard axioms: 0
+Headline theorems verified: 50
