@@ -58,3 +58,66 @@ All 9 Lean 4 modules (2,750 lines across 10 files, 50 headline theorems) compile
 cd Lean
 lake build
 ```
+
+---
+
+# 多带图灵机上线性比特时间的确定性素数枚举
+
+## 概述
+
+以二进制形式写出所有不超过 $N$ 的素数需要
+
+$$\sum_{p \le N} \bigl(\lfloor \log_2 p \rfloor + 1\bigr) = (\log_2 e + o(1)) N = \Theta(N) \text{ 比特，}$$
+
+这为任意固定字母表的多带图灵机（MTM）施加了 $\Omega(N)$ 步的时间下界。本仓库包含相应的学术论文及配套 Lean 4 形式化验证代码，证明存在一台固定带数的确定性 MTM，在保持次线性工作空间的同时达到该最优时间下界：
+
+- **定理 1（最优二进制素数枚举）：** 存在一台确定性 MTM，能够按升序以二进制形式枚举所有素数 $p \le N$，最坏情况比特时间复杂度为 $\Theta(N)$，最坏情况工作空间复杂度为 $O(N \log\log N / \log N)$ 比特。
+- **定理 2（严格次线性差分编码枚举）：** 若采用省略前导零的二进制相邻素数差编码输出 $(2;\, p_2 - p_1,\, p_3 - p_2,\, \dots)$，同一框架在相同 $O(N \log\log N / \log N)$ 比特工作空间下的最坏情况比特时间复杂度进一步降至 $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$，严格为 $o(N)$。
+
+算法构造结合了 Harvey 的二元二次型生成函数、基于 OpenAI（2026 年 9 月 23 日）亚 $n \log n$ 确定性整数乘法定理（$\kappa = 2^{-182}$）的四次扩域 $K \cong \mathbb{F}_{p_0^4}$ 求值、精确的 $2^{R_4}$ 进制数位和进位检测、解耦间距下的确定性批量素数计数、无表特征 2 伴随式解码，以及均摊的差分编码平方倍数消除。
+
+## 仓库结构
+
+```text
+Prime-MTM/
+├── README.md                 # 项目总览（本文件）
+├── Paper/
+│   ├── main.tex              # 论文 LaTeX 源码
+│   ├── refs.bib              # BibTeX 参考文献库
+│   └── main.pdf              # 编译后的 PDF 论文
+└── Lean/
+    ├── README.md             # 模块与论文对应关系及验证摘要
+    ├── verification.log      # 完整编译、禁用关键字审计与 #print axioms 日志
+    ├── lean-toolchain        # leanprover/lean4:v4.33.1
+    ├── lakefile.toml         # Lake 项目配置
+    ├── PrimeMTM.lean         # 导入全部 9 个形式化模块的根文件
+    └── PrimeMTM/
+        ├── Moduli.lean
+        ├── BostanSchost.lean
+        ├── BlockConvolution.lean
+        ├── CarryDetection.lean
+        ├── LegendreSieve.lean
+        ├── SyndromeDecoding.lean
+        ├── DivisorMoments.lean
+        ├── AmortizedElimination.lean
+        └── MainTheorem.lean
+```
+
+## 编译论文
+
+```bash
+cd Paper
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+## 验证 Lean 4 形式化证明
+
+全部 9 个 Lean 4 模块（共 10 个文件、2,750 行代码、50 个主要定理）在 Lean `v4.33.1` + Mathlib 下完整通过编译，零错误、零警告、零 `sorry`，且仅依赖 Lean 标准公理（`[propext, Classical.choice, Quot.sound]`）。完整验证记录见 [`Lean/verification.log`](Lean/verification.log)，也可通过以下命令在本地复现：
+
+```bash
+cd Lean
+lake build
+```
