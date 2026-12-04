@@ -10,8 +10,9 @@
 *.toc
 Paper/*.log
 
-# Lean build artifacts
+# Lean build artifacts & local full-FinTM2 workspace
 Lean/.lake/
+Lean-Full/
 
 # OS / editor metadata
 .DS_Store
