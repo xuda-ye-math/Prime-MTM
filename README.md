@@ -6,7 +6,7 @@ Writing all primes $p \le N$ in binary requires
 
 $$\sum_{p \le N} \bigl(\lfloor \log_2 p \rfloor + 1\bigr) = (\log_2 e + o(1)) N = \Theta(N) \text{ bits,}$$
 
-imposing an $\Omega(N)$ step lower bound on any fixed-alphabet multitape Turing machine (MTM). This repository contains the paper and accompanying Lean 4 formalization showing that a fixed-tape deterministic MTM matches this lower bound while using sublinear working space:
+imposing an $\Omega(N)$ step lower bound on any fixed-alphabet multitape Turing machine (MTM). This repository contains the paper, a self-contained modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) exposition (`Paper/pp/`), and the accompanying Lean 4 formalization showing that a fixed-tape deterministic MTM matches this lower bound while using sublinear working space:
 
 - **Theorem 1 (Optimal Binary Prime Enumeration):** A deterministic MTM enumerates all primes $p \le N$ in ascending binary order in worst-case bit time $\Theta(N)$ and worst-case working space $O\bigl((N / \log N) \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr) = o(N / \log N)$ bits (fewer than one bit per prime on average).
 - **Theorem 2 (Strictly Sublinear Gap-Encoded Enumeration):** Under stripped binary gap-encoded output $(2;\, p_2 - p_1,\, p_3 - p_2,\, \dots)$, the same framework runs in worst-case bit time $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$ and worst-case working space $O(N \log\log N / \log N)$ bits.
@@ -21,7 +21,20 @@ Prime-MTM/
 ├── Paper/
 │   ├── main.tex              # Paper LaTeX source
 │   ├── refs.bib              # BibTeX bibliography
-│   └── main.pdf              # Compiled PDF
+│   ├── main.pdf              # Compiled PDF
+│   ├── figures/              # Standalone TikZ vector figures (fig0–fig4)
+│   └── pp/                   # Modular Pseudo Proofs exposition (8 modules + references + diagrams)
+│       ├── README.md         # Module dependency DAG, file overview, and reading order
+│       ├── references.md     # Literature references with pinpoint locations
+│       ├── mtm_model.md
+│       ├── moduli_syndrome.md
+│       ├── nt_bounds.md
+│       ├── field_carry.md
+│       ├── compressed_conv.md
+│       ├── batch_counting.md
+│       ├── decoding_elim.md
+│       ├── main_theorems.md
+│       └── images/           # High-resolution diagrams embedded in PP modules
 └── Lean/
     ├── README.md             # Module-to-paper mapping and verification summary
     ├── verification.log      # Complete build, forbidden-token, and #print axioms log
@@ -39,6 +52,10 @@ Prime-MTM/
         ├── AmortizedElimination.lean
         └── MainTheorem.lean
 ```
+
+## Pseudo Proofs
+
+The directory [`Paper/pp/`](Paper/pp/README.md) provides a complete, self-contained modular proof written in the **[Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs)** Markdown/KaTeX format. It organizes the full argument into a strictly acyclic 8-module DAG with typed semantic anchors, explicit `<<` definition/assumption dependency lists for every statement, cross-linked literature references, and embedded diagrams. Start with [`Paper/pp/README.md`](Paper/pp/README.md) for the dependency graph and topological reading order.
 
 ## Building the Paper
 
@@ -71,7 +88,7 @@ lake build
 
 $$\sum_{p \le N} \bigl(\lfloor \log_2 p \rfloor + 1\bigr) = (\log_2 e + o(1)) N = \Theta(N) \text{ 比特，}$$
 
-这为任意固定字母表的多带图灵机（MTM）施加了 $\Omega(N)$ 步的时间下界。本仓库包含相应的学术论文及配套 Lean 4 形式化验证代码，证明存在一台固定带数的确定性 MTM，在保持次线性工作空间的同时达到该最优时间下界：
+这为任意固定字母表的多带图灵机（MTM）施加了 $\Omega(N)$ 步的时间下界。本仓库包含相应的学术论文、基于 [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) 格式撰写的自包含模块化证明（`Paper/pp/`）以及配套 Lean 4 形式化验证代码，证明存在一台固定带数的确定性 MTM，在保持次线性工作空间的同时达到该最优时间下界：
 
 - **定理 1（最优二进制素数枚举）：** 存在一台确定性 MTM，能够按升序以二进制形式枚举所有素数 $p \le N$，最坏情况比特时间复杂度为 $\Theta(N)$，最坏情况工作空间复杂度为 $O\bigl((N / \log N) \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr) = o(N / \log N)$ 比特（平均每个素数不到 1 比特工作空间）。
 - **定理 2（严格次线性差分编码枚举）：** 若采用省略前导零的二进制相邻素数差编码输出 $(2;\, p_2 - p_1,\, p_3 - p_2,\, \dots)$，同一框架的最坏情况比特时间复杂度为 $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$，最坏情况工作空间复杂度为 $O(N \log\log N / \log N)$ 比特。
@@ -86,7 +103,20 @@ Prime-MTM/
 ├── Paper/
 │   ├── main.tex              # 论文 LaTeX 源码
 │   ├── refs.bib              # BibTeX 参考文献库
-│   └── main.pdf              # 编译后的 PDF 论文
+│   ├── main.pdf              # 编译后的 PDF 论文
+│   ├── figures/              # 独立 TikZ 矢量示意图源码与 PDF（fig0–fig4）
+│   └── pp/                   # Pseudo Proofs 模块化证明（8 个证明模块 + 文献表 + 配图）
+│       ├── README.md         # 模块依赖 DAG、文件总览与拓扑阅读顺序
+│       ├── references.md     # 带精确定位的文献索引
+│       ├── mtm_model.md
+│       ├── moduli_syndrome.md
+│       ├── nt_bounds.md
+│       ├── field_carry.md
+│       ├── compressed_conv.md
+│       ├── batch_counting.md
+│       ├── decoding_elim.md
+│       ├── main_theorems.md
+│       └── images/           # 嵌入 PP 文档的高清示意图
 └── Lean/
     ├── README.md             # 模块与论文对应关系及验证摘要
     ├── verification.log      # 完整编译、禁用关键字审计与 #print axioms 日志
@@ -104,6 +134,10 @@ Prime-MTM/
         ├── AmortizedElimination.lean
         └── MainTheorem.lean
 ```
+
+## Pseudo Proofs 结构化证明
+
+[`Paper/pp/`](Paper/pp/README.md) 目录包含采用 **[Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs)** Markdown/KaTeX 规范撰写的完整自包含模块化证明。全证明组织为严格无环的 8 模块依赖有向无环图（DAG），提供语义锚点、显式 `<<` 定义/假设依赖链、精确定位的文献引用以及嵌入式示意图。模块依赖图与拓扑阅读顺序见 [`Paper/pp/README.md`](Paper/pp/README.md)。
 
 ## 编译论文
 

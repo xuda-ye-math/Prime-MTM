@@ -211,7 +211,7 @@ computable in $\operatorname{poly}(\bN{N_2})$ bit operations. Setting $\bN{\wide
   = \bN{N_1} + \log 2 + \frac{1}{4}
   < \bN{N_1} + 1
 \end{equation*}
-for all $\bN{N} \Ge 16$. Iterating the same formula twice gives integer upper approximants satisfying
+for all $\bN{N} \Ge 16$. For large $\bN{N}$, since $\log(1 + 2 / \bN{N_{\kC{i - 1}}}) = o(1)$ and $\log 2 + 1/4 < 1$, iterating the same formula twice gives integer upper approximants satisfying
 \begin{equation}
 \label{eq:Nhat}
   \bN{N_{\kC{i}}} \Le \bN{\widehat{N}_{\kC{i}}} \Le \bN{N_{\kC{i}}} + 2, \qquad i \in \{1, 2, 3\}.
@@ -220,7 +220,7 @@ All parameter constructions below use $\bN{\widehat{N}_1}, \bN{\widehat{N}_2}, \
 \begin{equation*}
   \lfloor \log_2 U \rfloor \Ge \biggl\lceil \frac{20}{\bN{q^{-}}} \bN{\widehat{N}_2} \bN{\widehat{N}_3} \biggr\rceil,
 \end{equation*}
-preserving every inequality and asymptotic estimate.
+whose right-hand side exceeds $20 \bN{N_2} \bN{N_3} / \log 2$ by $O(\bN{N_2}) = o(\bN{N_2} \bN{N_3})$, preserving all asymptotic estimates.
 
 Table~\ref{tab:notation} lists the main notations of the paper.
 
@@ -284,7 +284,7 @@ Then
 \end{equation}
 \end{theorem}
 
-An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 16$, there are at most $\sum_{p^2 < X} \sum_{\nu \Ge 2} \sqrt{X / p^\nu} = O(\sqrt{X} \log\log X)$ higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
+An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 16$, there are at most $\sum_{3 \Le p < \sqrt{X}} \sum_{\nu \Ge 2} \sqrt{X / p^\nu} = O(\sqrt{X} \log\log X)$ higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
 
 The second input is the sub-$M \log M$ deterministic integer multiplication theorem of \citet{openai2026intmul}.
 
@@ -656,7 +656,7 @@ bit operations and $O(J \bN{N_1^2})$ bits of working space on a deterministic MT
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:geom}]
-Generate the chirp powers $\pNC{q^{\kC{-k(k-1)/2}}}$ for $0 \Le k < J$ and $\pNC{q^{\kC{k(k-1)/2}}}$ for $0 \Le k < 2 J - 1$ sequentially using the multiplication algorithm of \citet{harvey2021integer}. By the Bluestein identity
+Compute $\pNC{q^{\kC{-1}}} \in \pNC{K^{\kC{\times}}}$ in $O(\bN{N_1} \bN{N_2^2})$ bit operations via degree-$4$ extended GCD and half-GCD inversion in $\F_{\pNC{p_0}}$, then generate the chirp powers $\pNC{q^{\kC{-k(k-1)/2}}}$ ($0 \Le k < J$) and $\pNC{q^{\kC{k(k-1)/2}}}$ ($0 \Le k < 2 J - 1$) sequentially via \citet{harvey2021integer}. By the Bluestein identity
 \begin{equation*}
   i j = \binom{i + j}{2} - \binom{i}{2} - \binom{j}{2},
 \end{equation*}
@@ -708,7 +708,7 @@ With $\pNC{R_4}, \pNC{B_2}$ from \eqref{eq:params}, let $(f_r)_{0 \Le r < m}$ be
 \label{eq:K-pack}
   \widetilde{f}_u(Y) := \sum_{k=0}^{P-1} \Biggl(\sum_{j=0}^{\pNC{B_2} - 1} f_{(k \pNC{B_2} + j) \bN{W_3} + u} \, 2^{\pNC{R_4} j}\Biggr) Y^k \in \F_{\pNC{p_0}}[Y] \subset \pNC{K}[Y].
 \end{equation}
-We extend the syndrome coordinate bits $\pNC{\phi_{\kC{t}}}$ of \eqref{eq:Phi} by one extra channel $t = \pNC{B_1}$ with $\pNC{\phi_{B_1}} \equiv 1$, and run one unweighted companion packing replacing $2^{\pNC{R_4} j}$ by $1$ in \eqref{eq:K-pack} on channel $t = \pNC{B_1}$ alone. Processing one channel $t \in \{0, \dotsc, \pNC{B_1}\}$ at a time avoids channel batching and avoids transposing across all $\pNC{B_1} + 1$ channels. The next lemma analyzes a single shifted binary convolution under this packing.
+We extend the syndrome coordinate bits $\pNC{\phi_{\kC{t}}}$ of \eqref{eq:Phi} by a constant companion channel $t = \pNC{B_1}$ with $\pNC{\phi_{B_1}} \equiv 1$, evaluated in two companion runs: one using the base-$2^{\pNC{R_4}}$ packing \eqref{eq:K-pack} and one using the unweighted companion packing obtained by replacing $2^{\pNC{R_4} j}$ with $1$ in \eqref{eq:K-pack}. Processing one channel run at a time across these $\pNC{B_1} + 2$ sequential runs avoids channel batching and cross-channel transposition. The next lemma analyzes a single shifted binary convolution under this packing.
 
 \begin{lemma}
 \label{lem:single-conv}
@@ -753,7 +753,7 @@ In Stage~1, sort the $O(\sqrt{\pNC{n}})$ support elements of $f_1, f_2$ into res
 \end{equation*}
 bit operations and $o(m / \bN{N_1^{10}})$ bits of scratch space.
 
-Next process the $\pNC{B_1} + 1$ channels sequentially, one channel $t$ at a time, reusing the Stage~1 tape and starting with $t = \pNC{B_1}$ paired with its unweighted companion packing. In Stage~2 for channel $t$, at each node $k \in \{0, \dotsc, J - 1\}$, write $u = i \bN{W_1} + \alpha$ and $v = j \bN{W_1} + \beta$ with $0 \Le i, j < \bN{Q}$ (where $\bN{Q} = \bN{W_3} / \bN{W_1}$ in \eqref{eq:params}) and $\alpha, \beta$ taking at most $\rho(\bN{W_1})$ active values from \eqref{eq:rho-def}, so that
+Next process the $\pNC{B_1} + 2$ channel runs sequentially, reusing the Stage~1 tape: first the two companion runs for $t = \pNC{B_1}$ (using the base-$2^{\pNC{R_4}}$ packing and the unweighted companion packing, respectively), followed by the $\pNC{B_1}$ syndrome channels $0 \Le t < \pNC{B_1}$ using the base-$2^{\pNC{R_4}}$ packing. In Stage~2 for each run of channel $t$, at each node $k \in \{0, \dotsc, J - 1\}$, write $u = i \bN{W_1} + \alpha$ and $v = j \bN{W_1} + \beta$ with $0 \Le i, j < \bN{Q}$ (where $\bN{Q} = \bN{W_3} / \bN{W_1}$ in \eqref{eq:params}) and $\alpha, \beta$ taking at most $\rho(\bN{W_1})$ active values from \eqref{eq:rho-def}, so that
 \begin{equation*}
   u + v = (i + j + \eta) \bN{W_1} + \bigl((\alpha + \beta) \bmod \bN{W_1}\bigr), \qquad \eta := \biggl\lfloor \frac{\alpha + \beta}{\bN{W_1}} \biggr\rfloor \in \{0, 1\}.
 \end{equation*}
@@ -767,24 +767,24 @@ in $\pNC{K}[X]$ for $\eta \in \{0, 1\}$, and accumulate
 \label{eq:Z-stage2}
   Z_{t,k}(X) := \sum_{\alpha} \sum_{\eta=0}^{1} X^\eta \widetilde{U}_\alpha(X) \widetilde{V}_{\alpha,t,\eta}(X).
 \end{equation}
-Since $\log(7 \bN{Q} \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$ by \eqref{eq:W-est} and \eqref{eq:B3-def}, each product in \eqref{eq:Z-stage2} takes $O(\bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations via Lemma~\ref{lem:K-mul} and \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, while assembling $\widetilde{U}_\alpha$ and $\widetilde{V}_{\alpha,t,\eta}$ takes $O\bigl((\bN{Q} + \rho(\bN{W_3})) \bN{N_1}\bigr)$ bit operations per $\alpha$. Across all $\pNC{B_1} + 1$ channels, Stage~2 takes
+Since $\log(7 \bN{Q} \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$ by \eqref{eq:W-est} and \eqref{eq:B3-def}, each product in \eqref{eq:Z-stage2} takes $O(\bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations via Lemma~\ref{lem:K-mul} and \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, while assembling $\widetilde{U}_\alpha$ and $\widetilde{V}_{\alpha,t,\eta}$ takes $O\bigl((\bN{Q} + \rho(\bN{W_3})) \bN{N_1}\bigr)$ bit operations per $\alpha$. Across all $\pNC{B_1} + 2$ channel runs, Stage~2 takes
 \begin{align*}
   O\Bigl(J \pNC{B_1} \rho(\bN{W_1}) \bigl(\bN{Q} \bN{N_1} \bN{N_2} \bN{N_3} + \rho(\bN{W_3}) \bN{N_1}\bigr)\Bigr)
   &= O\biggl(m \cdot \frac{\pNC{B_1} \rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^2} \bN{N_3} + m \cdot \frac{\rho(\bN{W_3})}{\bN{W_3}} \pNC{B_1} \rho(\bN{W_1}) \bN{N_2}\biggr) \\
   &= O\biggl(m \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \frac{\bN{N_2}}{\bN{N_3}}\biggr)\biggr)
 \end{align*}
-bit operations by \eqref{eq:rho-W}, \eqref{eq:W1-W2}, \eqref{eq:param-scales}, and \eqref{eq:J-size}, using $O(J \bN{Q} \bN{N_1}) = O(m \bN{N_2} / \bN{W_1})$ bits of scratch space per channel by \eqref{eq:params} and \eqref{eq:J-size}.
+bit operations by \eqref{eq:rho-W}, \eqref{eq:W1-W2}, \eqref{eq:param-scales}, and \eqref{eq:J-size}, using $O(J \bN{Q} \bN{N_1}) = O(m \bN{N_2} / \bN{W_1})$ bits of scratch space per run by \eqref{eq:params} and \eqref{eq:J-size}.
 
-In Stage~3 for channel $t$, since $\log(2 \bN{Q}) = O(\bN{N_2} \bN{N_3})$ by \eqref{eq:W-est}, transposing the $J \times (2 \bN{Q})$ array over $\pNC{K}$ takes
+In Stage~3 for each run of channel $t$, since $\log(2 \bN{Q}) = O(\bN{N_2} \bN{N_3})$ by \eqref{eq:W-est}, transposing the $J \times (2 \bN{Q})$ array over $\pNC{K}$ takes
 \begin{equation*}
   O\bigl(J \bN{Q} \bN{N_1} \log(\min(J, 2 \bN{Q}) + 2)\bigr) = O\biggl(\frac{m \bN{N_2^2} \bN{N_3}}{\bN{N_1}}\biggr)
 \end{equation*}
-bit operations. Interpolate all $2 \bN{Q}$ columns via Lemmas~\ref{lem:K-mul} and~\ref{lem:geom} using Theorem~\ref{thm:openai}. By \eqref{eq:openai-mul}, \eqref{eq:W1-W2}, \eqref{eq:params}, \eqref{eq:param-scales}, \eqref{eq:K-mul}, \eqref{eq:geom}, and \eqref{eq:J-size}, across all $\pNC{B_1} + 1$ channels Stage~3 takes
+bit operations. Interpolate all $2 \bN{Q}$ columns via Lemmas~\ref{lem:K-mul} and~\ref{lem:geom} using Theorem~\ref{thm:openai}. By \eqref{eq:openai-mul}, \eqref{eq:W1-W2}, \eqref{eq:params}, \eqref{eq:param-scales}, \eqref{eq:K-mul}, \eqref{eq:geom}, and \eqref{eq:J-size}, across all $\pNC{B_1} + 2$ channel runs Stage~3 takes
 \begin{equation*}
   O\biggl(\bN{Q} \pNC{B_1} \cdot \frac{J \bN{N_1^2}}{\bN{N_1^{\kC{\kappa}}}} + \frac{m \bN{N_2^4} \bN{N_3}}{\bN{N_1}}\biggr)
   = O\biggl(m \cdot \frac{\bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}} + \frac{m \bN{N_2^4} \bN{N_3}}{\bN{N_1}}\biggr)
 \end{equation*}
-bit operations and $O(m \bN{N_2} / \bN{W_1})$ bits of scratch space per channel.
+bit operations and $O(m \bN{N_2} / \bN{W_1})$ bits of scratch space per run.
 
 Stage~4 recovers exact integers from the interpolated coefficients, certifies carry-free unpacking on channel $t = \pNC{B_1}$, and folds the parity bits of channels $0 \Le t < \pNC{B_1}$ into $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$. Fix a row $r \in \{0, \dotsc, 2 \bN{Q} - 1\}$, degree index $k \in \{0, \dotsc, J - 1\}$, and channel $t \in \{0, \dotsc, \pNC{B_1}\}$. For each shift offset $j \in \{0, \dotsc, 2 \pNC{B_2} - 2\}$, let $C_{r,t}(k, j) \in \Z_{\Ge 0}$ denote the channel-$t$ integer sum over pairs $(a, b)$ whose $Y$-degrees sum to $k$, whose inner $\pNC{B_2}$-indices sum to $j$, and whose $\bN{W_1}$-quotients plus carry $\eta$ sum to $r$. Every such pair satisfies $a + b = (k \pNC{B_2} + j) \bN{W_3} + r \bN{W_1} + u'$ for a unique $u' \in [0, \bN{W_1})$, so summing $C_{r,t}(k, j)$ over all $(k, j, r)$ yielding the same $\bN{W_1}$-block index $(k \pNC{B_2} + j + \lfloor r / \bN{Q} \rfloor) \bN{Q} + (r \bmod \bN{Q})$ partitions all pairs contributing to that block. By \eqref{eq:conv-tau}, the interpolated $Y^k$-coefficient of the polynomial with values $[X^r] Z_{t,0}(X), \dotsc, [X^r] Z_{t,J-1}(X)$ from \eqref{eq:Z-stage2} represents modulo $\pNC{p_0}$ the nonnegative integer
 \begin{equation}
@@ -815,7 +815,7 @@ Transpose this $1$-bit matrix to $(\ell, r')$ order via the MTM transposition su
 \begin{equation*}
   O\biggl(\frac{|\mathcal{I}|}{\bN{W_1}} \log(\bN{Q} + 2)\biggr) = O\biggl(\frac{m \bN{N_2} \bN{N_3}}{\bN{N_1}}\biggr)
 \end{equation*}
-bit operations and $O(m / \bN{W_1})$ bits of scratch space, and XOR the resulting $(|\mathcal{I}| / \bN{W_1})$-bit stream into bit position $t$ of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ in one linear scan of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$. By Lemma~\ref{lem:tau-moment}, \eqref{eq:conv-tau}, part~(b), and $m \Ge \pNC{n} / \bN{N_1^6}$, emitting the raw overflow flags writes $o(m / \bN{N_1^{12}})$ indices and takes $o(m / \bN{N_1^{10}})$ bit operations and $o(m / \bN{N_1^{10}})$ bits of scratch space. Across all $\pNC{B_1} + 1$ channels, the $\pNC{B_1}$ scans of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ and the transpositions therefore give
+bit operations and $O(m / \bN{W_1})$ bits of scratch space, and XOR the resulting $(|\mathcal{I}| / \bN{W_1})$-bit stream into bit position $t$ of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ in one linear scan of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$. By Lemma~\ref{lem:tau-moment}, \eqref{eq:conv-tau}, part~(b), and $m \Ge \pNC{n} / \bN{N_1^6}$, emitting the raw overflow flags writes $o(m / \bN{N_1^{12}})$ indices and takes $o(m / \bN{N_1^{10}})$ bit operations and $o(m / \bN{N_1^{10}})$ bits of scratch space. Across all $\pNC{B_1} + 2$ channel runs, the $\pNC{B_1}$ scans of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ and the transpositions therefore give
 \begin{equation*}
   O\biggl(\frac{|\mathcal{I}|}{\bN{W_1}} \pNC{B_1^2} + \frac{m \bN{N_2^3} \bN{N_3}}{\bN{N_1}}\biggr) = O\biggl(\frac{m \bN{N_2^4}}{\bN{N_1}}\biggr)
 \end{equation*}
@@ -886,7 +886,7 @@ with $\bN{W_3} \mid (\pNC{y_{\kC{s}}} + w \pNC{L_2}) / 2$. Putting
 \end{equation*}
 by \eqref{eq:h3-shift} every contributing pair $(a, b)$ is a distinct representation of $(\pNC{y_{\kC{s}}} + w \pNC{L_2}) / 2 + v < 2 \pNC{n}$ in $H_3$, so Lemma~\ref{lem:multiplicity} gives $[x^v] H_{3,w}(x) \Le \tau\bigl((\pNC{y_{\kC{s}}} + w \pNC{L_2}) / 2 + v\bigr)$.
 
-Following the four-stage pipeline of Lemma~\ref{lem:single-conv}, execute Stage~1 once per block $\sigma$ in $O(\bN{N} / \bN{N_1^{10}})$ bit operations and $o(\bN{N} / \bN{N_1^{10}})$ bits of scratch space. Process the $\pNC{B_1} + 1$ channels sequentially, one channel $t$ at a time, starting with $t = \pNC{B_1}$ and its unweighted companion packing. At each node $k \in \{0, \dotsc, \pNC{J_1} - 1\}$, form $\widetilde{U}_{\sigma,\alpha}(X)$ and $\widetilde{V}_{\sigma',\alpha,t,\eta}(X)$ from $U_\sigma$ and $V_{\sigma'}$ exactly as $\widetilde{U}_\alpha(X)$ and $\widetilde{V}_{\alpha,t,\eta}(X)$ in Stage~2 of Lemma~\ref{lem:single-conv}, and evaluate the block-indexed analogue of \eqref{eq:Z-stage2},
+Following the four-stage pipeline of Lemma~\ref{lem:single-conv}, execute Stage~1 once per block $\sigma$ in $O(\bN{N} / \bN{N_1^{10}})$ bit operations and $o(\bN{N} / \bN{N_1^{10}})$ bits of scratch space. Process the $\pNC{B_1} + 2$ channel runs sequentially, starting with the packed and unweighted companion runs for $t = \pNC{B_1}$ followed by $0 \Le t < \pNC{B_1}$. At each node $k \in \{0, \dotsc, \pNC{J_1} - 1\}$, form $\widetilde{U}_{\sigma,\alpha}(X)$ and $\widetilde{V}_{\sigma',\alpha,t,\eta}(X)$ from $U_\sigma$ and $V_{\sigma'}$ exactly as $\widetilde{U}_\alpha(X)$ and $\widetilde{V}_{\alpha,t,\eta}(X)$ in Stage~2 of Lemma~\ref{lem:single-conv}, and evaluate the block-indexed analogue of \eqref{eq:Z-stage2},
 \begin{equation*}
   Z_{w,t,k}(X) := \sum_{\alpha} \sum_{\eta = 0}^{1} X^\eta \sum_{\substack{0 \Le \sigma' < \sigma < \bN{h} \\ 2 \sigma - \sigma' - 1 = w}} \widetilde{U}_{\sigma,\alpha}(X) \widetilde{V}_{\sigma',\alpha,t,\eta}(X) \in \pNC{K}[X],
 \end{equation*}
@@ -902,17 +902,17 @@ and packing
 \end{equation}
 keeps all $2 \bN{Q}$-slices disjoint because $\deg_X(X^\eta \widetilde{U}_{\sigma,\alpha} \widetilde{V}_{\sigma',\alpha,t,\eta}) \Le 2 \bN{Q} - 1$, placing every pair $(\tilde{\sigma}, \tilde{\sigma}')$ into the slice indexed by $2 \tilde{\sigma} + \tilde{\sigma}' = w - \sigma_0$ and automatically summing pairs with the same $w$.
 
-At each level $\ell$, process the midpoints $\sigma_0 \equiv d_\ell \pmod{4 d_\ell}$ and $\sigma_0 \equiv 3 d_\ell \pmod{4 d_\ell}$ in two ascending passes; in each pass, the output $w$-intervals $[\sigma_0, \sigma_0 + 3 d_\ell - 3]$ are strictly disjoint and monotone. Each factor in \eqref{eq:h3-pack} has degree less than $4 \bN{Q} d_\ell$, so their product $\mathcal{U}(X) \mathcal{V}(X)$ has degree less than $6 \bN{Q} d_\ell$ and takes $O(d_\ell \bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations by \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, since $\log(28 \bN{Q} d_\ell \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$. Summing $\sum_{\sigma_0} d_\ell = \bN{h} / 2$ across $\log_2 \bN{h} = O(\bN{N_2})$ levels, all $\pNC{B_1} + 1$ channels, and $\pNC{J_1}$ nodes accumulates $Z_{\cdot, t, k}$ in two linear tape passes per level. Using $\bN{h} \pNC{J_1} \bN{N_1} = \Theta(\pNC{L_1} \bN{N_2} / \bN{W_3})$ from \eqref{eq:J1-size} and \eqref{eq:param-scales}, together with \eqref{eq:W1-W2} and \eqref{eq:params}, Stage~2 takes $O\bigl(\pNC{L_1} \exp(-(\log 2 - o(1)) \bN{N_2} / \bN{N_3})\bigr)$ bit operations and $O(\bN{h} \pNC{J_1} \bN{Q} \bN{N_1}) = O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits of scratch space per channel.
+At each level $\ell$, process the midpoints $\sigma_0 \equiv d_\ell \pmod{4 d_\ell}$ and $\sigma_0 \equiv 3 d_\ell \pmod{4 d_\ell}$ in two ascending passes; in each pass, the output $w$-intervals $[\sigma_0, \sigma_0 + 3 d_\ell - 3]$ are strictly disjoint and monotone. Each factor in \eqref{eq:h3-pack} has degree less than $4 \bN{Q} d_\ell$, so their product $\mathcal{U}(X) \mathcal{V}(X)$ has degree less than $6 \bN{Q} d_\ell$ and takes $O(d_\ell \bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations by \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, since $\log(28 \bN{Q} d_\ell \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$. Summing $\sum_{\sigma_0} d_\ell = \bN{h} / 2$ across $\log_2 \bN{h} = O(\bN{N_2})$ levels, all $\pNC{B_1} + 2$ channel runs, and $\pNC{J_1}$ nodes accumulates $Z_{\cdot, t, k}$ in two linear tape passes per level. Using $\bN{h} \pNC{J_1} \bN{N_1} = \Theta(\pNC{L_1} \bN{N_2} / \bN{W_3})$ from \eqref{eq:J1-size} and \eqref{eq:param-scales}, together with \eqref{eq:W1-W2} and \eqref{eq:params}, Stage~2 takes $O\bigl(\pNC{L_1} \exp(-(\log 2 - o(1)) \bN{N_2} / \bN{N_3})\bigr)$ bit operations and $O(\bN{h} \pNC{J_1} \bN{Q} \bN{N_1}) = O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits of scratch space per run.
 
 In Stage~3, transposing $(k, w, r) \mapsto (w, r, k)$ and running inverse geometric interpolation once per output block $w$ in ascending order via Theorem~\ref{thm:openai}, \eqref{eq:openai-mul}, \eqref{eq:geom}, and \eqref{eq:J1-size} take
 \begin{equation*}
   O\biggl(\frac{\pNC{L_1} \bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}} + \frac{\pNC{L_1} \bN{N_2^4} \bN{N_3}}{\bN{N_1}}\biggr)
 \end{equation*}
-bit operations across all channels and $O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits of scratch space.
+bit operations across all runs and $O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits of scratch space.
 
 In Stage~4, run carry detection via Lemma~\ref{lem:carry} and \eqref{eq:carry} on $t = \pNC{B_1}$ to emit raw overflow flags inside $\pNC{\mathcal{S}_{\kC{s}}}$. For each $t \in \{0, \dotsc, \pNC{B_1} - 1\}$ and each ascending block $w$, fold the $r \Ge \bN{Q}$ carries across two scratch tapes and transpose the resulting $\bN{Q} \times (2 \pNC{L_2} / \bN{W_3})$ parity bit matrix in $O((\pNC{L_2} / \bN{W_1}) \bN{N_2} \bN{N_3})$ bit operations. Maintain a rolling overlap buffer tape $(c_0, c_1, c_2)$ of three zero-initialized chunks of $\pNC{L_2} / (2 \bN{W_1})$ bits each. For each incoming four-chunk transposed block $(d_0, d_1, d_2, d_3)$, emit $c_0 \oplus d_0$ clipped to $\pNC{\mathcal{S}_{\kC{s}}}$ and update the buffer to $(c_1 \oplus d_1,\, c_2 \oplus d_2,\, d_3)$, then XOR the emitted stream into bit $t$ of $\pNC{\mathcal{T}_{\kC{s}}}$ in one linear pass.
 
-At the boundaries, for $s = 0$ no off-diagonal pair satisfies $a^2 - 2 b^2 < \pNC{L_2} / 2$ by \eqref{eq:h3-shift}, so the initial $\pNC{L_2} / (2 \bN{W_1})$ blocks of $\pNC{\mathcal{T}_{\kC{0}}}$ are skipped. After $w = 2 \bN{h} - 3$, the three buffered chunks start at $\pNC{y_{\kC{s}}} / 2 + (\bN{h} - 1) \pNC{L_2} > (s + 1) \pNC{L_1}$ and lie strictly outside $\pNC{\mathcal{S}_{\kC{s}}}$. Across all $\pNC{B_1} + 1$ channels, Stage~4 takes $O(\pNC{L_1} \bN{N_2^4} / \bN{N_1})$ bit operations.
+At the boundaries, for $s = 0$ no off-diagonal pair satisfies $a^2 - 2 b^2 < \pNC{L_2} / 2$ by \eqref{eq:h3-shift}, so the initial $\pNC{L_2} / (2 \bN{W_1})$ blocks of $\pNC{\mathcal{T}_{\kC{0}}}$ are skipped. After $w = 2 \bN{h} - 3$, the three buffered chunks start at $\pNC{y_{\kC{s}}} / 2 + (\bN{h} - 1) \pNC{L_2} > (s + 1) \pNC{L_1}$ and lie strictly outside $\pNC{\mathcal{S}_{\kC{s}}}$. Across all $\pNC{B_1} + 2$ channel runs, Stage~4 takes $O(\pNC{L_1} \bN{N_2^4} / \bN{N_1})$ bit operations.
 
 For diagonal pairs with $\sigma' = \sigma$, $a \Ge 2 b$, and $a^2 - 2 b^2 \in \pNC{\mathcal{S}_{\kC{s}}}$, each block $\sigma$ constrains both $a$ and $2 b$ to an interval of length $O\bigl(\pNC{L_2} / \sqrt{\pNC{y_{\kC{s}}} + (\sigma + 1) \pNC{L_2}}\bigr)$, yielding
 \begin{equation*}
@@ -1268,7 +1268,7 @@ which is computable from $\bN{W_1}$ and $\rho(\bN{W_1})$ in $\operatorname{poly}
 \label{eq:L0-def}
   \pNC{L_0} := 2 \pNC{B_2} \bN{W_3} \biggl\lceil \frac{\bN{N} + 1}{2 \bN{K_0} \pNC{B_2} \bN{W_3}} \biggr\rceil,
 \end{equation}
-so that $2 \pNC{B_2} \bN{W_3} \mid \bN{K_0} \pNC{L_0} = (1 + o(1)) \bN{N}$, partitioning $[0, \bN{K_0} \pNC{L_0})$ into $\bN{K_0}$ segments $[s \pNC{L_0}, (s + 1) \pNC{L_0})$ ($0 \Le s < \bN{K_0}$).
+so that $2 \pNC{B_2} \bN{W_3} \mid \bN{K_0} \pNC{L_0} = (1 + o(1)) \bN{N}$, partitioning $[0, \bN{K_0} \pNC{L_0})$ into $\bN{K_0}$ segments $[s \pNC{L_0}, (s + 1) \pNC{L_0})$ ($0 \Le s < \bN{K_0}$). Replacing $\pNC{n} = \bN{R_1} \pNC{L_1}$ by $\bN{K_0} \pNC{L_0}$ (which satisfies $2 \pNC{B_2} \bN{W_3} \mid \bN{K_0} \pNC{L_0}$ and $2 \pNC{L_0} > \pNC{n_0} > \sqrt{\bN{K_0} \pNC{L_0}}$) preserves Lemma~\ref{lem:crowded-aks}, Remark~\ref{rem:interval-A}, Theorem~\ref{thm:counting}, and Proposition~\ref{prop:elim}.
 
 First run the Theorem~\ref{thm:gap} algorithm up to $2 \pNC{L_0}$ from \eqref{eq:L0-def} to construct a gap-encoded base prime tape holding all primes $p \Le 2 \pNC{L_0}$ in $O(\bN{N} / \bN{K_0})$ bit operations and $O(\bN{N} \bN{N_2} / (\bN{K_0} \bN{N_1}))$ bits of working space. Precompute the boundary counts $\pi(j \pNC{W_2} - 1)$ ($1 \Le j \Le \bN{K_0} \pNC{L_0} / \pNC{W_2}$) via Theorem~\ref{thm:counting} on $[0, \bN{K_0} \pNC{L_0})$ (using $O(\bN{N} / \bN{N_1^2})$ bit operations and bits of working space) and generate the sorted higher-power triples $(m, p, \nu)$ ($\nu \Ge 2$, $m^2 p^\nu < \bN{K_0} \pNC{L_0}$) once; both tapes occupy $o(\bN{N} / \bN{N_1^2})$ bits.
 
