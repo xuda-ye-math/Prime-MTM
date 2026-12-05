@@ -176,7 +176,7 @@ Theorem~\ref{thm:gap} (gap output) & MTM & Yes & $O\biggl(N \exp\biggl(-\bigl(\l
 \section{Preliminaries and number-theoretic bounds}
 \label{sec:prelim}
 
-All logarithms are natural unless a base is written explicitly, and $\omega(m)$ denotes the number of distinct prime factors of $m$. Constants implied by $O(\cdot)$, $\Omega(\cdot)$, $\Theta(\cdot)$, and $\ll$ are absolute. Bounded values of $\bN{N}$ are handled by a fixed table, and we assume $\bN{N}$ is sufficiently large. From this section onward, we color-code symbols by their dependence on the input bound $\bN{N}$ and the fixed polynomial exponent $\pNC{c} \Ge 2$ introduced in Section~\ref{subsec:external}: \bN{blue} marks $\bN{N}$ and quantities depending only on $\bN{N}$, and \pNC{pink} marks $\pNC{c}$ and all quantities depending on $\pNC{c}$, including those depending on both $\bN{N}$ and $\pNC{c}$; symbols independent of $\bN{N}$ and $\pNC{c}$, as well as generic inputs to standalone lemmas, remain black.
+All logarithms are natural unless a base is written explicitly, and $\omega(m)$ denotes the number of distinct prime factors of $m$. Constants implied by $O(\cdot)$, $\Omega(\cdot)$, and $\Theta(\cdot)$ are absolute. Bounded values of $\bN{N}$ are handled by a fixed table, and we assume $\bN{N}$ is sufficiently large. From this section onward, we color-code symbols by their dependence on the input bound $\bN{N}$ and the fixed polynomial exponent $\pNC{c} \Ge 2$ introduced in Section~\ref{subsec:external}: \bN{blue} marks $\bN{N}$ and quantities depending only on $\bN{N}$, and \pNC{pink} marks $\pNC{c}$ and all quantities depending on $\pNC{c}$, including those depending on both $\bN{N}$ and $\pNC{c}$; symbols independent of $\bN{N}$ and $\pNC{c}$, as well as generic inputs to standalone lemmas, remain black.
 
 For $\bN{N} \Ge 16$, define the iterated logarithms
 \begin{equation}
@@ -275,7 +275,7 @@ Then
 \end{equation}
 \end{theorem}
 
-An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 2$, the higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$ number $\sum_{p^2 < X} \sum_{\nu \Ge 2} O(\sqrt{X / p^\nu}) = O(\sqrt{X} \log\log X)$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
+An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 2$, there are at most $\sum_{p^2 < X} \sum_{\nu \Ge 2} \sqrt{X / p^\nu} = O(\sqrt{X} \log\log X)$ higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
 
 The second input is the sub-$M \log M$ deterministic integer multiplication theorem of \citet{openai2026intmul}.
 
@@ -306,7 +306,7 @@ For any odd squarefree integer $U$, define the quadratic-residue count
 which equals the number of squares in $\Z / U \Z$ and the size of any translate of $d$ times the set of squares whenever $\gcd(d, U) = 1$. Since $20 \log 2 > 12$ and $\prod_{p \mid \bN{W_3}} (1 + 1 / p) = O(\bN{N_2} \bN{N_3}) = \bN{N_1^{\kC{o(1)}}}$ by Mertens' theorem \citep[Theorem~2.7]{montgomery2007multiplicative}, \eqref{eq:W-est} and \eqref{eq:rho-def} yield
 \begin{equation}
 \label{eq:rho-W}
-  \frac{\rho(\bN{W_3})}{\bN{W_3}} = \bN{N_1^{\kC{-20 \log 2 + o(1)}}} \Le \bN{N_1^{-12}}
+  \frac{\rho(\bN{W_3})}{\bN{W_3}} = \bN{N_1^{\kC{-20 \log 2 + o(1)}}}, \qquad \frac{\rho(\bN{W_3})}{\bN{W_3}} \Le \bN{N_1^{-12}}
 \end{equation}
 for large $\bN{N}$.
 
@@ -349,18 +349,24 @@ so $\bN{p^\ast} \mid \bN{U_1}$. Define
     \bN{U_1} / \bN{p^\ast}, & \bN{U_1} > \bN{\widehat{N}_1} / 500.
   \end{cases}
 \end{equation*}
-By \eqref{eq:Nhat}, for large $\bN{N}$ we obtain $\bN{N_1} / 2000 \Le \bN{W_1} \Le (\bN{N_1} + 2) / 501 \Le \bN{N_1} / 500$ in the first case, and $\bN{U_1} / 3 \in (\bN{N_1} / 1503, \bN{N_1} / 500]$ in the second, where $3 \mid \bN{U_1}$ because $\bN{k} \Ge 2$. In the third case, $\bN{U_1} / \bN{p^\ast} \in (\bN{\widehat{N}_1} / 2000, \bN{\widehat{N}_1} / 1000) \subset [\bN{N_1} / 2000, \bN{N_1} / 500]$. Deleting at most one prime factor from $\bN{U_1}$ multiplies $\rho(\bN{U_1}) / \bN{U_1}$ by less than $2$, while $\omega(\bN{U_1}) = \pi(\bN{p_k}) - 1 = (1 + o(1)) \bN{N_2} / \bN{N_3}$ by \eqref{eq:U1-bounds} and the prime number theorem. Combining \eqref{eq:rho-def} with Mertens' theorem \citep[Theorem~2.7]{montgomery2007multiplicative} gives the stated asymptotic for $\rho(\bN{W_1}) / \bN{W_1}$.
+By \eqref{eq:Nhat}, for large $\bN{N}$ we obtain (noting $3 \mid \bN{U_1}$ since $\bN{k} \Ge 2$)
+\begin{equation*}
+  \frac{\bN{N_1}}{2000} \Le \bN{W_1} \Le \frac{\bN{N_1} + 2}{501} \Le \frac{\bN{N_1}}{500}, \qquad
+  \frac{\bN{U_1}}{3} \in \biggl(\frac{\bN{N_1}}{1503},\, \frac{\bN{N_1} + 2}{1500}\biggr], \qquad
+  \frac{\bN{U_1}}{\bN{p^\ast}} \in \biggl(\frac{\bN{\widehat{N}_1}}{2000},\, \frac{\bN{\widehat{N}_1}}{1000}\biggr)
+\end{equation*}
+in the three cases respectively, so $\bN{W_1} \in [\bN{N_1} / 2000, \bN{N_1} / 500]$ in every case. Deleting at most one prime factor from $\bN{U_1}$ multiplies $\rho(\bN{U_1}) / \bN{U_1}$ by less than $2$, while $\omega(\bN{U_1}) = \pi(\bN{p_k}) - 1 = (1 + o(1)) \bN{N_2} / \bN{N_3}$ by \eqref{eq:U1-bounds} and the prime number theorem. Combining \eqref{eq:rho-def} with Mertens' theorem \citep[Theorem~2.7]{montgomery2007multiplicative} gives the stated asymptotic for $\rho(\bN{W_1}) / \bN{W_1}$.
 
 To form $\pNC{W_2}$, multiply $\bN{W_1}$ successively by consecutive odd primes $p > \bN{p_k}$ until first reaching or exceeding $\bN{\widehat{N}_1^{\kC{2} \pNC{c} \kC{+ 11}}}$, and let $\pNC{p_m}$ be the largest prime factor of $\pNC{W_2}$. Because $\pNC{W_2}$ is the odd primorial up to $\pNC{p_m}$ divided by at most one prime at most $\bN{p_k}$, minimality gives $\pNC{W_2} / \pNC{p_m} < \bN{\widehat{N}_1^{\kC{2} \pNC{c} \kC{+ 11}}} \Le \pNC{W_2}$, and hence
 \begin{equation*}
-  \vartheta(\pNC{p_{m-1}}) \Le (2 \pNC{c} + 11 + o(1)) \bN{N_2} \Le \vartheta(\pNC{p_m})
+  \vartheta(\pNC{p_{m-1}}) - \log(2 \bN{p_k}) < (2 \pNC{c} + 11) \log \bN{\widehat{N}_1} \Le \vartheta(\pNC{p_m}).
 \end{equation*}
-by \eqref{eq:Nhat}. By the prime number theorem \citep{montgomery2007multiplicative}, $\pNC{p_m} = (2 \pNC{c} + 11 + o(1)) \bN{N_2}$, which is smaller than the largest prime factor $(20 + o(1)) \bN{N_2} \bN{N_3}$ of $\bN{W_3}$ by \eqref{eq:W-est}, so $\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3}$ for large $\bN{N}$. Minimality of $\pNC{p_m}$ and the prime number theorem \citep{montgomery2007multiplicative} also give
+Since $\log(2 \bN{p_k}) = O(\bN{N_3}) = o(\bN{N_2})$ by \eqref{eq:U1-bounds} and $\log \bN{\widehat{N}_1} = \bN{N_2} + o(1)$ by \eqref{eq:Nhat}, the prime number theorem \citep{montgomery2007multiplicative} yields $\pNC{p_m} = (2 \pNC{c} + 11 + o(1)) \bN{N_2}$, which is smaller than the largest prime factor $(20 + o(1)) \bN{N_2} \bN{N_3}$ of $\bN{W_3}$ by \eqref{eq:W-est}, so $\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3}$ for large $\bN{N}$. Minimality of $\pNC{p_m}$ and the prime number theorem \citep{montgomery2007multiplicative} also give
 \begin{equation*}
   \pNC{W_2} < \pNC{p_m} \bN{\widehat{N}_1^{\kC{2} \pNC{c} \kC{+ 11}}} \Le \bN{N_1^{\kC{2} \pNC{c} \kC{+ 12}}}, \qquad
   \omega(\pNC{W_2}) = \pi(\pNC{p_m}) - O(1) = (2 \pNC{c} + 11 + o(1)) \frac{\bN{N_2}}{\bN{N_3}},
 \end{equation*}
-which implies $2^{\omega(\pNC{W_2})} = \bN{N_1^{\kC{o(1)}}}$ and proves \eqref{eq:W1-W2}. Finally, finding all primes up to $\pNC{p_m} = O(\bN{N_2})$ and locating $\bN{p^\ast}$ by trial division, together with forming the $O(\bN{N_2})$-bit products $\bN{W_1}$ and $\pNC{W_2}$, takes $\operatorname{poly}(\bN{N_2}) \ll \bN{N_1^{\kC{O(1)}}}$ bit operations and $O(\bN{N_2}) \ll O(\bN{N_1})$ bits of working space.
+which implies $2^{\omega(\pNC{W_2})} = \bN{N_1^{\kC{o(1)}}}$ and proves \eqref{eq:W1-W2}. Finally, finding all primes up to $\pNC{p_m} = O(\bN{N_2})$ and locating $\bN{p^\ast}$ by trial division, together with forming the $O(\bN{N_2})$-bit products $\bN{W_1}$ and $\pNC{W_2}$, takes $\operatorname{poly}(\bN{N_2}) = o(\bN{N_1})$ bit operations and $O(\bN{N_2}) = o(\bN{N_1})$ bits of working space.
 \end{proof}
 
 Define the quotient $\bN{Q}$, the $\Theta(\bN{N_2})$-scale parameters $\bN{R_1}, \bN{R_2}, \pNC{R_3}, \pNC{R_4}$, the syndrome width $\pNC{B_1}$, the packing height $\pNC{B_2}$, the segment length $\pNC{L_1}$, and the aligned bound $\pNC{n}$ by
@@ -593,7 +599,7 @@ Every pair $(d_1, d_2)$ of positive divisors of $m \Le X$ maps injectively to $(
 \subsection{Extension field arithmetic and geometric transforms}
 \label{subsec:field-K}
 
-We construct a quartic extension $\pNC{K} \cong \F_{\pNC{p_0^4}}$ of a prime field with $\pNC{p_0} \asymp \pNC{n^{\kC{1/3}}}$ so that $|\pNC{K^{\kC{\times}}}| \gg 8 \pNC{n}$ and polynomial multiplication in $\pNC{K}[Y]$ reduces to Theorem~\ref{thm:openai} with constant-factor bit-length overhead.
+We construct a quartic extension $\pNC{K} \cong \F_{\pNC{p_0^4}}$ of a prime field with $\pNC{p_0} \asymp \pNC{n^{\kC{1/3}}}$ so that $|\pNC{K^{\kC{\times}}}| = \pNC{p_0^4} - 1 > 8 \pNC{n}$ and polynomial multiplication in $\pNC{K}[Y]$ reduces to Theorem~\ref{thm:openai} with constant-factor bit-length overhead.
 
 \begin{lemma}
 \label{lem:K-mul}
@@ -771,9 +777,9 @@ Stage~4 recovers exact integers from the interpolated coefficients, certifies ca
     0 &\Le C_{r,t}(k, j) \Le C_{r,\pNC{B_1}}(k, j) \Le \sum_{u=0}^{\bN{W_1} - 1} \tau\bigl(x_0 + (k \pNC{B_2} + j) \bN{W_3} + r \bN{W_1} + u\bigr),
   \end{aligned}
 \end{equation}
-with any term having index outside $[x_0, x_0 + 2 m) \cap [1, 2 \pNC{n})$ equal to $0$, matching the convolution \eqref{eq:conv-def} modulo $2$. By \eqref{eq:params}, $(2 \pNC{B_2} - 2) \pNC{R_4} < \bN{N_1} / 6$, so $2^{(2 \pNC{B_2} - 2) \pNC{R_4}} < e^{0.12 \bN{N_1}}$. By the divisor bound $\max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$ \citep[Theorem~2.11]{montgomery2007multiplicative}, we obtain $C_{r,\pNC{B_1}}(k, j) \Le e^{o(\bN{N_1})}$ and hence
+with any term having index outside $[x_0, x_0 + 2 m) \cap [1, 2 \pNC{n})$ equal to $0$, matching the convolution \eqref{eq:conv-def} modulo $2$. By \eqref{eq:params}, $(2 \pNC{B_2} - 2) \pNC{R_4} < \bN{N_1} / 6$, so $2^{(2 \pNC{B_2} - 2) \pNC{R_4}} < e^{0.12 \bN{N_1}}$. By the divisor bound $\max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$ \citep[Theorem~2.11]{montgomery2007multiplicative}, we have $C_{r,\pNC{B_1}}(k, j) \Le \bN{W_1} \max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$, so
 \begin{equation*}
-  I_{r,\pNC{B_1}}(k) \Le (2 \pNC{B_2} - 1) e^{o(\bN{N_1})} e^{0.12 \bN{N_1}} < e^{\bN{N_1} / 3} \Le \pNC{p_0}
+  I_{r,\pNC{B_1}}(k) \Le (2 \pNC{B_2} - 1) \, e^{0.12 \bN{N_1}} \bN{W_1} \max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) < e^{\bN{N_1} / 3} \Le \pNC{p_0}
 \end{equation*}
 for large $\bN{N}$. Every interpolated value in $[0, \pNC{p_0})$ therefore equals the exact integer $I_{r,t}(k)$ in \eqref{eq:I-rep} without wrap-around modulo $\pNC{p_0}$. The unweighted companion packing similarly recovers the exact sums
 \begin{equation*}
@@ -954,7 +960,7 @@ Writing each $x \in [1, 2 \pNC{n}]$ as $x = 2^a y$ with $a \in \Z_{\Ge 0}$ and $
 \label{eq:log-approx}
   \pNC{f}(x) := \pNC{T} a + \biggl\lfloor \frac{\pNC{T} \pNC{\ell}(y)}{\pNC{\ell}(2)} \biggr\rfloor.
 \end{equation}
-For $y \in [1, 2]$, $(y - 1) / (y + 1) \in [0, 1/3]$ implies $|\log y - \pNC{\ell}(y)| < 3^{-20 \pNC{\lambda}} \ll \pNC{T^{-1}}$, and monotonicity of $\pNC{\ell}(y)$ with $0 \Le \pNC{\ell}(y) < \pNC{\ell}(2)$ on $[1, 2)$ makes $\pNC{f}$ non-decreasing across powers of $2$. Thus \eqref{eq:log-approx} satisfies $|\pNC{f}(x) - \pNC{T} \log_2 x| \Le 2$ for $1 \Le x \Le 2 \pNC{n}$, and evaluating $\pNC{f}(x)$ takes $O(\pNC{\lambda^{c}})$ bit operations and $O(\pNC{\lambda^{c}})$ bits of working space for $\pNC{c} \Ge 2$ in \eqref{eq:aks-cost}. Setting $\pNC{D} := \pNC{f}(\pNC{n}) = \Theta(\pNC{n} / \pNC{\lambda^{\kC{\pNC{c} + 5}}})$, define
+For $y \in [1, 2]$, $(y - 1) / (y + 1) \in [0, 1/3]$ implies $|\log y - \pNC{\ell}(y)| < 3^{-20 \pNC{\lambda}} = o(\pNC{T^{-1}})$, and monotonicity of $\pNC{\ell}(y)$ with $0 \Le \pNC{\ell}(y) < \pNC{\ell}(2)$ on $[1, 2)$ makes $\pNC{f}$ non-decreasing across powers of $2$. Thus \eqref{eq:log-approx} satisfies $|\pNC{f}(x) - \pNC{T} \log_2 x| \Le 2$ for $1 \Le x \Le 2 \pNC{n}$, and evaluating $\pNC{f}(x)$ takes $O(\pNC{\lambda^{c}})$ bit operations and $O(\pNC{\lambda^{c}})$ bits of working space for $\pNC{c} \Ge 2$ in \eqref{eq:aks-cost}. Setting $\pNC{D} := \pNC{f}(\pNC{n}) = \Theta(\pNC{n} / \pNC{\lambda^{\kC{\pNC{c} + 5}}})$, define
 \begin{equation}
 \label{eq:HG-def}
   \pNC{H}(Z) := \sum_{k=1}^{\pNC{n}} Z^{\pNC{f}(k)}, \qquad
@@ -970,7 +976,12 @@ Since $\pNC{f}(p) \Ge \pNC{T}$ for every prime $p \Ge 2$ and $\pNC{D} \Le \pNC{T
 \begin{equation*}
   k d \Le x \qquad \text{and} \qquad \pNC{f}(k) + \sum_{p \mid d} \pNC{f}(p) \Le \pNC{f}(x)
 \end{equation*}
-for some $x \in [1, \pNC{n}]$, setting $m := k d$ and applying $|\pNC{f}(u) - \pNC{T} \log_2 u| \Le 2$ to $k$, $x$, and each $p \mid d$ gives $|\pNC{T} \log_2(m / x)| \Le 2 (\omega(d) + 2) \Le 2 (\pNC{\lambda} + 1)$. Hence $m \Le 2 \pNC{n}$ and $|m - x| \Le 2 x \cdot 2 (\log 2)(\pNC{\lambda} + 1) / \pNC{T} \Le \pNC{\Delta_0}$ by \eqref{eq:Delta0}. Because $2 \pNC{\Delta_0} + 1 < \bN{N_1^{\kC{2} \pNC{c} \kC{+ 11}}} \Le \pNC{W_2}$ by \eqref{eq:W1-W2}, the neighborhoods of $j \pNC{W_2} - 1$ are disjoint and lie in
+for some $x \in [1, \pNC{n}]$, setting $m := k d$ and applying $|\pNC{f}(u) - \pNC{T} \log_2 u| \Le 2$ to $k$, $x$, and each $p \mid d$ gives $m < 2 x \Le 2 \pNC{n}$ for large $\bN{N}$ (since $2 (\pNC{\lambda} + 1) / \pNC{T} = o(1)$) and, by \eqref{eq:Delta0},
+\begin{equation*}
+  \bigl|\pNC{T} \log_2(m / x)\bigr| \Le 2 \bigl(\omega(d) + 2\bigr) \Le 2 (\pNC{\lambda} + 1), \qquad
+  |m - x| \Le 2 x \cdot \frac{2 (\log 2)(\pNC{\lambda} + 1)}{\pNC{T}} \Le \pNC{\Delta_0}.
+\end{equation*}
+Because $2 \pNC{\Delta_0} + 1 < \bN{N_1^{\kC{2} \pNC{c} \kC{+ 11}}} \Le \pNC{W_2}$ by \eqref{eq:W1-W2}, the neighborhoods of $j \pNC{W_2} - 1$ are disjoint and lie in
 \begin{equation}
 \label{eq:E-set}
   \pNC{\mathcal{E}} := \bigl\{j \pNC{W_2} + t : 1 \Le j \Le \pNC{n} / \pNC{W_2},\; -\pNC{\Delta_0} - 1 \Le t \Le \pNC{\Delta_0} - 1,\; 1 \Le j \pNC{W_2} + t \Le 2 \pNC{n}\bigr\}.
@@ -1005,9 +1016,13 @@ bit operations and $O(\pNC{D} \pNC{\lambda}) = O(\bN{N} / \bN{N_1^2})$ bits of w
 \label{eq:C-tilde}
   \pNC{\widetilde{C}}(v) := \sum_{i=0}^{v} [Z^i]\bigl(\pNC{H}(Z) \pNC{G}(Z)\bigr), \qquad 0 \Le v \Le \pNC{D}.
 \end{equation}
-By the disagreement bound above at $x = \pNC{n}$, every pair $(k, d)$ contributing to $\pNC{\widetilde{C}}(v)$ satisfies $k d \Le 2 \pNC{n}$. Using \eqref{eq:count-params} for $\pNC{q_1} \pNC{q_2} / 2 > \pNC{D^{2}} \gg \pNC{n} \bN{N_1}$, we obtain
+By the disagreement bound above at $x = \pNC{n}$, every pair $(k, d)$ contributing to $\pNC{\widetilde{C}}(v)$ satisfies $k d \Le 2 \pNC{n}$. Because $\pNC{q_1} \pNC{q_2} / 2 > (\pNC{D} + 1)^2 > \pNC{D^{2}}$ and $\pNC{D^{2}} = \Theta(\pNC{n^{2}} / \pNC{\lambda^{\kC{2 \pNC{c} + 10}}})$ by \eqref{eq:count-params}, for large $\bN{N}$ we obtain
 \begin{equation*}
-  \bigl|\pNC{\widetilde{C}}(v)\bigr| \Le \sum_{m \Le 2 \pNC{n}} \tau(m) = O(\pNC{n} \bN{N_1}) < \frac{\pNC{q_1} \pNC{q_2}}{2},
+  \bigl|\pNC{\widetilde{C}}(v)\bigr|
+  \Le \sum_{m \Le 2 \pNC{n}} \tau(m)
+  \Le 2 \pNC{n} \bigl(\log(2 \pNC{n}) + 1\bigr)
+  < \pNC{D^{2}}
+  < \frac{\pNC{q_1} \pNC{q_2}}{2},
 \end{equation*}
 so the Chinese remainder theorem recovers every $\pNC{\widetilde{C}}(v)$ in \eqref{eq:C-tilde} exactly from its residues modulo $\pNC{q_1}$ and $\pNC{q_2}$.
 
@@ -1031,8 +1046,8 @@ Because $\gcd(\pNC{W_2} / g_t,\, t / g_t) = 1$, every divisor $d$ of $j (\pNC{W_
 \begin{align*}
   \sum_{m \in \pNC{\mathcal{E}}} \tau(m)
   &\Le 2 \sum_{t = -\pNC{\Delta_0} - 1}^{\pNC{\Delta_0} - 1} \tau(g_t) \sum_{\substack{d \Le \sqrt{2 \pNC{n}} \\ \gcd(d, \pNC{W_2} / g_t) = 1}} \biggl(\frac{\pNC{n}}{\pNC{W_2} d} + 1\biggr) \\
-  &\ll \pNC{\Delta_0} 2^{\omega(\pNC{W_2})} \biggl(\sqrt{\pNC{n}} + \frac{\pNC{n} \bN{N_1}}{\pNC{W_2}}\biggr)
-  = O\biggl(\pNC{\Delta_0} \bN{N_1^{\kC{o(1)}}} \sqrt{\pNC{n}} + \frac{\pNC{n}}{\bN{N_1^{\pNC{c} \kC{+ 3 - o(1)}}}}\biggr).
+  &\Le (4 \pNC{\Delta_0} + 2) \, 2^{\omega(\pNC{W_2})} \biggl(\frac{\pNC{n}}{\pNC{W_2}} \bigl(\log\sqrt{2 \pNC{n}} + 1\bigr) + \sqrt{2 \pNC{n}}\biggr) \\
+  &= O\biggl(\pNC{\Delta_0} \bN{N_1^{\kC{o(1)}}} \sqrt{\pNC{n}} + \frac{\pNC{n}}{\bN{N_1^{\pNC{c} \kC{+ 3 - o(1)}}}}\biggr).
 \end{align*}
 Multiplying by $O(\pNC{\lambda^{c}})$ bit operations per divisor from \eqref{eq:aks-cost} gives $O(\bN{N} / \bN{N_1^2})$ bit operations.
 
@@ -1139,7 +1154,7 @@ For each $a \in \mathcal{A}_r$ in \eqref{eq:bands}, we have $a^2 p \in [X, X')$ 
   \beta_a' := \biggl\lceil \frac{X'}{a^2} \biggr\rceil, \qquad
   |\mathcal{R}_a| = O\biggl(\frac{\Delta}{a^2 \bN{N_1}}\biggr)
 \end{equation*}
-by the Brun--Titchmarsh theorem \citep[Theorem~3.9]{montgomery2007multiplicative}, since $\Delta / a^2 \Ge X^{1/2} / \bN{N_1} \Ge \pNC{n^{\kC{3/10 - o(1)}}}$. The prefix of $\bN{\mathcal{P}}$ up to $\beta_a' \Le 9 X / a^2$ has bit length $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1})$ by \eqref{eq:jensen}, so scanning $\bN{\mathcal{P}}$ with two LSB-first stripped countdown registers $\beta_a - p$ and $\beta_a' - p$ takes $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1^2})$ bit operations by the potential argument \eqref{eq:potential} of Lemma~\ref{lem:merge}. Writing $\delta_k$ for the consecutive prime gaps in $[\beta_a, \beta_a')$, computing the scaled gaps $a^2 \delta_k$ by schoolbook multiplication takes $O(r \bN{N_2} \Delta / (a^2 \bN{N_1}))$ bit operations by \eqref{eq:jensen}. Summing over $a \in \mathcal{A}_r$ yields
+by the Brun--Titchmarsh theorem \citep[Theorem~3.9]{montgomery2007multiplicative}, since $\Delta / a^2 \Ge X^{1/2} / \bN{N_1} \Ge \pNC{n^{\kC{3/10}}} / \bN{N_1}$. The prefix of $\bN{\mathcal{P}}$ up to $\beta_a' \Le 9 X / a^2$ has bit length $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1})$ by \eqref{eq:jensen}, so scanning $\bN{\mathcal{P}}$ with two LSB-first stripped countdown registers $\beta_a - p$ and $\beta_a' - p$ takes $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1^2})$ bit operations by the potential argument \eqref{eq:potential} of Lemma~\ref{lem:merge}. Writing $\delta_k$ for the consecutive prime gaps in $[\beta_a, \beta_a')$, computing the scaled gaps $a^2 \delta_k$ by schoolbook multiplication takes $O(r \bN{N_2} \Delta / (a^2 \bN{N_1}))$ bit operations by \eqref{eq:jensen}. Summing over $a \in \mathcal{A}_r$ yields
 \begin{equation*}
   O\biggl(\frac{X \bN{N_2}}{2^r \bN{N_1}} + \frac{r \bN{N_2} \Delta}{2^r \bN{N_1}} + 2^r \bN{N_1^2}\biggr)
 \end{equation*}
@@ -1156,7 +1171,12 @@ By Lemma~\ref{lem:merge}, all $r$ passes take $O\bigl(r 2^r \bN{N_1} + r (r + \b
 \end{equation*}
 items, so merging $\mathcal{G}_r$ and $\mathcal{M}$ takes $O\bigl(\bN{N_1} + (r + \bN{N_2}) \Delta / (2^r \bN{N_1})\bigr)$ bit operations. Summing over $r_{\min} \Le r \Le r_0$ with $2^{r_{\min}} \asymp A$ gives $O(X \bN{N_2} / (A \bN{N_1}) + \Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
 
-For the tail band $\mathcal{A}_0$ in \eqref{eq:bands}, every prime $p$ with $a^2 p < X'$ for some $a \in \mathcal{A}_0$ satisfies $p < X' / \max(A^2, X^{1/2}) \Le X' / A^2$ and already lies on $\bN{\mathcal{P}}$. These multiples number $\sum_{p < 9 X^{1/2}} O(\sqrt{X / p}) = O(X^{3/4})$. Scan that prefix of $\bN{\mathcal{P}}$ once, testing both $p A^2 < X'$ and $p^2 X < (X')^2$ purely in integers; for each such $p$, compute the starting odd $a \in \mathcal{A}_0$ via the integer square root $\lceil \sqrt{X / p} \rceil$ in $O(\bN{N_1^2})$ bit operations and iterate over odd $a \in \mathcal{A}_0$ with $X \Le a^2 p < X'$. Generating, merge-sorting, and merging these multiples with $\mathcal{M}$, bypassing Lemma~\ref{lem:merge} whenever a stream is empty, take $O(\Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
+For the tail band $\mathcal{A}_0$ in \eqref{eq:bands}, every prime $p$ with $a^2 p < X'$ for some $a \in \mathcal{A}_0$ satisfies
+\begin{equation*}
+  p < \frac{X'}{\max(A^2, X^{1/2})} \Le \frac{X'}{A^2}, \qquad
+  \#\bigl\{(a, p) : a \in \mathcal{A}_0,\, p \text{ prime},\, a^2 p < X'\bigr\} \Le \sum_{p < 9 X^{1/2}} \sqrt{\frac{X'}{p}} = O(X^{3/4}),
+\end{equation*}
+so every such prime already lies on $\bN{\mathcal{P}}$. Scan that prefix of $\bN{\mathcal{P}}$ once, testing both $p A^2 < X'$ and $p^2 X < (X')^2$ purely in integers; for each such $p$, compute the starting odd $a \in \mathcal{A}_0$ via $\lceil \sqrt{X / p} \rceil$ in $O(\bN{N_1^2})$ bit operations and iterate over odd $a \in \mathcal{A}_0$ with $X \Le a^2 p < X'$. Generating, merge-sorting, and merging these multiples with $\mathcal{M}$, bypassing Lemma~\ref{lem:merge} whenever a stream is empty, take $O(\Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
 
 This produces a gap-encoded ascending list $(x_1; \delta_2, \dotsc, \delta_m)$ of all $m = O(\Delta / \bN{N_1})$ odd square multiples in $[X, X')$ with $a \Ge A$. Scanning this list once along the compressed tape divides each $b_k$-bit gap $\delta_k$ by $\bN{W_1}$ in $O((b_k + \bN{N_2}) \bN{N_2})$ bit operations to obtain quotient $q_k$ and remainder $r_k \in [0, \bN{W_1})$, updating $u_k := (u_{k-1} + r_k) \bmod \bN{W_1}$ with carry $c_k \in \{0, 1\}$. Advancing the tape head by $q_k + c_k$ blocks of $\pNC{B_1}$ bits using an LSB-first stripped decrement counter takes $O(\Delta \pNC{B_1} / \bN{W_1} + \Delta \bN{N_2} / \bN{N_1})$ bit operations across the scan. Computing and XORing $\pNC{\phi}(u_k)$ on the fly takes $O(\bN{N_2^3})$ bit operations per item, giving $O(\Delta \bN{N_2^3} / \bN{N_1})$ bit operations in total and proving \eqref{eq:elim-cost}.
 \end{proof}
@@ -1238,7 +1258,7 @@ so all required primes already lie on the base prime tape; eliminate all odd mul
 
 For each odd $a \in [3, \bN{A_{\kC{M}}})$ sequentially, cover $[X / a^2, (X + L) / a^2)$ by the minimal $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I}_a = [X_a, X_a + L_a)$. For every integer $m \Ge 1$, the multiple $2 m \pNC{L_0}$ is divisible by $2 \pNC{B_2} \bN{W_3}$ by \eqref{eq:L0-def}. Consequently, rounding endpoints downward and upward to multiples of $2 \pNC{B_2} \bN{W_3}$ preserves $X \Ge 2 m \pNC{L_0}$ whenever $s \Ge 2 m M^2$, and preserves $X + L \Le 2 m \pNC{L_0}$ whenever $s + 1 \Le 2 m M^2$, inductively along every root-to-leaf path from $[s \pNC{L_0}, (s + 1) \pNC{L_0})$. Taking $m = 1$ at multiplier $M a$ ensures that $\mathcal{I}_a$ never straddles $2 \pNC{L_0}$. If $X_a + L_a \Le 2 \pNC{L_0}$, read the primes in $[X / a^2, (X + L) / a^2)$ from the base prime tape; otherwise $X_a \Ge 2 \pNC{L_0}$, and invoke $\pNC{\mathsf{Rec}}(X_a, L_a, M a)$ recursively, clipping its gap-encoded output to $[X / a^2, (X + L) / a^2)$ and scaling gaps by $a^2$.
 
-Because $\pNC{L_0} / \bN{K} \gg \bN{N_1^{20}} \pNC{B_2} \bN{W_3}$, each rounding step inflates both $L_a$ and $X_a + L_a$ by a factor at most $1 + \bN{N_1^{-10}}$ while preserving $X_a / L_a \Le X / L < \bN{K}$. Since $(1 + \bN{N_1^{-10}})^{\lceil \log_9 \bN{K} \rceil} < 2$, the invariant \eqref{eq:rec-inv} holds at every depth up to $\lceil \log_9 \bN{K} \rceil$.
+Because $2 \pNC{B_2} \bN{W_3} / (\pNC{L_0} / \bN{K}) = \bN{N^{\kC{-1 + o(1)}}} < \bN{N_1^{-10}} / 2$ for large $\bN{N}$, each rounding step inflates both $L_a$ and $X_a + L_a$ by a factor at most $1 + \bN{N_1^{-10}}$ while preserving $X_a / L_a \Le X / L < \bN{K}$. Since $(1 + \bN{N_1^{-10}})^{\lceil \log_9 \bN{K} \rceil} < 2$, the invariant \eqref{eq:rec-inv} holds at every depth up to $\lceil \log_9 \bN{K} \rceil$.
 
 As each scaled run for odd $a \in [3, \bN{A_{\kC{M}}})$ is produced, merge them online using a rank-ordered stack of at most $\lceil \log_2 \bN{A_{\kC{M}}} \rceil = O(\bN{N_2} / \bN{N_3})$ streams and merging equal-rank streams via Lemma~\ref{lem:merge}. Since their combined size is $O(L / \bN{N_1})$ and $\log(\bN{A_{\kC{M}}} \bN{N_1}) = O(\bN{N_2})$, \eqref{eq:jensen} bounds this online merge by $O(L \bN{N_2^2} / \bN{N_1})$ bit operations and $O(L \bN{N_2} / \bN{N_1})$ bits of working space. Scan the merged stream once along the syndrome tape of $\mathcal{I}$, then decode and certify every $\pNC{W_2}$-block in $\mathcal{I}$ via Lemma~\ref{lem:decode}, \eqref{eq:cert-ineq}, and AKS to emit the gap-encoded primes of $\mathcal{I}$.
 
@@ -1259,7 +1279,7 @@ Let $\bN{\mathcal{U}_K}$ be the set of tuples $(a_1, \dotsc, a_d)$ of odd intege
 \end{equation}
 Emit the primes in $[0, 2 \pNC{L_0})$ directly from the base prime tape, then run $\pNC{\mathsf{Rec}}(s \pNC{L_0}, \pNC{L_0}, 1)$ for $s = 2, \dotsc, \bN{K} - 1$ sequentially, storing active recursion frames contiguously from left to right on a single stack tape so the machine works only at the active top frame with no extra tape overhead. Since depth $d$ satisfies $M \Ge 3^d$ and thus $L \Le 2 \pNC{L_0} / 9^d$ by \eqref{eq:rec-inv}, frame $d$ uses $O(\pNC{L_0} \bN{N_2^2} / (9^d \bN{N_1}))$ bits by \eqref{eq:interval-A-cost}. Total working space across all active depths plus the base prime tape is therefore
 \begin{equation*}
-  \sum_{d = 0}^{\lceil \log_9 \bN{K} \rceil} O\biggl(\frac{\pNC{L_0} \bN{N_2^2}}{9^d \bN{N_1}}\biggr) + O\biggl(\frac{\bN{N} \bN{N_2}}{\bN{K} \bN{N_1}}\biggr)
+  O\Biggl(\sum_{d = 0}^{\lceil \log_9 \bN{K} \rceil} \frac{\pNC{L_0} \bN{N_2^2}}{9^d \bN{N_1}} + \frac{\bN{N} \bN{N_2}}{\bN{K} \bN{N_1}}\Biggr)
   = O\biggl(\frac{\bN{N} \bN{N_2^2}}{\bN{K} \bN{N_1}}\biggr) \text{ bits,}
 \end{equation*}
 matching the space bound in \eqref{eq:opt-space} by \eqref{eq:K-max}. Summing \eqref{eq:interval-A-cost} over $2 \Le s < \bN{K}$ and all tuples in $\bN{\mathcal{U}_K}$ via \eqref{eq:rec-sum} yields total convolution bit time
@@ -1272,7 +1292,7 @@ For the remaining phases, by \eqref{eq:L0-def}, \eqref{eq:rec-inv}, and $\bN{A_{
 \begin{equation*}
   \frac{X}{\bN{A_{\kC{M}}}} \Le \frac{2 \bN{K} \pNC{L_0}}{M^2 \bN{A_{\kC{M}}}} \Le \frac{2 \sqrt{\bN{K}} \pNC{L_0}}{M} < \frac{2 \bN{K} \pNC{L_0}}{M^2},
 \end{equation*}
-so summing \eqref{eq:elim-cost} of Proposition~\ref{prop:elim} over $2 \Le s < \bN{K}$ and $\bN{\mathcal{U}_K}$ via \eqref{eq:rec-sum} contributes $O(\bN{K} \bN{N} \bN{N_2} / \bN{N_1} + \bN{N} \bN{N_2^3} / \bN{N_1}) = o(\bN{N})$ bit operations. Whenever an odd multiplier $a \in [3, \bN{A_{\kC{M}}})$ enters the loop, we have $a < \lceil \sqrt{\bN{K}} / M \rceil$, hence $a < \sqrt{\bN{K}} / M$ and $(a_1, \dotsc, a_d, a) \in \bN{\mathcal{U}_K}$; by \eqref{eq:rec-sum}, all scans of the base prime tape across all segments number fewer than $2 \bN{K^{2}}$ and cost $O(\bN{K} \bN{N} \bN{N_2} / \bN{N_1}) = o(\bN{N})$ bit operations. Summing the $O(L \bN{N_2^6} / \bN{N_1})$ per-call cost of decoding, online merging, and tape scans via \eqref{eq:rec-sum} adds $O(\bN{N} \bN{N_2^6} / \bN{N_1}) = o(\bN{N})$ bit operations. Meanwhile, the fewer than $2 \bN{K^{2}} \ll \bN{N_1}$ calls from \eqref{eq:rec-sum} add $o(\bN{N} / \bN{N_1})$ bit operations from boundary-tape scans, higher-power triples, and AKS repairs.
+so summing \eqref{eq:elim-cost} of Proposition~\ref{prop:elim} over $2 \Le s < \bN{K}$ and $\bN{\mathcal{U}_K}$ via \eqref{eq:rec-sum} contributes $O(\bN{K} \bN{N} \bN{N_2} / \bN{N_1} + \bN{N} \bN{N_2^3} / \bN{N_1}) = o(\bN{N})$ bit operations. Whenever an odd multiplier $a \in [3, \bN{A_{\kC{M}}})$ enters the loop, we have $a < \lceil \sqrt{\bN{K}} / M \rceil$, hence $a < \sqrt{\bN{K}} / M$ and $(a_1, \dotsc, a_d, a) \in \bN{\mathcal{U}_K}$; by \eqref{eq:rec-sum}, all scans of the base prime tape across all segments number fewer than $2 \bN{K^{2}}$ and cost $O(\bN{K} \bN{N} \bN{N_2} / \bN{N_1}) = o(\bN{N})$ bit operations. Summing the $O(L \bN{N_2^6} / \bN{N_1})$ per-call cost of decoding, online merging, and tape scans via \eqref{eq:rec-sum} adds $O(\bN{N} \bN{N_2^6} / \bN{N_1}) = o(\bN{N})$ bit operations. Meanwhile, since $2 \bN{K^{2}} = \bN{N_1^{\kC{o(1)}}} < \bN{N_1}$ for large $\bN{N}$, the fewer than $2 \bN{K^{2}}$ calls from \eqref{eq:rec-sum} add $o(\bN{N} / \bN{N_1})$ bit operations from boundary-tape scans, higher-power triples, and AKS repairs.
 
 Finally, consume the resulting gap stream \eqref{eq:gap-delta} and halting rule while maintaining a running binary prime initialized at $2$, updating it by each emitted gap and copying its $O(\bN{N_1})$ bits to the output tape. Across all $\pi(\bN{N})$ primes $p \Le \bN{N}$, this takes $\Theta(\bN{N})$ bit operations, matching the output-size lower bound \eqref{eq:output-lb} and proving Theorem~\ref{thm:linear}.
 \end{proof}
