@@ -21,31 +21,31 @@ A $W_1$-block $[i W_1, (i + 1) W_1) \subset [\sqrt{n}, n)$ is called *crowded* i
 <a id="nt_bounds::lem::prime_crowding"></a>`lem::prime_crowding`
 
 **Lemma (Short-Interval Prime Crowding via Selberg's Sieve).**
-There exist absolute constants $W_0 \geqslant 256$ and $C_0 > 0$ such that for all sufficiently large $n$, every squarefree integer $W_1$ with $W_0 \leqslant W_1 \leqslant (\log n) / 12$ and $W_1 \mid n$, and every integer $k$ with $1 \leqslant k \leqslant \sqrt{W_1} / 2$, the number of blocks $[j W_1, (j + 1) W_1) \subset [\sqrt{n}, n)$ containing at least $k$ primes is at most
+There exist absolute constants $W_0 \geqslant 256$ and $C_0 > 0$ such that for all sufficiently large $X$, every squarefree integer $W$ with $W_0 \leqslant W \leqslant (\log X) / 12$ and $W \mid X$, and every integer $k$ with $1 \leqslant k \leqslant \sqrt{W} / 2$, the number of blocks $[j W, (j + 1) W) \subset [\sqrt{X}, X)$ containing at least $k$ primes is at most
 $$
-\frac{2 n}{W_1} \left(\frac{60 e W_1}{\log n}\right)^k + W_1^k n^{2/3} (C_0 \log n)^{2 k}.
+\frac{2 X}{W} \left(\frac{60 e W}{\log X}\right)^k + W^k X^{2/3} (C_0 \log X)^{2 k}.
 $$
 
 **Proof.**
-Define the block-index set $\mathcal{J} := \{j \in \mathbb{Z} : \sqrt{n} / W_1 \leqslant j < n / W_1\}$ and sieve threshold $y := n^{1/3}$. For each $k$-subset $\mathcal{H} = \{u_1 < \dotsb < u_k\} \subset [0, W_1)$ with $\gcd(u_i, W_1) = 1$, define the sifted count
+Define the block-index set $\mathcal{J} := \{j \in \mathbb{Z} : \sqrt{X} / W \leqslant j < X / W\}$ and sieve threshold $y := X^{1/3}$. For each $k$-subset $\mathcal{H} = \{u_1 < \dotsb < u_k\} \subset [0, W)$ with $\gcd(u_i, W) = 1$, define the sifted count
 $$
-s(\mathcal{H}; \mathcal{J}, y) := \#\left\{j \in \mathcal{J} : p \nmid \prod_{i = 1}^k (j W_1 + u_i) \text{ for all primes } p \leqslant y\right\}.
+s(\mathcal{H}; \mathcal{J}, y) := \#\left\{j \in \mathcal{J} : p \nmid \prod_{i = 1}^k (j W + u_i) \text{ for all primes } p \leqslant y\right\}.
 $$
-Every prime $p = j W_1 + u \in [j W_1, (j + 1) W_1)$ with $j \in \mathcal{J}$ satisfies $\gcd(u, W_1) = 1$ and has no prime divisor $\leqslant y$. Summing the $k$-th binomial moment over all such $k$-subsets $\mathcal{H}$ bounds the number of blocks with at least $k$ primes by $\sum_{\mathcal{H}} s(\mathcal{H}; \mathcal{J}, y)$.
+Every prime $p = j W + u \in [j W, (j + 1) W)$ with $j \in \mathcal{J}$ satisfies $\gcd(u, W) = 1$ and has no prime divisor $\leqslant y$. Summing the $k$-th binomial moment over all such $k$-subsets $\mathcal{H}$ bounds the number of blocks with at least $k$ primes by $\sum_{\mathcal{H}} s(\mathcal{H}; \mathcal{J}, y)$.
 
 1. **Selberg sieve setup and remainder bound.**
    For each prime $p$, define the local root count
    $$
-   \eta_{\mathcal{H}}(p) := \#\left\{j \bmod p : p \mid \prod_{i = 1}^k (j W_1 + u_i)\right\}.
+   \eta_{\mathcal{H}}(p) := \#\left\{j \bmod p : p \mid \prod_{i = 1}^k (j W + u_i)\right\}.
    $$
-   Then $\eta_{\mathcal{H}}(p) = 0$ for $p \mid W_1$, $\eta_{\mathcal{H}}(p) \leqslant \min(k, p)$ for $p \nmid W_1$, and $\eta_{\mathcal{H}}(p) = k < p$ for $p > W_1$ because $W_1$ is invertible modulo $p$ and $0 \leqslant u_1 < \dotsb < u_k < W_1 < p$. If $\eta_{\mathcal{H}}(p) = p$ for some $p \leqslant W_1$, then $s(\mathcal{H}; \mathcal{J}, y) = 0$. Otherwise, extend $\eta_{\mathcal{H}}$ multiplicatively to squarefree $d$ and set
+   Then $\eta_{\mathcal{H}}(p) = 0$ for $p \mid W$, $\eta_{\mathcal{H}}(p) \leqslant \min(k, p)$ for $p \nmid W$, and $\eta_{\mathcal{H}}(p) = k < p$ for $p > W$ because $W$ is invertible modulo $p$ and $0 \leqslant u_1 < \dotsb < u_k < W < p$. If $\eta_{\mathcal{H}}(p) = p$ for some $p \leqslant W$, then $s(\mathcal{H}; \mathcal{J}, y) = 0$. Otherwise, extend $\eta_{\mathcal{H}}$ multiplicatively to squarefree $d$ and set
 
    <a id="nt_bounds::eq::G_def"></a>`eq::G_def`
    $$
-   G_{\mathcal{H}}(y) := \sum_{\substack{d \leqslant y \\ \gcd(d, W_1) = 1}} \mu^2(d) \prod_{p \mid d} \frac{\eta_{\mathcal{H}}(p)}{p - \eta_{\mathcal{H}}(p)}.
+   G_{\mathcal{H}}(y) := \sum_{\substack{d \leqslant y \\ \gcd(d, W) = 1}} \mu^2(d) \prod_{p \mid d} \frac{\eta_{\mathcal{H}}(p)}{p - \eta_{\mathcal{H}}(p)}.
    $$
 
-   Applying Selberg's sieve<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> over primes $p \leqslant y$ with $p \nmid W_1$ gives
+   Applying Selberg's sieve<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> over primes $p \leqslant y$ with $p \nmid W$ gives
 
    <a id="nt_bounds::ineq::selberg_main"></a>`ineq::selberg_main`
    $$
@@ -58,72 +58,72 @@ Every prime $p = j W_1 + u \in [j W_1, (j + 1) W_1)$ with $j \in \mathcal{J}$ sa
    \sum_{d \leqslant y} \mu^2(d) \eta_{\mathcal{H}}(d)
    \leqslant y \sum_{d \leqslant y} \frac{\mu^2(d) k^{\omega(d)}}{d}
    \leqslant y \prod_{p \leqslant y} \left(1 + \frac{k}{p}\right)
-   \leqslant y (C_0 \log n)^k
+   \leqslant y (C_0 \log X)^k
    $$
-   for an absolute constant $C_0 > 0$. Summing the squared remainder over at most $W_1^k$ subsets $\mathcal{H}$ contributes at most $W_1^k n^{2/3} (C_0 \log n)^{2 k}$.
+   for an absolute constant $C_0 > 0$. Summing the squared remainder over at most $W^k$ subsets $\mathcal{H}$ contributes at most $W^k X^{2/3} (C_0 \log X)^{2 k}$.
 
 2. **Factorization and lower bound for $G_{\mathcal{H}}(y)$.**
-   Set $\Pi_1 := \prod_{p \leqslant W_1} p$, $\widetilde{\Pi}_1 := \prod_{p \leqslant W_1,\, p \nmid W_1} p$, $y_1 := y / \Pi_1$, and
+   Set $\Pi_1 := \prod_{p \leqslant W} p$, $\widetilde{\Pi}_1 := \prod_{p \leqslant W,\, p \nmid W} p$, $y_1 := y / \Pi_1$, and
    $$
    \Sigma_0 := \sum_{\substack{r \leqslant y_1 \\ \gcd(r, \Pi_1) = 1}} \frac{\mu^2(r) k^{\omega(r)}}{r}.
    $$
-   By Chebyshev's bound<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, $\Pi_1 \leqslant e^{2 W_1} \leqslant n^{1/6}$, so $y_1 \geqslant n^{1/6}$ and $\log y_1 \geqslant (\log n) / 6$. Restricting [G_def](#nt_bounds::eq::G_def) to $d = d_1 d_2$ with $d_1 \mid \widetilde{\Pi}_1$, $d_2 \leqslant y_1$, and $\gcd(d_2, \Pi_1) = 1$, and using $1 + \eta / (p - \eta) = (1 - \eta / p)^{-1}$ alongside $k / (p - k) > k / p$ for $p > W_1$, gives
+   By Chebyshev's bound<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, $\Pi_1 \leqslant e^{2 W} \leqslant X^{1/6}$, so $y_1 \geqslant X^{1/6}$ and $\log y_1 \geqslant (\log X) / 6$. Restricting [G_def](#nt_bounds::eq::G_def) to $d = d_1 d_2$ with $d_1 \mid \widetilde{\Pi}_1$, $d_2 \leqslant y_1$, and $\gcd(d_2, \Pi_1) = 1$, and using $1 + \eta / (p - \eta) = (1 - \eta / p)^{-1}$ alongside $k / (p - k) > k / p$ for $p > W$, gives
 
    <a id="nt_bounds::ineq::G_lower"></a>`ineq::G_lower`
    $$
-   G_{\mathcal{H}}(y) \geqslant \prod_{p \leqslant W_1} \left(1 - \frac{\eta_{\mathcal{H}}(p)}{p}\right)^{-1} \cdot \Sigma_0.
+   G_{\mathcal{H}}(y) \geqslant \prod_{p \leqslant W} \left(1 - \frac{\eta_{\mathcal{H}}(p)}{p}\right)^{-1} \cdot \Sigma_0.
    $$
 
-   Let $\tau_k(d)$ count ordered $k$-tuples $(a_1, \dotsc, a_k) \in \mathbb{Z}_{\geqslant 1}^k$ with $a_1 \dotsm a_k = d$, so $\tau_k(p^\nu) = \binom{k + \nu - 1}{\nu} \leqslant k^\nu$. Writing each $d$ coprime to $\Pi_1$ uniquely as $d = r t$ ($r$ squarefree, $t$ squarefull, $\gcd(r, t) = 1$) and noting $k \leqslant \sqrt{W_1} / 2 < p / 2$ for $p > W_1$, we obtain
+   Let $\tau_k(d)$ count ordered $k$-tuples $(a_1, \dotsc, a_k) \in \mathbb{Z}_{\geqslant 1}^k$ with $a_1 \dotsm a_k = d$, so $\tau_k(p^\nu) = \binom{k + \nu - 1}{\nu} \leqslant k^\nu$. Writing each $d$ coprime to $\Pi_1$ uniquely as $d = r t$ ($r$ squarefree, $t$ squarefull, $\gcd(r, t) = 1$) and noting $k \leqslant \sqrt{W} / 2 < p / 2$ for $p > W$, we obtain
    $$
    \sum_{\nu \geqslant 2} \frac{\tau_k(p^\nu)}{p^\nu}
    \leqslant \sum_{\nu \geqslant 2} \left(\frac{k}{p}\right)^\nu
    \leqslant \frac{2 k^2}{p^2}, \qquad
-   \sum_{p > W_1} \frac{1}{p^2}
-   < \sum_{m > W_1} \frac{1}{m (m - 1)}
-   = \frac{1}{W_1}.
+   \sum_{p > W} \frac{1}{p^2}
+   < \sum_{m > W} \frac{1}{m (m - 1)}
+   = \frac{1}{W}.
    $$
-   Since $\tau_k(r) = k^{\omega(r)}$ and $2 k^2 / W_1 \leqslant 1/2$,
+   Since $\tau_k(r) = k^{\omega(r)}$ and $2 k^2 / W \leqslant 1/2$,
    $$
    \sum_{\substack{d \leqslant y_1 \\ \gcd(d, \Pi_1) = 1}} \frac{\tau_k(d)}{d}
-   \leqslant \Sigma_0 \prod_{p > W_1} \left(1 + \frac{2 k^2}{p^2}\right)
-   \leqslant \Sigma_0 \exp\!\left(\frac{2 k^2}{W_1}\right)
+   \leqslant \Sigma_0 \prod_{p > W} \left(1 + \frac{2 k^2}{p^2}\right)
+   \leqslant \Sigma_0 \exp\!\left(\frac{2 k^2}{W}\right)
    \leqslant 2 \Sigma_0.
    $$
-   Restricting to $1 \leqslant a_i \leqslant y_1^{1/k}$ and factoring each $m \leqslant y_1^{1/k}$ into $W_1$-smooth and $\Pi_1$-coprime parts yields
+   Restricting to $1 \leqslant a_i \leqslant y_1^{1/k}$ and factoring each $m \leqslant y_1^{1/k}$ into $W$-smooth and $\Pi_1$-coprime parts yields
    $$
    2 \Sigma_0 \geqslant \left(\sum_{\substack{a \leqslant y_1^{1/k} \\ \gcd(a, \Pi_1) = 1}} \frac{1}{a}\right)^k, \qquad
-   \frac{\log y_1}{k} \leqslant \sum_{m \leqslant y_1^{1/k}} \frac{1}{m} \leqslant \prod_{p \leqslant W_1} \left(1 - \frac{1}{p}\right)^{-1} \sum_{\substack{a \leqslant y_1^{1/k} \\ \gcd(a, \Pi_1) = 1}} \frac{1}{a}.
+   \frac{\log y_1}{k} \leqslant \sum_{m \leqslant y_1^{1/k}} \frac{1}{m} \leqslant \prod_{p \leqslant W} \left(1 - \frac{1}{p}\right)^{-1} \sum_{\substack{a \leqslant y_1^{1/k} \\ \gcd(a, \Pi_1) = 1}} \frac{1}{a}.
    $$
-   By Mertens' theorem<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, $\prod_{p \leqslant W_1} (1 - 1 / p) \geqslant 1 / (2 \log W_1)$ for $W_1 \geqslant W_0$, which implies
+   By Mertens' theorem<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, $\prod_{p \leqslant W} (1 - 1 / p) \geqslant 1 / (2 \log W)$ for $W \geqslant W_0$, which implies
 
    <a id="nt_bounds::ineq::sigma0_lb"></a>`ineq::sigma0_lb`
    $$
-   \Sigma_0 \geqslant \frac{1}{2} \left(\frac{\log y_1}{2 k \log W_1}\right)^k.
+   \Sigma_0 \geqslant \frac{1}{2} \left(\frac{\log y_1}{2 k \log W}\right)^k.
    $$
 
 3. **Averaging the local product over all $k$-subsets $\mathcal{H}$.**
-   Set $\Sigma := \sum_{\mathcal{H}} \prod_{p \leqslant W_1} (1 - \eta_{\mathcal{H}}(p) / p)$. For each $p \mid \widetilde{\Pi}_1$, substituting $a \equiv -j W_1 \pmod p$ gives
+   Set $\Sigma := \sum_{\mathcal{H}} \prod_{p \leqslant W} (1 - \eta_{\mathcal{H}}(p) / p)$. For each $p \mid \widetilde{\Pi}_1$, substituting $a \equiv -j W \pmod p$ gives
    $$
    1 - \frac{\eta_{\mathcal{H}}(p)}{p} = \frac{1}{p} \sum_{a \bmod p} \prod_{i = 1}^k \mathbf{1}_{p \nmid (u_i - a)}.
    $$
-   For each residue $a \bmod \widetilde{\Pi}_1$, let $a' \in [0, \Pi_1)$ satisfy $a' \equiv 0 \pmod{W_1}$ and $a' \equiv a \pmod{\widetilde{\Pi}_1}$, and define
+   For each residue $a \bmod \widetilde{\Pi}_1$, let $a' \in [0, \Pi_1)$ satisfy $a' \equiv 0 \pmod{W}$ and $a' \equiv a \pmod{\widetilde{\Pi}_1}$, and define
    $$
-   \mathcal{N}(a) := \#\bigl\{m \in [-a', W_1 - a') : \gcd(m, \Pi_1) = 1\bigr\}.
+   \mathcal{N}(a) := \#\bigl\{m \in [-a', W - a') : \gcd(m, \Pi_1) = 1\bigr\}.
    $$
-   For $u \in [0, W_1)$, $m := u - a'$ is coprime to $\Pi_1$ if and only if $\gcd(u, W_1) = 1$ and $p \nmid (u - a)$ for every $p \mid \widetilde{\Pi}_1$. Multiplying over $p \mid \widetilde{\Pi}_1$ by the Chinese remainder theorem and summing over all $k$-subsets $\mathcal{H}$ gives $\binom{\mathcal{N}(a)}{k} \leqslant \mathcal{N}(a)^k / k!$ per residue $a$, whence
+   For $u \in [0, W)$, $m := u - a'$ is coprime to $\Pi_1$ if and only if $\gcd(u, W) = 1$ and $p \nmid (u - a)$ for every $p \mid \widetilde{\Pi}_1$. Multiplying over $p \mid \widetilde{\Pi}_1$ by the Chinese remainder theorem and summing over all $k$-subsets $\mathcal{H}$ gives $\binom{\mathcal{N}(a)}{k} \leqslant \mathcal{N}(a)^k / k!$ per residue $a$, whence
 
    <a id="nt_bounds::ineq::sigma_ub"></a>`ineq::sigma_ub`
    $$
    \Sigma \leqslant \frac{1}{k!\, \widetilde{\Pi}_1} \sum_{a \bmod \widetilde{\Pi}_1} \mathcal{N}(a)^k.
    $$
 
-   Setting $z := \lfloor W_1^{1/3} \rfloor \leqslant W_1$ and applying Selberg's sieve<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> at level $z$ with $\sum_{d \leqslant z} \mu^2(d) / \varphi(d) \geqslant \sum_{m \leqslant z} m^{-1} \geqslant \log z$ yields $\mathcal{N}(a) \leqslant W_1 / \log z + z^2 \leqslant 5 W_1 / \log W_1$ for $W_1 \geqslant W_0$. Substituting into [sigma_ub](#nt_bounds::ineq::sigma_ub) gives $\Sigma \leqslant (5 W_1 / \log W_1)^k / k!$. Combining [selberg_main](#nt_bounds::ineq::selberg_main), [G_lower](#nt_bounds::ineq::G_lower), and [sigma0_lb](#nt_bounds::ineq::sigma0_lb) with $|\mathcal{J}| \leqslant n / W_1$, $k! \geqslant (k / e)^k$, and $\log y_1 \geqslant (\log n) / 6$ gives
+   Setting $z := \lfloor W^{1/3} \rfloor \leqslant W$ and applying Selberg's sieve<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> at level $z$ with $\sum_{d \leqslant z} \mu^2(d) / \varphi(d) \geqslant \sum_{m \leqslant z} m^{-1} \geqslant \log z$ yields $\mathcal{N}(a) \leqslant W / \log z + z^2 \leqslant 5 W / \log W$ for $W \geqslant W_0$. Substituting into [sigma_ub](#nt_bounds::ineq::sigma_ub) gives $\Sigma \leqslant (5 W / \log W)^k / k!$. Combining [selberg_main](#nt_bounds::ineq::selberg_main), [G_lower](#nt_bounds::ineq::G_lower), and [sigma0_lb](#nt_bounds::ineq::sigma0_lb) with $|\mathcal{J}| \leqslant X / W$, $k! \geqslant (k / e)^k$, and $\log y_1 \geqslant (\log X) / 6$ gives
    $$
    \sum_{\mathcal{H}} \frac{|\mathcal{J}|}{G_{\mathcal{H}}(y)}
    \leqslant \frac{|\mathcal{J}| \Sigma}{\Sigma_0}
-   \leqslant \frac{2 n}{W_1} \cdot \frac{1}{k!} \left(\frac{5 W_1}{\log W_1}\right)^k \left(\frac{2 k \log W_1}{\log y_1}\right)^k
-   \leqslant \frac{2 n}{W_1} \left(\frac{60 e W_1}{\log n}\right)^k. \qquad \blacksquare
+   \leqslant \frac{2 X}{W} \cdot \frac{1}{k!} \left(\frac{5 W}{\log W}\right)^k \left(\frac{2 k \log W}{\log y_1}\right)^k
+   \leqslant \frac{2 X}{W} \left(\frac{60 e W}{\log X}\right)^k. \qquad \blacksquare
    $$
 
 ---
@@ -147,7 +147,7 @@ For sufficiently large $N$:
    W_1 \leqslant \frac{N_1}{500} < \frac{\log n}{60 e^2}, \qquad
    R_3 + 1 = \Theta(N_2) \leqslant \frac{\sqrt{W_1}}{2}.
    $$
-   Applying [prime_crowding](#nt_bounds::lem::prime_crowding) with $k = R_3 + 1$ and using $60 e W_1 / \log n < e^{-1}$ together with $e^{-R_3} \leqslant N_1^{-(3 c + 15)}$ from [encoding_params](moduli_syndrome.md#moduli_syndrome::def::encoding_params), the number of crowded $W_1$-blocks (and hence of crowded $W_2$-blocks $\mathcal{B}_j$) is at most
+   Applying [prime_crowding](#nt_bounds::lem::prime_crowding) with $X = n$, $W = W_1$, and $k = R_3 + 1$ and using $60 e W_1 / \log n < e^{-1}$ together with $e^{-R_3} \leqslant N_1^{-(3 c + 15)}$ from [encoding_params](moduli_syndrome.md#moduli_syndrome::def::encoding_params), the number of crowded $W_1$-blocks (and hence of crowded $W_2$-blocks $\mathcal{B}_j$) is at most
    $$
    \frac{2 n}{W_1} e^{-(R_3 + 1)} + W_1^{R_3 + 1} n^{2/3} (C_0 \log n)^{2 R_3 + 2}
    = O\!\left(\frac{n}{W_1} N_1^{-(3 c + 15)} + n^{2/3 + o(1)}\right).

@@ -426,34 +426,34 @@ We establish a self-contained short-interval prime crowding bound via Selberg's 
 
 \begin{lemma}
 \label{lem:crowding}
-There exist absolute constants $W_0 \Ge 256$ and $C_0 > 0$ such that for all sufficiently large $n$, every squarefree integer $W_1$ with $W_0 \Le W_1 \Le (\log n) / 12$ and $W_1 \mid n$, and every integer $k$ with $1 \Le k \Le \sqrt{W_1} / 2$, the number of blocks $[j W_1, (j + 1) W_1) \subset [\sqrt{n}, n)$ containing at least $k$ primes is at most
+There exist absolute constants $W_0 \Ge 256$ and $C_0 > 0$ such that for all sufficiently large $X$, every squarefree integer $W$ with $W_0 \Le W \Le (\log X) / 12$ and $W \mid X$, and every integer $k$ with $1 \Le k \Le \sqrt{W} / 2$, the number of blocks $[j W, (j + 1) W) \subset [\sqrt{X}, X)$ containing at least $k$ primes is at most
 \begin{equation}
 \label{eq:crowding}
-  \frac{2n}{W_1} \biggl(\frac{60 e W_1}{\log n}\biggr)^k + W_1^k n^{2/3} (C_0 \log n)^{2 k}.
+  \frac{2 X}{W} \biggl(\frac{60 e W}{\log X}\biggr)^k + W^k X^{2/3} (C_0 \log X)^{2 k}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:crowding}]
 Define the block-index range and sieve threshold
 \begin{equation*}
-  \mathcal{J} := \bigl\{j \in \Z : \sqrt{n} / W_1 \Le j < n / W_1\bigr\}, \qquad y := n^{1/3}.
+  \mathcal{J} := \bigl\{j \in \Z : \sqrt{X} / W \Le j < X / W\bigr\}, \qquad y := X^{1/3}.
 \end{equation*}
-For each $k$-subset $\mathcal{H} = \{u_1 < \dotsb < u_k\} \subset [0, W_1)$ with $\gcd(u_i, W_1) = 1$, define the sifted count
+For each $k$-subset $\mathcal{H} = \{u_1 < \dotsb < u_k\} \subset [0, W)$ with $\gcd(u_i, W) = 1$, define the sifted count
 \begin{equation*}
-  s(\mathcal{H}; \mathcal{J}, y) := \#\Biggl\{j \in \mathcal{J} : p \nmid \prod_{i=1}^{k} (j W_1 + u_i) \text{ for all } p \Le y\Biggr\}.
+  s(\mathcal{H}; \mathcal{J}, y) := \#\Biggl\{j \in \mathcal{J} : p \nmid \prod_{i=1}^{k} (j W + u_i) \text{ for all } p \Le y\Biggr\}.
 \end{equation*}
-Every prime $p = j W_1 + u \in [j W_1, (j + 1) W_1)$ with $j \in \mathcal{J}$ satisfies $\gcd(u, W_1) = 1$ and has no prime factor at most $y$. By the $k$-th binomial moment, the number of blocks containing at least $k$ primes is at most $\sum_{\mathcal{H}} s(\mathcal{H}; \mathcal{J}, y)$, summed over all such $k$-subsets $\mathcal{H}$.
+Every prime $p = j W + u \in [j W, (j + 1) W)$ with $j \in \mathcal{J}$ satisfies $\gcd(u, W) = 1$ and has no prime factor at most $y$. By the $k$-th binomial moment, the number of blocks containing at least $k$ primes is at most $\sum_{\mathcal{H}} s(\mathcal{H}; \mathcal{J}, y)$, summed over all such $k$-subsets $\mathcal{H}$.
 
 For each prime $p$, define the local root count
 \begin{equation*}
-  \eta_{\mathcal{H}}(p) := \#\Biggl\{j \bmod p : p \mid \prod_{i=1}^{k} (j W_1 + u_i)\Biggr\}.
+  \eta_{\mathcal{H}}(p) := \#\Biggl\{j \bmod p : p \mid \prod_{i=1}^{k} (j W + u_i)\Biggr\}.
 \end{equation*}
-Then $\eta_{\mathcal{H}}(p) = 0$ for $p \mid W_1$, $\eta_{\mathcal{H}}(p) \Le \min(k, p)$ for $p \nmid W_1$, and $\eta_{\mathcal{H}}(p) = k < p$ for $p > W_1$ since $W_1$ is invertible modulo $p$ and $0 \Le u_1 < \dotsb < u_k < W_1 < p$. If $\eta_{\mathcal{H}}(p) = p$ for some $p \Le W_1$, then $s(\mathcal{H}; \mathcal{J}, y) = 0$. Otherwise, extend $\eta_{\mathcal{H}}$ multiplicatively to squarefree integers $d$ and define
+Then $\eta_{\mathcal{H}}(p) = 0$ for $p \mid W$, $\eta_{\mathcal{H}}(p) \Le \min(k, p)$ for $p \nmid W$, and $\eta_{\mathcal{H}}(p) = k < p$ for $p > W$ since $W$ is invertible modulo $p$ and $0 \Le u_1 < \dotsb < u_k < W < p$. If $\eta_{\mathcal{H}}(p) = p$ for some $p \Le W$, then $s(\mathcal{H}; \mathcal{J}, y) = 0$. Otherwise, extend $\eta_{\mathcal{H}}$ multiplicatively to squarefree integers $d$ and define
 \begin{equation}
 \label{eq:G-def}
-  G_{\mathcal{H}}(y) := \sum_{\substack{d \Le y \\ \gcd(d, W_1) = 1}} \mu^2(d) \prod_{p \mid d} \frac{\eta_{\mathcal{H}}(p)}{p - \eta_{\mathcal{H}}(p)}.
+  G_{\mathcal{H}}(y) := \sum_{\substack{d \Le y \\ \gcd(d, W) = 1}} \mu^2(d) \prod_{p \mid d} \frac{\eta_{\mathcal{H}}(p)}{p - \eta_{\mathcal{H}}(p)}.
 \end{equation}
-Applying Selberg's sieve \citep[Theorem~3.2]{montgomery2007multiplicative} over primes $p \Le y$ with $p \nmid W_1$ yields
+Applying Selberg's sieve \citep[Theorem~3.2]{montgomery2007multiplicative} over primes $p \Le y$ with $p \nmid W$ yields
 \begin{equation}
 \label{eq:selberg-main}
   s(\mathcal{H}; \mathcal{J}, y) \Le \frac{|\mathcal{J}|}{G_{\mathcal{H}}(y)} + \Biggl(\sum_{d \Le y} \mu^2(d) \eta_{\mathcal{H}}(d)\Biggr)^2.
@@ -463,76 +463,76 @@ Using $\eta_{\mathcal{H}}(d) \Le k^{\omega(d)}$, $1 \Le y / d$ for $d \Le y$, an
   \sum_{d \Le y} \mu^2(d) \eta_{\mathcal{H}}(d)
   \Le y \sum_{d \Le y} \frac{\mu^2(d) k^{\omega(d)}}{d}
   \Le y \prod_{p \Le y} \biggl(1 + \frac{k}{p}\biggr)
-  \Le y (C_0 \log n)^k
+  \Le y (C_0 \log X)^k
 \end{equation*}
-for an absolute constant $C_0 > 0$. Summing the squared remainder over at most $W_1^k$ tuples contributes at most $W_1^k n^{2/3} (C_0 \log n)^{2 k}$.
+for an absolute constant $C_0 > 0$. Summing the squared remainder over at most $W^k$ tuples contributes at most $W^k X^{2/3} (C_0 \log X)^{2 k}$.
 
 Define the primorials, shifted sieve level, and main-term sum
 \begin{gather*}
-  \Pi_1 := \prod_{p \Le W_1} p, \qquad
-  \widetilde{\Pi}_1 := \prod_{\substack{p \Le W_1 \\ p \nmid W_1}} p, \qquad
+  \Pi_1 := \prod_{p \Le W} p, \qquad
+  \widetilde{\Pi}_1 := \prod_{\substack{p \Le W \\ p \nmid W}} p, \qquad
   y_1 := \frac{y}{\Pi_1}, \\
   \Sigma_0 := \sum_{\substack{r \Le y_1 \\ \gcd(r, \Pi_1) = 1}} \frac{\mu^2(r) k^{\omega(r)}}{r}.
 \end{gather*}
-By Chebyshev's estimate \citep[Section~2.2]{montgomery2007multiplicative}, $\Pi_1 \Le e^{2 W_1} \Le n^{1/6}$, so $y_1 \Ge n^{1/6}$ and $\log y_1 \Ge (\log n) / 6$. Factoring $d = d_1 d_2$ with $d_1 \mid \widetilde{\Pi}_1$, $d_2 \Le y_1$, and $\gcd(d_2, \Pi_1) = 1$ in \eqref{eq:G-def}, and noting that $1 + \eta_{\mathcal{H}}(p) / (p - \eta_{\mathcal{H}}(p)) = (1 - \eta_{\mathcal{H}}(p) / p)^{-1}$ while $k / (p - k) > k / p$ for $p > W_1$, gives
+By Chebyshev's estimate \citep[Section~2.2]{montgomery2007multiplicative}, $\Pi_1 \Le e^{2 W} \Le X^{1/6}$, so $y_1 \Ge X^{1/6}$ and $\log y_1 \Ge (\log X) / 6$. Factoring $d = d_1 d_2$ with $d_1 \mid \widetilde{\Pi}_1$, $d_2 \Le y_1$, and $\gcd(d_2, \Pi_1) = 1$ in \eqref{eq:G-def}, and noting that $1 + \eta_{\mathcal{H}}(p) / (p - \eta_{\mathcal{H}}(p)) = (1 - \eta_{\mathcal{H}}(p) / p)^{-1}$ while $k / (p - k) > k / p$ for $p > W$, gives
 \begin{equation}
 \label{eq:G-lower}
-  G_{\mathcal{H}}(y) \Ge \prod_{p \Le W_1} \biggl(1 - \frac{\eta_{\mathcal{H}}(p)}{p}\biggr)^{-1} \cdot \Sigma_0.
+  G_{\mathcal{H}}(y) \Ge \prod_{p \Le W} \biggl(1 - \frac{\eta_{\mathcal{H}}(p)}{p}\biggr)^{-1} \cdot \Sigma_0.
 \end{equation}
 Let $\tau_k(d)$ count ordered $k$-tuples $(a_1, \dotsc, a_k) \in \Z_{\Ge 1}^k$ with $a_1 \dotsm a_k = d$, so that
 \begin{equation*}
   \tau_k(p^\nu) = \binom{k + \nu - 1}{\nu} \Le k^\nu.
 \end{equation*}
-Write each $d$ coprime to $\Pi_1$ uniquely as $d = r t$ with $r$ squarefree, $t$ squarefull, and $\gcd(r, t) = 1$. Since $k \Le \sqrt{W_1} / 2 < p / 2$ for every $p > W_1$, we have
+Write each $d$ coprime to $\Pi_1$ uniquely as $d = r t$ with $r$ squarefree, $t$ squarefull, and $\gcd(r, t) = 1$. Since $k \Le \sqrt{W} / 2 < p / 2$ for every $p > W$, we have
 \begin{equation*}
   \sum_{\nu \Ge 2} \frac{\tau_k(p^\nu)}{p^\nu} \Le \sum_{\nu \Ge 2} \biggl(\frac{k}{p}\biggr)^\nu \Le \frac{2 k^2}{p^2}, \qquad
-  \sum_{p > W_1} \frac{1}{p^2} < \sum_{m > W_1} \frac{1}{m (m - 1)} = \frac{1}{W_1}.
+  \sum_{p > W} \frac{1}{p^2} < \sum_{m > W} \frac{1}{m (m - 1)} = \frac{1}{W}.
 \end{equation*}
-Using $\tau_k(r) = k^{\omega(r)}$ and $2 k^2 / W_1 \Le 1 / 2$ therefore yields
+Using $\tau_k(r) = k^{\omega(r)}$ and $2 k^2 / W \Le 1 / 2$ therefore yields
 \begin{equation*}
   \sum_{\substack{d \Le y_1 \\ \gcd(d, \Pi_1) = 1}} \frac{\tau_k(d)}{d}
-  \Le \Sigma_0 \prod_{p > W_1} \biggl(1 + \frac{2 k^2}{p^2}\biggr)
-  \Le \Sigma_0 \exp\biggl(\frac{2 k^2}{W_1}\biggr) \Le 2 \Sigma_0.
+  \Le \Sigma_0 \prod_{p > W} \biggl(1 + \frac{2 k^2}{p^2}\biggr)
+  \Le \Sigma_0 \exp\biggl(\frac{2 k^2}{W}\biggr) \Le 2 \Sigma_0.
 \end{equation*}
-Restricting to $1 \Le a_i \Le y_1^{1/k}$ and factoring each $m \Le y_1^{1/k}$ into $W_1$-smooth and $\Pi_1$-coprime parts gives
+Restricting to $1 \Le a_i \Le y_1^{1/k}$ and factoring each $m \Le y_1^{1/k}$ into $W$-smooth and $\Pi_1$-coprime parts gives
 \begin{equation*}
   2 \Sigma_0 \Ge \Biggl(\sum_{\substack{a \Le y_1^{1/k} \\ \gcd(a, \Pi_1) = 1}} \frac{1}{a}\Biggr)^k, \qquad
-  \frac{\log y_1}{k} \Le \sum_{m \Le y_1^{1/k}} \frac{1}{m} \Le \prod_{p \Le W_1} \biggl(1 - \frac{1}{p}\biggr)^{-1} \sum_{\substack{a \Le y_1^{1/k} \\ \gcd(a, \Pi_1) = 1}} \frac{1}{a}.
+  \frac{\log y_1}{k} \Le \sum_{m \Le y_1^{1/k}} \frac{1}{m} \Le \prod_{p \Le W} \biggl(1 - \frac{1}{p}\biggr)^{-1} \sum_{\substack{a \Le y_1^{1/k} \\ \gcd(a, \Pi_1) = 1}} \frac{1}{a}.
 \end{equation*}
-By Mertens' theorem \citep[Theorem~2.7]{montgomery2007multiplicative}, $\prod_{p \Le W_1} (1 - 1 / p) \Ge 1 / (2 \log W_1)$ for $W_1 \Ge W_0$, which implies
+By Mertens' theorem \citep[Theorem~2.7]{montgomery2007multiplicative}, $\prod_{p \Le W} (1 - 1 / p) \Ge 1 / (2 \log W)$ for $W \Ge W_0$, which implies
 \begin{equation}
 \label{eq:sigma0-lb}
-  \Sigma_0 \Ge \frac{1}{2} \biggl(\frac{\log y_1}{2 k \log W_1}\biggr)^k.
+  \Sigma_0 \Ge \frac{1}{2} \biggl(\frac{\log y_1}{2 k \log W}\biggr)^k.
 \end{equation}
 
-It remains to bound the sum $\Sigma := \sum_{\mathcal{H}} \prod_{p \Le W_1} (1 - \eta_{\mathcal{H}}(p) / p)$ arising when summing $|\mathcal{J}| / G_{\mathcal{H}}(y)$ via \eqref{eq:G-lower} over $\mathcal{H}$. For each prime $p \mid \widetilde{\Pi}_1$, substituting $a \equiv -j W_1 \pmod p$ expresses the local factor as
+It remains to bound the sum $\Sigma := \sum_{\mathcal{H}} \prod_{p \Le W} (1 - \eta_{\mathcal{H}}(p) / p)$ arising when summing $|\mathcal{J}| / G_{\mathcal{H}}(y)$ via \eqref{eq:G-lower} over $\mathcal{H}$. For each prime $p \mid \widetilde{\Pi}_1$, substituting $a \equiv -j W \pmod p$ expresses the local factor as
 \begin{equation*}
   1 - \frac{\eta_{\mathcal{H}}(p)}{p} = \frac{1}{p} \sum_{a \bmod p} \prod_{i=1}^{k} \ind_{p \nmid (u_i - a)}.
 \end{equation*}
-For each residue $a \bmod \widetilde{\Pi}_1$, let $a' \in [0, \Pi_1)$ be the unique integer satisfying $a' \equiv 0 \pmod{W_1}$ and $a' \equiv a \pmod{\widetilde{\Pi}_1}$, and define
+For each residue $a \bmod \widetilde{\Pi}_1$, let $a' \in [0, \Pi_1)$ be the unique integer satisfying $a' \equiv 0 \pmod{W}$ and $a' \equiv a \pmod{\widetilde{\Pi}_1}$, and define
 \begin{equation*}
-  \mathcal{N}(a) := \#\bigl\{m \in [-a', W_1 - a') : \gcd(m, \Pi_1) = 1\bigr\}.
+  \mathcal{N}(a) := \#\bigl\{m \in [-a', W - a') : \gcd(m, \Pi_1) = 1\bigr\}.
 \end{equation*}
-For any $u \in [0, W_1)$, the shifted integer $m := u - a' \in [-a', W_1 - a')$ satisfies $\gcd(m, \Pi_1) = 1$ if and only if $\gcd(u, W_1) = 1$ and $p \nmid (u - a)$ for every $p \mid \widetilde{\Pi}_1$. Multiplying over $p \mid \widetilde{\Pi}_1$ by the Chinese remainder theorem and summing over all $k$-subsets $\mathcal{H}$ therefore gives $\binom{\mathcal{N}(a)}{k} \Le \mathcal{N}(a)^k / k!$ per residue $a$, whence
+For any $u \in [0, W)$, the shifted integer $m := u - a' \in [-a', W - a')$ satisfies $\gcd(m, \Pi_1) = 1$ if and only if $\gcd(u, W) = 1$ and $p \nmid (u - a)$ for every $p \mid \widetilde{\Pi}_1$. Multiplying over $p \mid \widetilde{\Pi}_1$ by the Chinese remainder theorem and summing over all $k$-subsets $\mathcal{H}$ therefore gives $\binom{\mathcal{N}(a)}{k} \Le \mathcal{N}(a)^k / k!$ per residue $a$, whence
 \begin{equation}
 \label{eq:sigma-ub}
   \Sigma \Le \frac{1}{k! \, \widetilde{\Pi}_1} \sum_{a \bmod \widetilde{\Pi}_1} \mathcal{N}(a)^k.
 \end{equation}
-Set $z := \lfloor W_1^{1/3} \rfloor \Le W_1$. Applying Selberg's sieve \citep[Theorem~3.2]{montgomery2007multiplicative} at level $z$ together with the lower bound
+Set $z := \lfloor W^{1/3} \rfloor \Le W$. Applying Selberg's sieve \citep[Theorem~3.2]{montgomery2007multiplicative} at level $z$ together with the lower bound
 \begin{equation*}
   \sum_{d \Le z} \frac{\mu^2(d)}{\varphi(d)} \Ge \sum_{m \Le z} \frac{1}{m} \Ge \log z
 \end{equation*}
 gives
 \begin{equation}
 \label{eq:N-selberg}
-  \mathcal{N}(a) \Le \frac{W_1}{\log z} + z^2 \Le \frac{5 W_1}{\log W_1}
+  \mathcal{N}(a) \Le \frac{W}{\log z} + z^2 \Le \frac{5 W}{\log W}
 \end{equation}
-for $W_1 \Ge W_0$. Substituting \eqref{eq:N-selberg} into \eqref{eq:sigma-ub} yields $\Sigma \Le (5 W_1 / \log W_1)^k / k!$. Combining \eqref{eq:selberg-main} and \eqref{eq:G-lower} with \eqref{eq:sigma0-lb}, $|\mathcal{J}| \Le n / W_1$, $k! \Ge (k / e)^k$, and $\log y_1 \Ge (\log n) / 6$ gives
+for $W \Ge W_0$. Substituting \eqref{eq:N-selberg} into \eqref{eq:sigma-ub} yields $\Sigma \Le (5 W / \log W)^k / k!$. Combining \eqref{eq:selberg-main} and \eqref{eq:G-lower} with \eqref{eq:sigma0-lb}, $|\mathcal{J}| \Le X / W$, $k! \Ge (k / e)^k$, and $\log y_1 \Ge (\log X) / 6$ gives
 \begin{equation*}
   \sum_{\mathcal{H}} \frac{|\mathcal{J}|}{G_{\mathcal{H}}(y)}
   \Le \frac{|\mathcal{J}| \Sigma}{\Sigma_0}
-  \Le \frac{2 n}{W_1} \cdot \frac{1}{k!} \biggl(\frac{5 W_1}{\log W_1}\biggr)^k \biggl(\frac{2 k \log W_1}{\log y_1}\biggr)^k
-  \Le \frac{2 n}{W_1} \biggl(\frac{60 e W_1}{\log n}\biggr)^k,
+  \Le \frac{2 X}{W} \cdot \frac{1}{k!} \biggl(\frac{5 W}{\log W}\biggr)^k \biggl(\frac{2 k \log W}{\log y_1}\biggr)^k
+  \Le \frac{2 X}{W} \biggl(\frac{60 e W}{\log X}\biggr)^k,
 \end{equation*}
 which together with the remainder bound establishes \eqref{eq:crowding}.
 \end{proof}
@@ -553,7 +553,7 @@ Since $60 e^2 < 500$, \eqref{eq:W1-W2} and \eqref{eq:params} imply that for larg
 \begin{equation*}
   \bN{W_1} \Le \frac{\bN{N_1}}{500} < \frac{\log \pNC{n}}{60 e^2}, \qquad \pNC{R_3} + 1 = \Theta(\bN{N_2}) \Le \frac{\sqrt{\bN{W_1}}}{2}.
 \end{equation*}
-By \eqref{eq:crowding} of Lemma~\ref{lem:crowding} with $k = \pNC{R_3} + 1$, together with $e^{-\pNC{R_3}} \Le \bN{N_1^{\kC{-(3} \pNC{c} \kC{+ 15)}}}$ from \eqref{eq:params}, the number of crowded $\bN{W_1}$-blocks, and hence crowded $\pNC{W_2}$-blocks, is bounded by
+By \eqref{eq:crowding} of Lemma~\ref{lem:crowding} with $X = \pNC{n}$, $W = \bN{W_1}$, and $k = \pNC{R_3} + 1$, together with $e^{-\pNC{R_3}} \Le \bN{N_1^{\kC{-(3} \pNC{c} \kC{+ 15)}}}$ from \eqref{eq:params}, the number of crowded $\bN{W_1}$-blocks, and hence crowded $\pNC{W_2}$-blocks, is bounded by
 \begin{equation*}
   \frac{2 \pNC{n}}{\bN{W_1}} e^{-(\pNC{R_3} + 1)} + \bN{W_1^{\kC{\pNC{R_3} + 1}}} \pNC{n^{\kC{2/3}}} (C_0 \log \pNC{n})^{2 \pNC{R_3} + 2}
   = O\biggl(\frac{\pNC{n}}{\bN{W_1}} \bN{N_1^{\kC{-(3} \pNC{c} \kC{+ 15)}}} + \pNC{n^{\kC{2/3 + o(1)}}}\biggr).
