@@ -1,0 +1,175 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{depN}{rgb}{0.0,0.18,0.58}
+\definecolor{depNC}{rgb}{0.68,0.06,0.44}
+\definecolor{depNfill}{rgb}{0.86,0.91,0.99}
+\definecolor{depNCfill}{rgb}{0.97,0.85,0.92}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\bN}[1]{{\color{depN}#1}}
+\newcommand{\pNC}[1]{{\color{depNC}#1}}
+\newcommand{\kC}[1]{{\color{black}#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  brace/.style={decorate, decoration={brace, amplitude=4pt}, semithick},
+  mbrace/.style={decorate, decoration={brace, amplitude=4.5pt, mirror}, semithick}
+]
+
+% ============================================================
+% Top section: Number line [0, K_0 L_0)
+% ============================================================
+\def\yLine{7.65}
+\def\hSeg{0.72}
+\def\xZero{0.4}
+\def\xTwoL{5.8}    % 2 L_0 boundary
+\def\xEnd{15.4}    % K_0 L_0
+
+% Vertical dashed non-straddling boundary at 2 L_0 (drawn behind labels)
+\draw[black!70, dashed, semithick] (\xTwoL, 2.55) -- (\xTwoL, \yLine + \hSeg + 0.95);
+
+% Axis line
+\draw[-{Stealth[length=6.5pt, width=4.5pt]}, semithick] (\xZero, \yLine + \hSeg/2) -- (\xEnd + 0.45, \yLine + \hSeg/2);
+
+% Base prime tape [0, 2 L_0)
+\fill[depNfill] (\xZero, \yLine) rectangle (\xTwoL, \yLine + \hSeg);
+\draw[depN, very thick] (\xZero, \yLine) rectangle (\xTwoL, \yLine + \hSeg);
+\draw[depN, semithick] (3.1, \yLine + 0.20) -- (3.1, \yLine + \hSeg - 0.20);
+\node[above=4pt, align=center, font=\small, depN] at (3.1, \yLine + \hSeg)
+  {Base prime tape\\[-1pt](primes $p \Le 2\pNC{L_0}$)};
+
+% Highlighted segment I = [s L_0, (s+1) L_0)
+\def\xSegL{7.2}
+\def\xSegR{9.9}
+\fill[depNCfill] (\xSegL, \yLine) rectangle (\xSegR, \yLine + \hSeg);
+\draw[depNC, very thick] (\xSegL, \yLine) rectangle (\xSegR, \yLine + \hSeg);
+\node[above=6pt, font=\small] at (8.55, \yLine + \hSeg)
+  {$\mathcal{I} = [s \pNC{L_0},\, (s + 1)\pNC{L_0})$};
+
+% Extra segment ticks along the right
+\foreach \xt in {11.6, 13.5} {
+  \draw[semithick] (\xt, \yLine + \hSeg/2 - 0.14) -- (\xt, \yLine + \hSeg/2 + 0.14);
+}
+\draw[semithick] (\xEnd, \yLine + \hSeg/2 - 0.14) -- (\xEnd, \yLine + \hSeg/2 + 0.14);
+
+% Axis tick labels (white background behind 2 L_0 so dashed line doesn't strike text)
+\node[below=4pt, font=\small] at (\xZero, \yLine) {$0$};
+\node[below=4pt, font=\small] at (3.1, \yLine) {$\pNC{L_0}$};
+\node[below=4pt, font=\small, fill=white, inner sep=1.5pt] at (\xTwoL, \yLine) {$2\pNC{L_0}$};
+\node[below=4pt, font=\small] at (\xSegL, \yLine) {$s\pNC{L_0}$};
+\node[below=4pt, font=\small] at (\xSegR, \yLine) {$(s+1)\pNC{L_0}$};
+\node[below=4pt, font=\small] at (\xEnd, \yLine) {$\bN{K_0}\pNC{L_0}$};
+
+% ============================================================
+% Middle section: Recursion branching from Rec(X, L, M)
+% ============================================================
+\node[
+  draw=black!85, fill=white, semithick, rounded corners=2pt,
+  inner xsep=8pt, inner ysep=5pt, font=\normalsize
+] (recroot) at (8.55, 5.95) {$\pNC{\mathsf{Rec}}(X, L, M)$};
+
+\draw[-{Stealth[length=6pt, width=4.5pt]}, depNC, very thick]
+  (8.55, \yLine) -- (recroot.north);
+
+% Left branch: Large odd multipliers a >= A_M -> base prime tape
+\draw[-{Stealth[length=6.5pt, width=4.5pt]}, depN, very thick]
+  (recroot.west) -| (3.1, \yLine - 0.55);
+
+\node[align=center, font=\small] at (3.1, 4.45)
+  {Large odd multipliers $a \Ge \bN{A_{\kC{M}}}$\\[3pt]
+   $\displaystyle \frac{X + L}{a^2} \Le 2\pNC{L_0}$\\[5pt]
+   Single amortized pass};
+
+% Right branch: Small odd multipliers a in [3, A_M)
+\node[align=left, font=\small, anchor=west] (smalllbl) at (10.75, 5.60)
+  {Small odd multipliers\\[-1pt]$a \in \{3, 5, \dotsc\} \cap [3, \bN{A_{\kC{M}}})$};
+\draw[-{Stealth[length=6pt, width=4.5pt]}, depNC, very thick]
+  (recroot.east) -- (smalllbl.west);
+
+% Scaled aligned intervals I_3, I_5, I_7 strictly right of 2 L_0 (with generous clearance below recroot)
+\def\yIthree{4.12}
+\def\yIfive{3.44}
+\def\yIseven{2.76}
+\def\hI{0.44}
+
+% I_3
+\fill[depNCfill] (7.25, \yIthree) rectangle (8.85, \yIthree + \hI);
+\draw[depNC, very thick] (7.25, \yIthree) rectangle (8.85, \yIthree + \hI);
+\node[left=3pt, font=\small] at (7.25, \yIthree + \hI/2) {$\mathcal{I}_3$};
+\draw[brace] (7.25, \yIthree + \hI + 0.06) -- (8.85, \yIthree + \hI + 0.06)
+  node[midway, above=4pt, font=\footnotesize] {$\supset [X/a^2,\, (X+L)/a^2)$};
+
+% I_5
+\fill[depNCfill] (6.80, \yIfive) rectangle (8.10, \yIfive + \hI);
+\draw[depNC, very thick] (6.80, \yIfive) rectangle (8.10, \yIfive + \hI);
+\node[left=3pt, font=\small] at (6.80, \yIfive + \hI/2) {$\mathcal{I}_5$};
+
+% I_7
+\fill[depNCfill] (6.50, \yIseven) rectangle (7.50, \yIseven + \hI);
+\draw[depNC, very thick] (6.50, \yIseven) rectangle (7.50, \yIseven + \hI);
+\node[left=3pt, font=\small] at (6.50, \yIseven + \hI/2) {$\mathcal{I}_7$};
+\draw[mbrace] (6.50, \yIseven - 0.07) -- (7.50, \yIseven - 0.07);
+\node[anchor=north west, font=\footnotesize] at (6.05, \yIseven - 0.22) {$L_a \Le 2\pNC{L_0}/(Ma)^2$};
+
+% Recursive call node and merge stack node with explicit arrow
+\node[
+  draw=depNC, fill=white, semithick, rounded corners=2pt,
+  inner xsep=5pt, inner ysep=4pt, font=\small
+] (recchild) at (11.15, 3.66) {$\pNC{\mathsf{Rec}}(X_a, L_a, Ma)$};
+
+\draw[-{Stealth[length=5.5pt, width=4pt]}, depNC, thick] (8.88, \yIthree + \hI/2) -- (recchild.west);
+\draw[-{Stealth[length=5.5pt, width=4pt]}, depNC, thick] (8.13, \yIfive + \hI/2) -- (recchild.west);
+\draw[-{Stealth[length=5.5pt, width=4pt]}, depNC, thick] (7.53, \yIseven + \hI/2) -- (recchild.west);
+
+\node[
+  draw=black!85, fill=white, semithick, rounded corners=2pt,
+  align=center, inner xsep=6pt, inner ysep=5pt, font=\small
+] (mergestack) at (14.45, 3.66) {Online\\rank-ordered\\merge stack};
+
+\draw[-{Stealth[length=6pt, width=4.5pt]}, thick]
+  (recchild.east) -- (mergestack.west);
+
+% ============================================================
+% Bottom section: Contiguous stack-tape working space
+% ============================================================
+\def\yStk{0.85}
+\def\hStk{0.78}
+\def\xStkL{0.4}
+
+% Frame 0
+\fill[depNfill] (\xStkL, \yStk) rectangle (10.0, \yStk + \hStk);
+\draw[depN, very thick] (\xStkL, \yStk) rectangle (10.0, \yStk + \hStk);
+\node[font=\small] at (5.2, \yStk + \hStk/2) {Depth $0$ \ ($\pNC{L_0}$)};
+
+% Frame 1
+\fill[depNCfill] (10.0, \yStk) rectangle (13.4, \yStk + \hStk);
+\draw[depNC, very thick] (10.0, \yStk) rectangle (13.4, \yStk + \hStk);
+\node[font=\small] at (11.7, \yStk + \hStk/2) {Depth $1$ \ ($\Le 2\pNC{L_0}/9$)};
+
+% Frame 2
+\fill[depNC!45] (13.4, \yStk) rectangle (13.95, \yStk + \hStk);
+\draw[depNC, very thick] (13.4, \yStk) rectangle (13.95, \yStk + \hStk);
+
+% Frame 3
+\fill[depNC!75] (13.95, \yStk) rectangle (14.13, \yStk + \hStk);
+\draw[depNC, very thick] (13.95, \yStk) rectangle (14.13, \yStk + \hStk);
+
+\node[font=\footnotesize, anchor=south] (d2lbl) at (13.85, \yStk + \hStk + 0.36)
+  {Depth $2$ ($\Le 2\pNC{L_0}/81$)};
+\draw[-{Stealth[length=4.5pt, width=3.5pt]}, semithick]
+  (13.68, \yStk + \hStk + 0.34) -- (13.68, \yStk + \hStk + 0.03);
+
+\node[font=\large, anchor=west] at (14.28, \yStk + \hStk/2) {$\cdots$};
+
+\draw[mbrace] (\xStkL + 0.04, \yStk - 0.08) -- (15.1, \yStk - 0.08)
+  node[midway, below=5pt, font=\normalsize]
+  {Contiguous stack tape: $\displaystyle O\Biggl(\sum_{d = 0}^{\lceil \log_9 \bN{K_0} \rceil} \frac{\pNC{L_0} \bN{N_2^2}}{9^d \bN{N_1}}\Biggr) = O\biggl(\frac{\bN{N} \bN{N_2^2}}{\bN{K_0}\bN{N_1}}\biggr) = o\biggl(\frac{\bN{N}}{\bN{N_1}}\biggr)$ bits};
+
+\end{tikzpicture}
+\end{document}

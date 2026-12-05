@@ -6,6 +6,7 @@
 \usepackage[amsmath,thmmarks,framed]{ntheorem}
 \usepackage{authblk}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
 \definecolor{depN}{rgb}{0.0,0.18,0.58}
 \definecolor{depNC}{rgb}{0.68,0.06,0.44}
@@ -52,7 +53,7 @@
 Writing all primes $p \Le N$ in binary requires $\Theta(N)$ bits, imposing an $\Omega(N)$ step lower bound on any multitape Turing machine (MTM). We construct a fixed-tape deterministic MTM that matches this lower bound, enumerating all primes $p \Le N$ in ascending binary order with worst-case cost
 \begin{equation*}
   \text{time } \Theta(N) \text{ bit operations}, \qquad
-  \text{working space } O\biggl(\frac{N}{\log N}\biggr) \text{ bits.}
+  \text{working space } o\biggl(\frac{N}{\log N}\biggr) \text{ bits.}
 \end{equation*}
 The algorithm evaluates Harvey's quadratic-form generating functions over a quartic extension of a prime field via the sub-$n \log n$ integer multiplication algorithm of OpenAI, combined with exact digit-sum carry detection, deterministic primality-testing repair, and recursive odd-square elimination. With gap-encoded output, the same framework achieves strictly sublinear bit time in $O(N \log\log N / \log N)$ bits of working space.
 
@@ -83,25 +84,32 @@ Classical sieving methods exceed the linear lower bound by logarithmic or sublog
 
 On an MTM, sorting-based segmented sieving of Eratosthenes uses $O(N (\log N)^2 \log\log N)$ bit operations \citep{schonhage1994fast}; this deterministic bit-time bound was improved to $O(N (\log N)^2 / \log\log N)$ by \citet{farachcolton2015complexity} and to $O(N \log N)$ by \citet{sergeev2016complexity}. \citet{harvey2026primes} combined binary quadratic-form generating functions, fast polynomial arithmetic, and error-correcting codes on an MTM to obtain $N (\log N)^{1/2} (\log\log N)^{1 + o(1)}$ bit time deterministically, $N (\log\log N)^{2 + o(1)}$ expected bit time via a Las Vegas MTM, and $N (\log\log N)^{1 + o(1)}$ bit time heuristically under a short-interval square-prime conjecture.
 
-\citet{openai2026intmul} constructed a fixed deterministic MTM multiplying any two $M$-bit integers in worst-case bit time $O(M (\log M)^{1 - \kappa})$ with $\kappa = 2^{-182}$. Two obstacles prevent a direct reduction from Harvey's sieve to integer multiplication. First, the multiplication bound applies over $\Z$ rather than over $\F_2$; naive Kronecker embedding of binary polynomials of degree less than $M$ into $\Z$ inserts $\lceil \log_2(M + 1) \rceil$ guard bits per coefficient, expanding the bit length to $\Theta(M \log M)$ and raising the multiplication cost to $O(M (\log M)^{2 - \kappa})$. Second, eliminating all carry overflows in characteristic zero requires $\Omega(\log N / \log\log N)$ guard bits per packed coefficient, because the maximum divisor count up to $N$ grows as $\exp(\Omega(\log N / \log\log N))$. Packing at that width would exceed $O(N)$ bits before multiplying.
+\citet{openai2026intmul} constructed a fixed deterministic MTM multiplying any two $M$-bit integers in worst-case bit time $O(M (\log M)^{1 - \kappa})$ with $\kappa = 2^{-182}$. Two obstacles prevent a direct reduction from Harvey's sieve to integer multiplication. First, the multiplication bound applies over $\Z$ rather than over $\F_2$; naive Kronecker embedding of binary polynomials of degree less than $M$ into $\Z$ inserts $\lceil \log_2(M + 1) \rceil$ guard bits per coefficient, expanding the bit length to $\Theta(M \log M)$ and raising the multiplication cost to $O(M (\log M)^{2 - \kappa})$. Second, eliminating all carry overflows in characteristic zero requires $\Omega(\log N / \log\log N)$ guard bits per packed coefficient, because the maximum divisor count up to $N$ grows as $\exp(\Omega(\log N / \log\log N))$. Packing at that width would require $\omega(N)$ bits before multiplying.
 
 Our algorithm resolves both obstacles on a deterministic MTM by allowing rare carry overflows and detecting them deterministically with zero false negatives. We evaluate the compressed convolutions over a quartic extension of a prime field of size $\Theta(N^{1/3})$ using only $\Theta(\log\log N)$ guard bits per packed coefficient. Pairing the main run with a single unweighted companion packing certifies every carry via an exact digit-sum identity. Because elements of the base prime field occupy $\Theta(\log N)$ bits, Kronecker substitution reduces polynomial multiplication over the quartic extension directly to integer multiplication on tapes with only a constant-factor bit-length overhead.
 
-Overflowed verification blocks are bounded via the divisor second moment, crowded prime blocks are certified via a decoupled batch prime counter and bounded via Selberg's sieve \citep{selberg1947elementary}, and all flagged blocks are repaired deterministically using the AKS primality test \citep{agrawal2004primes}. Accumulating cross-segment convolutions in Fourier space before interpolation and replacing the global prime archive with a self-recursive odd-square elimination over $K$ segments reduce working space below $O(N / \log N)$ bits while preserving optimal $\Theta(N)$ binary output time.
+Overflowed verification blocks are bounded via the divisor second moment, crowded prime blocks are certified via a decoupled batch prime counter and bounded via Selberg's sieve \citep{selberg1947elementary}, and all flagged blocks are repaired deterministically using the AKS primality test \citep{agrawal2004primes}. Accumulating cross-segment convolutions in Fourier space before interpolation and replacing the global prime archive with a self-recursive odd-square elimination across super-logarithmically many segments reduce working space to $o(N / \log N)$ bits while preserving optimal $\Theta(N)$ binary output time.
 
 The remainder of the paper is organized as follows. Section~\ref{sec:results} defines the MTM model formally, states Theorems~\ref{thm:linear} and~\ref{thm:gap}, discusses the dependence on $\kappa$, and compares prior algorithms. Section~\ref{sec:prelim} sets up the iterated-logarithm notation, summarizes the main notations, records the external theorems, constructs the squarefree moduli and syndrome map, and proves the crowding, multiplicity, and divisor second-moment bounds. Section~\ref{sec:conv} constructs the quartic extension field, proves exact digit-sum carry detection, and analyzes compressed convolution and segment-level block-transform evaluation. Section~\ref{sec:counting} proves deterministic batch prime counting at decoupled spacing. Section~\ref{sec:proofs} presents table-free syndrome decoding and amortized gap-encoded elimination, and assembles the proofs of Theorems~\ref{thm:linear} and~\ref{thm:gap}. Section~\ref{sec:lean} summarizes the Lean~4 formalization, states its scope, and outlines the obstacles to an unconditional \texttt{FinTM2} proof.
 
 \section{Main results}
 \label{sec:results}
 
-We specify the computational model formally before stating the main theorems.
+We specify the computational model formally before stating the main theorems (see Figure~\ref{fig:mtm}).
 
 \begin{definition}
 \label{def:mtm}
 A deterministic MTM has a fixed finite alphabet and a fixed number of one-dimensional tapes, consisting of a read-only input tape holding $N \Ge 2$ in binary, read-write work tapes, and a write-only output tape. Time complexity is the worst-case number of steps until halting with the required output written on the output tape. Working space is the worst-case total number of tape cells visited across all read-write work tapes, excluding the input and output tapes. Because the alphabet is fixed and finite, each step transfers $O(1)$ bits, so we refer to worst-case step count equivalently as bit time or bit operations.
 \end{definition}
 
-Our first theorem matches the $\Omega(N)$ output-size lower bound \eqref{eq:output-lb} while using strictly $o(N / \log N)$ bits of working space, less than one bit per prime on average.
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig0_mtm.pdf}
+\caption{Multitape Turing machine model of Definition~\ref{def:mtm}: a finite-state control with fixed state set $Q$ and finite alphabet $\Sigma$ operates a read-only input tape holding $N \Ge 2$ in binary, a fixed number $k$ of read-write work tapes whose visited cells determine the working space, and a write-only output tape emitting either ascending binary primes ($\Theta(N)$ bits) or gap-encoded primes ($O(N \log\log N / \log N)$ bits).}
+\label{fig:mtm}
+\end{figure}
+
+Our first theorem matches the $\Omega(N)$ output-size lower bound \eqref{eq:output-lb} while using $o(N / \log N)$ bits of working space, fewer than one bit per prime on average.
 
 \begin{theorem}
 \label{thm:linear}
@@ -134,18 +142,18 @@ Subsequent improvements beyond $\kappa = 2^{-182}$ \citep{openai2026intmul} incl
 
 \begin{remark}
 \label{rem:stage2-barrier}
-Every phase outside Stage~2 of Lemma~\ref{lem:single-conv} already runs in $O\bigl(N (\log\log N)^{O(1)} / (\log N)^\kappa\bigr)$ bit operations; up to $(\log\log N)^{O(1)}$ factors, the gap-encoded rate \eqref{eq:gap-time} is limited solely by the Stage~2 factor $B_1 \rho(W_1) / W_1$, where $W_1$, $\rho(W_1)$, and $B_1$ denote the block modulus, quadratic-residue count, and syndrome width defined in Section~\ref{subsec:moduli}. Enlarging the block modulus to $W_1 = (\log N)^A$ with $A > 1$ does not sharpen this rate: typical blocks of length $W_1$ then contain $\Theta(W_1 / \log N)$ primes, forcing syndrome width $B_1 = \Omega\bigl((W_1 / \log N) \log W_1\bigr)$. Since $\rho(W_1) = W_1^{1 - o(1)}$, this gives
+In Theorem~\ref{thm:gap}, every phase outside Stage~2 of Lemma~\ref{lem:single-conv} (and its block-indexed analogue for $H_3$ in Proposition~\ref{prop:compressed-A}) already runs in $O\bigl(N (\log\log N)^{O(1)} / (\log N)^\kappa\bigr)$ bit operations; up to $(\log\log N)^{O(1)}$ factors, the gap-encoded rate \eqref{eq:gap-time} is limited solely by the Stage~2 factor $B_1 \rho(W_1) / W_1$, where $W_1$, $\rho(W_1)$, and $B_1$ denote the block modulus, quadratic-residue count, and syndrome width defined in Section~\ref{subsec:moduli}. Enlarging the block modulus to $W_1 = (\log N)^\theta$ with $\theta > 1$ does not sharpen this rate: typical blocks of length $W_1$ then contain $\Theta(W_1 / \log N)$ primes, forcing syndrome width $B_1 = \Omega\bigl((W_1 / \log N) \log W_1\bigr)$. Since $\rho(W_1) = W_1^{1 - o(1)}$,
 \begin{equation*}
-  \frac{B_1 \rho(W_1)}{W_1} = \Omega\biggl(\frac{\rho(W_1) \log W_1}{\log N}\biggr) = (\log N)^{A - 1 - o(1)},
+  \frac{B_1 \rho(W_1)}{W_1} = \Omega\biggl(\frac{\rho(W_1) \log W_1}{\log N}\biggr) = \Omega\bigl((\log N)^{\theta - 1 - o(1)}\bigr),
 \end{equation*}
 which exceeds $1$.
 
-Eliminating the $\rho(W_1)$ loop in Stage~2 also meets a structural obstruction: separating block carries $\alpha + \beta < W_1$ from $\alpha + \beta \Ge W_1$ applies a triangular indicator matrix of rank $\Theta(\rho(W_1))$, whereas forming the uncompressed degree-$W_3$ convolution over the quartic extension field, for the primorial modulus $W_3$ of Section~\ref{subsec:moduli}, has bit volume $\Theta(N R_4) = \Theta(N \log\log N)$ because AKS repair of overflow blocks requires guard width $R_4 = \Omega(\log\log N)$. For the same reason, reducing working space to $N^{1 - \varepsilon}$ at $\Theta(N)$ time by taking $K = N^\varepsilon$ segments multiplies cross-segment convolution work by $K$ and exceeds linear time.
+Eliminating the $\rho(W_1)$ loop in Stage~2 also meets a structural obstruction: separating block carries $\alpha + \beta < W_1$ from $\alpha + \beta \Ge W_1$ applies a triangular indicator matrix of rank $\Theta(\rho(W_1))$, whereas forming the uncompressed degree-$W_3$ convolution over the quartic extension field, for the primorial modulus $W_3$ of Section~\ref{subsec:moduli}, has bit volume $\Theta(N R_4) = \Theta(N \log\log N)$ because AKS repair of overflow blocks requires guard width $R_4 = \Omega(\log\log N)$ (Section~\ref{subsec:moduli}). Because the Stage~2 saving is only sublogarithmic, reducing working space to $N^{1 - \varepsilon}$ at $\Theta(N)$ time by taking $K_0 = N^\varepsilon$ segments (cf.~\eqref{eq:K-max}) multiplies cross-segment convolution work by $K_0$ and exceeds linear time.
 \end{remark}
 
 \begin{remark}
 \label{rem:word-ram}
-In the uniform word-RAM model with word length $w = \Theta(\log N)$ supporting constant-time word memory access, arithmetic, and bitwise operations, outputting all $\pi(N) \sim N / \log N$ primes up to $N$ in one word per prime requires $\Omega(N / \log N)$ word operations by the prime number theorem \citep{montgomery2007multiplicative}. Theorem~\ref{thm:linear} matches this bound deterministically in $\Theta(N / \log N)$ word operations via block-table simulation. Let $M$ be the fixed MTM of Theorem~\ref{thm:linear} with $k$ tapes, state set $Q$, and alphabet $\Sigma$ as in Definition~\ref{def:mtm}, and set $b := \lfloor (\log_2 N) / (6 k \log_2 |\Sigma|) \rfloor = \Theta(\log N)$. Store each tape as an array of $b$-symbol blocks packed into single machine words, initializing visited blocks on demand. In $b$ consecutive steps, each tape head moves by at most $b$ cells and stays within the three-block window centered at its current block. Precomputing the $b$-step transition table over all $|Q| b^k |\Sigma|^{3 k b} = N^{1/2 + o(1)}$ local configurations takes $N^{1/2 + o(1)} = o(N / \log N)$ word operations, after which simulating $M$'s $\Theta(N)$ bit steps requires $O(N / b) = O(N / \log N)$ table lookups. Scanning the simulated binary output tape in $b$-symbol blocks with a $2^{O(b)}$-entry parsing table then unpacks all $\pi(N)$ primes into individual machine words in $O(N / \log N)$ word operations. Equivalently, simulating Theorem~\ref{thm:gap} produces the packed gap stream in $o(N / \log N)$ word operations, and decoding the gaps adds $\Theta(N / \log N)$ word operations. Thus deterministic prime enumeration achieves asymptotically optimal $\Theta(N / \log N)$ time in the word-RAM model as well.
+In the uniform word-RAM model with word length $w = \Theta(\log N)$ supporting constant-time word memory access, arithmetic, and bitwise operations, outputting all $\pi(N) \sim N / \log N$ primes up to $N$ in one word per prime requires $\Omega(N / \log N)$ word operations by the prime number theorem \citep{montgomery2007multiplicative}. Theorem~\ref{thm:linear} matches this bound deterministically in $\Theta(N / \log N)$ word operations via block-table simulation. Let $M$ be the fixed MTM of Theorem~\ref{thm:linear} with $k$ tapes, state set $Q$, and alphabet $\Sigma$ as in Definition~\ref{def:mtm}, and set $b := \lfloor (\log_2 N) / (6 k \log_2 |\Sigma|) \rfloor = \Theta(\log N)$. Store each tape as an array of $b$-symbol blocks packed into single machine words, initializing visited blocks on demand. In $b$ consecutive steps, each tape head moves by at most $b$ cells and stays within the three-block window centered at its current block. Precomputing the $b$-step transition table over all $|Q| b^k |\Sigma|^{3 k b} = N^{1/2 + o(1)}$ local configurations takes $N^{1/2 + o(1)} = o(N / \log N)$ word operations, after which simulating $M$'s $\Theta(N)$ bit steps requires $O(N / b) = O(N / \log N)$ table lookups. Scanning the simulated binary output tape in $b$-symbol blocks with an $|\Sigma|^b$-entry parsing table (precomputed in $O(b |\Sigma|^b) = N^{1/(6 k) + o(1)}$ word operations) then unpacks all $\pi(N)$ primes into individual machine words in $O(N / \log N)$ word operations. Equivalently, simulating Theorem~\ref{thm:gap} produces the packed gap stream in $o(N / \log N)$ word operations, and decoding the gaps adds $\Theta(N / \log N)$ word operations. Thus deterministic prime enumeration achieves asymptotically optimal $\Theta(N / \log N)$ time in the word-RAM model as well.
 \end{remark}
 
 Table~\ref{tab:comparison} lists the computational models, determinism, and bit-time bounds of prior prime-enumeration algorithms alongside Theorems~\ref{thm:linear} and~\ref{thm:gap}.
@@ -169,7 +177,7 @@ Theorem~\ref{thm:linear} (binary output) & MTM & Yes & $\Theta(N)$ \\
 Theorem~\ref{thm:gap} (gap output) & MTM & Yes & $O\biggl(N \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \dfrac{\log\log N}{\log\log\log N}\biggr)\biggr)$ \\
 \bottomrule
 \end{tabular}
-\caption{Prime-enumeration algorithms up to $N$, listing computational model, determinism, and worst-case bit-time bound, or expected bit time for the Las Vegas entry. RAM bit times reflect the logarithmic-cost RAM model at $O(\log N)$ bit operations per $O(\log N)$-bit integer operation.}
+\caption{Prime-enumeration algorithms up to $N$, listing computational model, determinism, and worst-case bit-time bound (expected for the Las Vegas entry and conditional for the heuristic entry). RAM bit times reflect the logarithmic-cost RAM model at $O(\log N)$ bit operations per $O(\log N)$-bit integer operation.}
 \label{tab:comparison}
 \end{table}
 
@@ -206,7 +214,7 @@ computable in $\operatorname{poly}(\bN{N_2})$ bit operations. Setting $\bN{\wide
 for all $\bN{N} \Ge 16$. Iterating the same formula twice gives integer upper approximants satisfying
 \begin{equation}
 \label{eq:Nhat}
-  \bN{N_i} \Le \bN{\widehat{N}_i} \Le \bN{N_i} + 2, \qquad i \in \{1, 2, 3\}.
+  \bN{N_{\kC{i}}} \Le \bN{\widehat{N}_{\kC{i}}} \Le \bN{N_{\kC{i}}} + 2, \qquad i \in \{1, 2, 3\}.
 \end{equation}
 All parameter constructions below use $\bN{\widehat{N}_1}, \bN{\widehat{N}_2}, \bN{\widehat{N}_3}$ in place of $\bN{N_1}, \bN{N_2}, \bN{N_3}$, and we test exponential thresholds such as $U \Ge \exp(20 \bN{N_2} \bN{N_3})$ purely in integers via
 \begin{equation*}
@@ -230,20 +238,21 @@ $\pNC{c}, \kappa$ & fixed AKS/series exponent $\pNC{c} \Ge 2$ in \eqref{eq:aks-c
 \multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{moduli and parameters}} \\
 $\bN{W_1}$ & squarefree odd block modulus with $\bN{W_1} \in [\bN{N_1} / 2000, \bN{N_1} / 500]$ in \eqref{eq:W1-W2} of Lemma~\ref{lem:moduli} \\
 $\pNC{W_2}$ & squarefree odd verification modulus with $\bN{W_1} \mid \pNC{W_2}$ and $\pNC{W_2} \in [\bN{N_1^{\kC{2} \pNC{c} \kC{+ 11}}}, \bN{N_1^{\kC{2} \pNC{c} \kC{+ 12}}}]$ in \eqref{eq:W1-W2} of Lemma~\ref{lem:moduli} \\
-$\bN{W_3}$ & least odd primorial with $\bN{W_3} \Ge \exp(20 \bN{N_2} \bN{N_3})$ and $\pNC{W_2} \mid \bN{W_3}$ in \eqref{eq:W-est} \\
+$\bN{W_3}$ & least odd primorial with $\bN{W_3} \Ge \exp(20 \bN{N_2} \bN{N_3})$ in \eqref{eq:W-est}, with $\pNC{W_2} \mid \bN{W_3}$ by Lemma~\ref{lem:moduli} \\
 $\bN{Q}, \rho(U)$ & quotient $\bN{Q} := \bN{W_3} / \bN{W_1}$ in \eqref{eq:params} and quadratic-residue count $\rho(U)$ in \eqref{eq:rho-def} \\
-$\bN{R_1}, \bN{R_2}, \pNC{R_3}, \pNC{R_4}$ & $\Theta(\bN{N_2})$ parameters: segments, degree of $\bN{F}$, crowding threshold, and guard bits in \eqref{eq:params} \\
-$\pNC{B_1}, \pNC{B_2}, \pNC{B_3}$ & syndrome width $\pNC{B_1}$ and packing height $\pNC{B_2}$ in \eqref{eq:params}, and Kronecker slice $\pNC{B_3}$ in \eqref{eq:B3-def} \\
+$\bN{R_1}, \bN{R_2}, \pNC{R_3}, \pNC{R_4}$ & $\Theta(\bN{N_2})$ parameters: segment count, degree of $\bN{F}$, crowding threshold, and guard bits in \eqref{eq:params} and \eqref{eq:param-scales} \\
+$\pNC{B_1}, \pNC{B_2}, \pNC{B_3}$ & syndrome width $\pNC{B_1}$ and packing height $\pNC{B_2}$ in \eqref{eq:params}, and Kronecker slice width $\pNC{B_3}$ in \eqref{eq:B3-def} \\
 $\pNC{L_1}, \pNC{n}, \pNC{\mathcal{S}_{\kC{s}}}, \pNC{\mathcal{B}_{\kC{j}}}$ & segment length $\pNC{L_1}$ and aligned bound $\pNC{n} = \bN{R_1} \pNC{L_1}$ in \eqref{eq:params}, segment $\pNC{\mathcal{S}_{\kC{s}}}$ in \eqref{eq:segments}, and $\pNC{W_2}$-block $\pNC{\mathcal{B}_{\kC{j}}}$ in Lemma~\ref{lem:crowded-aks} \\
+$\bN{K_0}, \pNC{L_0}$ & recursive segment count $\bN{K_0}$ in \eqref{eq:K-max} and segment length $\pNC{L_0}$ in \eqref{eq:L0-def} (Theorem~\ref{thm:linear}) \\
 \midrule
 \multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{fields, generating functions, and data streams}} \\
 $\bN{F}, \pNC{\Phi}, \pNC{\phi}, \pNC{\mathcal{D}}$ & binary field $\bN{F} \cong \F_{2^{\bN{R_2}}}$, syndrome map $\pNC{\Phi} : \F_2^{\bN{W_1}} \to \F_2^{\pNC{B_1}}$ and columns $\pNC{\phi}(u)$ in \eqref{eq:Phi}, and decoder $\pNC{\mathcal{D}}$ in Lemma~\ref{lem:decode} \\
 $\pNC{K}, \pNC{p_0}, \pNC{q}$ & quartic field $\pNC{K} \cong \F_{\pNC{p_0^4}}$, base prime $\pNC{p_0}$, and primitive root $\pNC{q} \in \pNC{K^{\kC{\times}}}$ in Lemma~\ref{lem:K-mul} \\
 $H_1, H_2, H_3, A$ & Harvey generating functions in \eqref{eq:H123} of Theorem~\ref{thm:harvey} and odd square-prime indicator \\
-$\pNC{\mathcal{T}_{\kC{s}}}, \pNC{\mathcal{F}_{\kC{s}}}, \bN{\mathcal{P}}$ & compressed tape and flagged list in Proposition~\ref{prop:compressed-A}, and gap-encoded prime tape $\bN{\mathcal{P}}$ in \eqref{eq:jensen} and Proposition~\ref{prop:elim} \\
+$\pNC{\mathcal{T}_{\kC{s}}}, \pNC{\mathcal{F}_{\kC{s}}}, \bN{\mathcal{P}}$ & compressed tape and flagged list in Proposition~\ref{prop:compressed-A}, and gap-encoded prime tape $\bN{\mathcal{P}}$ in Section~\ref{subsec:elim} and Proposition~\ref{prop:elim} \\
 \bottomrule
 \end{tabular}
-\caption{Main notations of the paper, colored by dependence on $\bN{N}$ alone (\bN{blue}) and on $\pNC{c}$.}
+\caption{Main notations of the paper, colored by dependence on $\bN{N}$ alone (\bN{blue}) and on $\pNC{c}$ (\pNC{pink}).}
 \label{tab:notation}
 \end{table}
 
@@ -275,7 +284,7 @@ Then
 \end{equation}
 \end{theorem}
 
-An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 2$, there are at most $\sum_{p^2 < X} \sum_{\nu \Ge 2} \sqrt{X / p^\nu} = O(\sqrt{X} \log\log X)$ higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
+An integer of the form $m^2 p$ with $m \Ge 1$ odd and $p \Ge 3$ prime is called an odd square-prime. Because $p$ is the unique prime dividing $m^2 p$ to an odd exponent, every odd square-prime has a unique representation as $m^2 p$. Let $A : \Z_{\Ge 0} \to \F_2$ denote the indicator function of odd square-primes. For any integer $X \Ge 16$, there are at most $\sum_{p^2 < X} \sum_{\nu \Ge 2} \sqrt{X / p^\nu} = O(\sqrt{X} \log\log X)$ higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu < X$. Adding them back into \eqref{eq:harvey-id} with multiplicities preserved cancels all $\nu \Ge 2$ terms in $\F_2[[x]]$ and recovers $A$ on $[0, X)$.
 
 The second input is the sub-$M \log M$ deterministic integer multiplication theorem of \citet{openai2026intmul}.
 
@@ -288,7 +297,7 @@ A fixed deterministic MTM multiplies any two $M$-bit integers in worst-case bit 
 \end{equation}
 \end{theorem}
 
-By Definition~\ref{def:mtm}, a tape head moves at most one cell per step. The working space of the machine in Theorem~\ref{thm:openai} is therefore automatically $O(M_{\Z}(M)) = O(M \log(M + 2))$ bits.
+Because each tape head moves at most one cell per step across a fixed number of work tapes (Definition~\ref{def:mtm}), the working space of the machine in Theorem~\ref{thm:openai} is automatically $O(M_{\Z}(M)) = O(M \log(M + 2))$ bits.
 
 \subsection{Squarefree moduli and encoding parameters}
 \label{subsec:moduli}
@@ -359,7 +368,7 @@ in the three cases respectively, so $\bN{W_1} \in [\bN{N_1} / 2000, \bN{N_1} / 5
 
 To form $\pNC{W_2}$, multiply $\bN{W_1}$ successively by consecutive odd primes $p > \bN{p_k}$ until first reaching or exceeding $\bN{\widehat{N}_1^{\kC{2} \pNC{c} \kC{+ 11}}}$, and let $\pNC{p_m}$ be the largest prime factor of $\pNC{W_2}$. Because $\pNC{W_2}$ is the odd primorial up to $\pNC{p_m}$ divided by at most one prime at most $\bN{p_k}$, minimality gives $\pNC{W_2} / \pNC{p_m} < \bN{\widehat{N}_1^{\kC{2} \pNC{c} \kC{+ 11}}} \Le \pNC{W_2}$, and hence
 \begin{equation*}
-  \vartheta(\pNC{p_{m-1}}) - \log(2 \bN{p_k}) < (2 \pNC{c} + 11) \log \bN{\widehat{N}_1} \Le \vartheta(\pNC{p_m}).
+  \vartheta(\pNC{p_{m \kC{- 1}}}) - \log(2 \bN{p_k}) < (2 \pNC{c} + 11) \log \bN{\widehat{N}_1} \Le \vartheta(\pNC{p_m}).
 \end{equation*}
 Since $\log(2 \bN{p_k}) = O(\bN{N_3}) = o(\bN{N_2})$ by \eqref{eq:U1-bounds} and $\log \bN{\widehat{N}_1} = \bN{N_2} + o(1)$ by \eqref{eq:Nhat}, the prime number theorem \citep{montgomery2007multiplicative} yields $\pNC{p_m} = (2 \pNC{c} + 11 + o(1)) \bN{N_2}$, which is smaller than the largest prime factor $(20 + o(1)) \bN{N_2} \bN{N_3}$ of $\bN{W_3}$ by \eqref{eq:W-est}, so $\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3}$ for large $\bN{N}$. Minimality of $\pNC{p_m}$ and the prime number theorem \citep{montgomery2007multiplicative} also give
 \begin{equation*}
@@ -389,7 +398,7 @@ Then $\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3} \mid \pNC{L_1} \mid \pNC{n}$, and th
 \label{eq:segments}
   \pNC{\mathcal{S}_{\kC{s}}} := [s \pNC{L_1}, (s + 1) \pNC{L_1}), \qquad 0 \Le s < \bN{R_1}.
 \end{equation}
-Moreover, $\pNC{n} = (1 + o(1)) \bN{N}$, and \eqref{eq:params} gives
+Moreover, $\pNC{n} = (1 + o(1)) \bN{N}$, and \eqref{eq:W1-W2} and \eqref{eq:params} give
 \begin{equation}
 \label{eq:param-scales}
   \bN{R_1}, \bN{R_2}, \pNC{R_3}, \pNC{R_4} = \Theta(\bN{N_2}), \qquad \pNC{B_1} = \Theta(\bN{N_2^2}), \qquad \pNC{B_2} = \Theta\biggl(\frac{\bN{N_1}}{\bN{N_2}}\biggr).
@@ -400,7 +409,14 @@ Next we construct the binary syndrome map on $\bN{W_1}$-blocks. Construct an irr
 \label{eq:Phi}
   \pNC{\Phi}(v) := \Biggl(\sum_{u=0}^{\bN{W_1}-1} v_u \bN{\xi_{\kC{u}}^{\kC{j}}}\Biggr)_{0 \Le j < 2 \pNC{R_3}}, \qquad v = (v_0, \dotsc, v_{\bN{W_1}-1}) \in \F_2^{\bN{W_1}}.
 \end{equation}
-Write $\pNC{\phi}(u) := \pNC{\Phi}(e_u) \in \F_2^{\pNC{B_1}}$ for the $u$-th basis vector $e_u \in \F_2^{\bN{W_1}}$, and let $\pNC{\phi_{\kC{t}}}(u) \in \{0, 1\}$ be its $t$-th bit for $0 \Le t < \pNC{B_1}$. Evaluating $\pNC{\phi}(u)$ on the fly by iteratively multiplying by $\bN{\xi_{\kC{u}}}$ via schoolbook arithmetic in $\bN{F}$ takes $O(\pNC{R_3} \bN{R_2^2}) = O(\bN{N_2^3})$ bit operations with no lookup table.
+Write $\pNC{\phi}(u) := \pNC{\Phi}(e_u) \in \F_2^{\pNC{B_1}}$ for the $u$-th basis vector $e_u \in \F_2^{\bN{W_1}}$, and let $\pNC{\phi_{\kC{t}}}(u) \in \{0, 1\}$ be its $t$-th bit for $0 \Le t < \pNC{B_1}$. Evaluating $\pNC{\phi}(u)$ on the fly by iteratively multiplying by $\bN{\xi_{\kC{u}}}$ via schoolbook arithmetic in $\bN{F}$ takes $O(\pNC{R_3} \bN{R_2^2}) = O(\bN{N_2^3})$ bit operations with no lookup table. Figure~\ref{fig:hierarchy} summarizes the resulting hierarchy of scales and the syndrome map \eqref{eq:Phi}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_hierarchy.pdf}
+\caption{Multi-scale decomposition of $[0, \pNC{n})$ into $\bN{R_1}$ segments $\pNC{\mathcal{S}_{\kC{s}}}$ of length $\pNC{L_1}$ \eqref{eq:segments}, $\bN{W_3}$-periods with $\bN{W_3} = \bN{Q} \bN{W_1}$, $\pNC{W_2}$-blocks $\pNC{\mathcal{B}_{\kC{j}}}$, and $\bN{W_1}$-subblocks ($\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3}$), together with the linear syndrome map $\pNC{\Phi} : \F_2^{\bN{W_1}} \to \F_2^{\pNC{B_1}}$ of \eqref{eq:Phi}.}
+\label{fig:hierarchy}
+\end{figure}
 
 \subsection{Prime crowding, representation multiplicities, and divisor second moment}
 \label{subsec:nt-bounds}
@@ -488,7 +504,7 @@ By Mertens' theorem \citep[Theorem~2.7]{montgomery2007multiplicative}, $\prod_{p
   \Sigma_0 \Ge \frac{1}{2} \biggl(\frac{\log y_1}{2 k \log W_1}\biggr)^k.
 \end{equation}
 
-It remains to bound the sum $\Sigma := \sum_{\mathcal{H}} \prod_{p \Le W_1} (1 - \eta_{\mathcal{H}}(p) / p)$ arising when summing \eqref{eq:G-lower} over $\mathcal{H}$. For each prime $p \mid \widetilde{\Pi}_1$, substituting $a \equiv -j W_1 \pmod p$ expresses the local factor as
+It remains to bound the sum $\Sigma := \sum_{\mathcal{H}} \prod_{p \Le W_1} (1 - \eta_{\mathcal{H}}(p) / p)$ arising when summing $|\mathcal{J}| / G_{\mathcal{H}}(y)$ via \eqref{eq:G-lower} over $\mathcal{H}$. For each prime $p \mid \widetilde{\Pi}_1$, substituting $a \equiv -j W_1 \pmod p$ expresses the local factor as
 \begin{equation*}
   1 - \frac{\eta_{\mathcal{H}}(p)}{p} = \frac{1}{p} \sum_{a \bmod p} \prod_{i=1}^{k} \ind_{p \nmid (u_i - a)}.
 \end{equation*}
@@ -561,7 +577,7 @@ For every integer $m \Ge 1$ and each $i \in \{1, 2, 3\}$, the number $r_i(m)$ of
 \begin{proof}[Proof of Lemma~\ref{lem:multiplicity}]
 In any quadratic ring of integers $\mathcal{O}$ of class number $1$, each prime power $p^\nu \parallel m$ factors into at most $\nu + 1$ ideals of norm $p^\nu$, so $\mathcal{O}$ has at most $\prod_{p^\nu \parallel m} (\nu + 1) = \tau(m)$ ideals of norm $m$. For $H_1$, map $(a, b) \mapsto (a + 2 b \sqrt{-1}) \subset \Z[\sqrt{-1}]$; among the four units $\{\pm 1, \pm \sqrt{-1}\}$, at most one places the generator in the open first quadrant, giving $r_1(m) \Le \tau(m)$. For $H_2$, map $(a, b) \mapsto (a + b \sqrt{-2}) \subset \Z[\sqrt{-2}]$; positivity of $a$ selects at most one of the units $\{\pm 1\}$, giving $r_2(m) \Le \tau(m)$.
 
-For $H_3$, oddness of $a$ and $a \Ge 2 b$ force $a > 2 b > 0$. Map $(a, b) \mapsto (a + b \sqrt{2}) \subset \Z[\sqrt{2}]$, whose fundamental unit $1 + \sqrt{2}$ has norm $-1$, so the norm-$+1$ units are $\pm (1 + \sqrt{2})^{2 k} = \pm (3 + 2 \sqrt{2})^k$ with conjugate $(3 + 2 \sqrt{2})^{-k}$. Two elements of the same ideal with positive norm $m$ therefore satisfy
+For $H_3$, oddness of $a$ and $a \Ge 2 b$ force $a > 2 b > 0$. Map $(a, b) \mapsto (a + b \sqrt{2}) \subset \Z[\sqrt{2}]$, whose fundamental unit $1 + \sqrt{2}$ has norm $-1$, so the norm-$+1$ units are $\pm (1 + \sqrt{2})^{2 k} = \pm (3 + 2 \sqrt{2})^k$ with conjugate $(3 + 2 \sqrt{2})^{-k}$. Two generators of the same ideal with positive norm $m$ therefore satisfy
 \begin{equation*}
   a_1 + b_1 \sqrt{2} = \pm (3 + 2 \sqrt{2})^k (a_2 + b_2 \sqrt{2})
 \end{equation*}
@@ -617,13 +633,13 @@ bit operations and $O(J \bN{N_1^2})$ bits of working space.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:K-mul}]
-Test consecutive integers starting from $\lceil \pNC{n^{\kC{1/3}}} \rceil$ with the AKS algorithm \citep{agrawal2004primes} to obtain the smallest prime $\pNC{p_0} \Ge \pNC{n^{\kC{1/3}}}$. By Bertrand's postulate \citep[Theorem~418]{hardy2008introduction} and \eqref{eq:aks-cost}, $\pNC{p_0} \Le 2 \pNC{n^{\kC{1/3}}}$, so this search takes $O(\pNC{n^{\kC{1/3}}} \bN{N_1^{\pNC{c}}})$ bit operations and $\bN{N_1^{\kC{O(1)}}}$ bits of working space. Construct an irreducible degree-$4$ polynomial $\pNC{P_4}(\zeta) \in \F_{\pNC{p_0}}[\zeta]$ via the algorithm of \citet{shoup1990new} in $O(\pNC{p_0^{\kC{1/2}}} \bN{N_1^{\kC{O(1)}}}) = O(\pNC{n^{\kC{1/6 + o(1)}}})$ bit operations. Factor $\pNC{p_0^4} - 1 = (\pNC{p_0} - 1)(\pNC{p_0} + 1)(\pNC{p_0^2} + 1)$ completely by trial division up to $\pNC{p_0}$ in $O(\pNC{n^{\kC{1/3}}} \bN{N_1^2})$ bit operations; any remaining cofactor of $\pNC{p_0^2} + 1$ is prime because $\sqrt{\pNC{p_0^2} + 1} < \pNC{p_0} + 1$. Then find a primitive root $\pNC{q} \in \pNC{K^{\kC{\times}}}$ via \citet{shparlinski1996finding} in $(\pNC{p_0^4})^{1/4 + o(1)} = \pNC{n^{\kC{1/3 + o(1)}}}$ bit operations and $\pNC{n^{\kC{1/3 + o(1)}}}$ bits of working space.
+Test consecutive integers starting from $\lceil \pNC{n^{\kC{1/3}}} \rceil$ with the AKS algorithm \citep{agrawal2004primes} to obtain the smallest prime $\pNC{p_0} \Ge \pNC{n^{\kC{1/3}}}$. By Bertrand's postulate \citep[Theorem~418]{hardy2008introduction} and \eqref{eq:aks-cost}, $\pNC{p_0} \Le 2 \pNC{n^{\kC{1/3}}}$, so this search takes $O(\pNC{n^{\kC{1/3}}} \bN{N_1^{\pNC{c}}})$ bit operations and $\bN{N_1^{\kC{O(1)}}}$ bits of working space. Construct an irreducible degree-$4$ polynomial $\pNC{P_4}(\zeta) \in \F_{\pNC{p_0}}[\zeta]$ via the algorithm of \citet{shoup1990new} in $O(\pNC{p_0^{\kC{1/2}}} \bN{N_1^{\kC{O(1)}}}) = O(\pNC{n^{\kC{1/6 + o(1)}}})$ bit operations. Factor $\pNC{p_0^4} - 1 = (\pNC{p_0} - 1)(\pNC{p_0} + 1)(\pNC{p_0^2} + 1)$ completely by trial division up to $\pNC{p_0}$ in $O(\pNC{n^{\kC{1/3}}} \bN{N_1^2})$ bit operations; any remaining cofactor $> 1$ of $\pNC{p_0^2} + 1$ is prime because $\sqrt{\pNC{p_0^2} + 1} < \pNC{p_0} + 1$. Then find a primitive root $\pNC{q} \in \pNC{K^{\kC{\times}}}$ via \citet{shparlinski1996finding} in $(\pNC{p_0^4})^{1/4 + o(1)} = \pNC{n^{\kC{1/3 + o(1)}}}$ bit operations and $\pNC{n^{\kC{1/3 + o(1)}}}$ bits of working space.
 
 Given $f_1(Y), f_2(Y) \in \pNC{K}[Y]$ of degree less than $J$ with $1 \Le J \Le 8 \pNC{n}$, expand
 \begin{equation*}
   f_1(Y) = \sum_{k=0}^{J-1} \sum_{a=0}^{3} u_{k,a} \zeta^a Y^k, \qquad 0 \Le u_{k,a} < \pNC{p_0},
 \end{equation*}
-and similarly for $f_2(Y)$. Substituting $\zeta \mapsto 2^{\pNC{B_3}}$ and $Y \mapsto 2^{7 \pNC{B_3}}$ sequentially forms two integers of at most $7 J \pNC{B_3}$ bits. Each unreduced $(\zeta^a Y^k)$-coefficient with $0 \Le a \Le 6$ is a sum of at most $4 J \Le 32 \pNC{n}$ products of integers less than $\pNC{p_0}$, hence strictly less than $32 \pNC{n} \pNC{p_0^2} < 2^{\pNC{B_3}}$ by \eqref{eq:B3-def}, preventing inter-slice carries. Invoking Theorem~\ref{thm:openai} at length $7 J \pNC{B_3}$ takes $M_{\Z}(7 J \pNC{B_3})$ bit operations and, by \eqref{eq:openai-mul} and the remark following Theorem~\ref{thm:openai}, automatically uses $O(J \pNC{B_3} \log(J \pNC{B_3})) = O(J \bN{N_1^2})$ bits of working space. Reducing each slice modulo $\pNC{p_0}$ and $\pNC{P_4}(\zeta)$ via Barrett reduction using the algorithm of \citet{harvey2021integer} takes $O(\bN{N_1} \bN{N_2})$ bit operations per slice, proving \eqref{eq:K-mul}.
+and similarly for $f_2(Y)$. Substituting $\zeta \mapsto 2^{\pNC{B_3}}$ and $Y \mapsto 2^{7 \pNC{B_3}}$ sequentially forms two integers of at most $7 J \pNC{B_3}$ bits. Each unreduced $(\zeta^a Y^k)$-coefficient with $0 \Le a \Le 6$ is a sum of at most $4 J \Le 32 \pNC{n}$ products of integers less than $\pNC{p_0}$, hence strictly less than $32 \pNC{n} \pNC{p_0^2} < 2^{\pNC{B_3}}$ by \eqref{eq:B3-def}, preventing inter-slice carries. Invoking Theorem~\ref{thm:openai} at length $7 J \pNC{B_3}$ takes $M_{\Z}(7 J \pNC{B_3})$ bit operations and, by \eqref{eq:openai-mul} and the space bound following Theorem~\ref{thm:openai}, automatically uses $O(J \pNC{B_3} \log(J \pNC{B_3})) = O(J \bN{N_1^2})$ bits of working space. Reducing each slice modulo $\pNC{p_0}$ and $\pNC{P_4}(\zeta)$ via Barrett reduction using the algorithm of \citet{harvey2021integer} takes $O(\bN{N_1} \bN{N_2})$ bit operations per slice, proving \eqref{eq:K-mul}.
 \end{proof}
 
 Because $|\pNC{K^{\kC{\times}}}| = \pNC{p_0^4} - 1 \Ge \pNC{n^{\kC{4/3}}} - 1$, exceeding $8 \pNC{n}$ for large $\bN{N}$, the primitive root $\pNC{q} \in \pNC{K^{\kC{\times}}}$ has order exceeding every transform length $J \Le 4 \pNC{n}$. The next lemma bounds geometric-progression evaluation and interpolation over $\pNC{K}$.
@@ -645,15 +661,15 @@ Generate the chirp powers $\pNC{q^{\kC{-k(k-1)/2}}}$ for $0 \Le k < J$ and $\pNC
 \end{equation*}
 multipoint evaluation at $1, \pNC{q}, \dotsc, \pNC{q^{\kC{J-1}}}$ reduces to one polynomial multiplication in $\pNC{K}[Y]$ of degree less than $2 J$ plus $O(J)$ operations in $\pNC{K}$, giving \eqref{eq:geom} by Lemma~\ref{lem:K-mul} and \eqref{eq:K-mul}.
 
-For interpolation of values $y_0, \dotsc, y_{J-1} \in \pNC{K}$ by a polynomial $F(Y) \in \pNC{K}[Y]$ of degree less than $J$, following \citet{bostan2005polynomial}, define the $\pNC{q}$-binomial polynomial
+For interpolation of values $y_0, \dotsc, y_{J-1} \in \pNC{K}$ by a polynomial $f(Y) \in \pNC{K}[Y]$ of degree less than $J$, following \citet{bostan2005polynomial}, define the $\pNC{q}$-binomial polynomial
 \begin{equation*}
   P_{\pNC{q}}(Y) := \prod_{j=0}^{J-1} (Y - \pNC{q^{\kC{j}}}).
 \end{equation*}
 Because $\operatorname{ord}(\pNC{q}) = \pNC{p_0^4} - 1 > 4 \pNC{n} \Ge J$, all differences $\pNC{q^{\kC{m}}} - 1$ for $1 \Le m \Le J$ are nonzero. Both the coefficients of $P_{\pNC{q}}(Y)$ and the barycentric weights $w_j := 1 / P_{\pNC{q}}'(\pNC{q^{\kC{j}}})$ therefore satisfy sequential one-step recurrences requiring $O(J)$ multiplications and one Montgomery batch inversion \citep{montgomery1987speeding} in $\pNC{K}$. The batch inversion uses one inversion in $\pNC{K}$, which reduces via degree-$4$ extended GCD to $O(1)$ half-GCD inversions in $\F_{\pNC{p_0}}$ in $O(\bN{N_1} \bN{N_2^2})$ bit operations, plus $O(J)$ multiplications in $\pNC{K}$. Expanding $(Y - \pNC{q^{\kC{j}}})^{-1} = -\pNC{q^{\kC{-j}}} \sum_{k \Ge 0} \pNC{q^{\kC{-k j}}} Y^k$ inside the Lagrange formula
 \begin{equation*}
-  F(Y) \equiv P_{\pNC{q}}(Y) \sum_{j=0}^{J-1} \frac{y_j w_j}{Y - \pNC{q^{\kC{j}}}} \pmod{Y^J}
+  f(Y) \equiv P_{\pNC{q}}(Y) \sum_{j=0}^{J-1} \frac{y_j w_j}{Y - \pNC{q^{\kC{j}}}} \pmod{Y^J}
 \end{equation*}
-reduces interpolation to one Bluestein chirp evaluation at $\pNC{q^{\kC{-k}}}$ and one truncated product with $P_{\pNC{q}}(Y)$ of degree at most $2 J$ over $\pNC{K}$, completing interpolation in bit time \eqref{eq:geom} and $O(J \bN{N_1^2})$ bits of working space.
+reduces interpolation to one Bluestein chirp evaluation at $\pNC{q^{\kC{-k}}}$ and one truncated product of degree less than $2 J$ with $P_{\pNC{q}}(Y)$ over $\pNC{K}$, completing interpolation in bit time \eqref{eq:geom} and $O(J \bN{N_1^2})$ bits of working space.
 \end{proof}
 
 \subsection{Exact digit-sum carry detection}
@@ -712,7 +728,7 @@ Let $\mathcal{I} \subset [0, \pNC{n})$ be a $\bN{W_3}$-aligned interval of lengt
 \end{equation}
 and $O(m \bN{N_2} / \bN{W_1})$ bits of scratch space in addition to $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$, such that:
 \begin{enumerate}
-  \item[\textup{(a)}] every unflagged $\pNC{W_2}$-block $\pNC{\mathcal{B}_{\kC{j}}} \subset \mathcal{I}$ and every $\bN{W_1}$-subblock $i$ inside $\pNC{\mathcal{B}_{\kC{j}}}$ receive the exact contribution
+  \item[\textup{(a)}] for every unflagged $\pNC{W_2}$-block $\pNC{\mathcal{B}_{\kC{j}}} \subset \mathcal{I}$ and every $\bN{W_1}$-subblock $i$ inside $\pNC{\mathcal{B}_{\kC{j}}}$, the corresponding $\pNC{B_1}$-bit field of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ receives the exact contribution
   \begin{equation*}
     \pNC{\Phi}\Bigl(\bigl((f_1 \ast f_2)(i \bN{W_1} + u - x_0) \bmod 2\bigr)_{u=0}^{\bN{W_1} - 1}\Bigr);
   \end{equation*}
@@ -750,7 +766,7 @@ in $\pNC{K}[X]$ for $\eta \in \{0, 1\}$, and accumulate
 \label{eq:Z-stage2}
   Z_{t,k}(X) := \sum_{\alpha} \sum_{\eta=0}^{1} X^\eta \widetilde{U}_\alpha(X) \widetilde{V}_{\alpha,t,\eta}(X).
 \end{equation}
-Since $\log(7 \bN{Q} \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$ by \eqref{eq:W-est} and \eqref{eq:B3-def}, each product in \eqref{eq:Z-stage2} takes $O(\bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations via Lemma~\ref{lem:K-mul} and \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, while assembling $\widetilde{U}_\alpha$ and $\widetilde{V}_{\alpha,t,\eta}$ takes $O(\rho(\bN{W_3}) \bN{N_1})$ bit operations per $\alpha$. Across all $\pNC{B_1} + 1$ channels, Stage~2 takes
+Since $\log(7 \bN{Q} \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$ by \eqref{eq:W-est} and \eqref{eq:B3-def}, each product in \eqref{eq:Z-stage2} takes $O(\bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations via Lemma~\ref{lem:K-mul} and \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, while assembling $\widetilde{U}_\alpha$ and $\widetilde{V}_{\alpha,t,\eta}$ takes $O\bigl((\bN{Q} + \rho(\bN{W_3})) \bN{N_1}\bigr)$ bit operations per $\alpha$. Across all $\pNC{B_1} + 1$ channels, Stage~2 takes
 \begin{align*}
   O\Bigl(J \pNC{B_1} \rho(\bN{W_1}) \bigl(\bN{Q} \bN{N_1} \bN{N_2} \bN{N_3} + \rho(\bN{W_3}) \bN{N_1}\bigr)\Bigr)
   &= O\biggl(m \cdot \frac{\pNC{B_1} \rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^2} \bN{N_3} + m \cdot \frac{\rho(\bN{W_3})}{\bN{W_3}} \pNC{B_1} \rho(\bN{W_1}) \bN{N_2}\biggr) \\
@@ -777,7 +793,7 @@ Stage~4 recovers exact integers from the interpolated coefficients, certifies ca
     0 &\Le C_{r,t}(k, j) \Le C_{r,\pNC{B_1}}(k, j) \Le \sum_{u=0}^{\bN{W_1} - 1} \tau\bigl(x_0 + (k \pNC{B_2} + j) \bN{W_3} + r \bN{W_1} + u\bigr),
   \end{aligned}
 \end{equation}
-with any term having index outside $[x_0, x_0 + 2 m) \cap [1, 2 \pNC{n})$ equal to $0$, matching the convolution \eqref{eq:conv-def} modulo $2$. By \eqref{eq:params}, $(2 \pNC{B_2} - 2) \pNC{R_4} < \bN{N_1} / 6$, so $2^{(2 \pNC{B_2} - 2) \pNC{R_4}} < e^{0.12 \bN{N_1}}$. By the divisor bound $\max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$ \citep[Theorem~2.11]{montgomery2007multiplicative}, we have $C_{r,\pNC{B_1}}(k, j) \Le \bN{W_1} \max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$, so
+with any term having index outside $[x_0, x_0 + 2 m) \cap [1, 2 \pNC{n})$ equal to $0$, so that for $0 \Le t < \pNC{B_1}$, summing $C_{r,t}(k, j) \bmod 2$ over all $(k, j, r)$ indexing a given $\bN{W_1}$-block recovers its channel-$t$ syndrome bit for the convolution \eqref{eq:conv-def} modulo $2$. By \eqref{eq:params}, $(2 \pNC{B_2} - 2) \pNC{R_4} < \bN{N_1} / 6$, so $2^{(2 \pNC{B_2} - 2) \pNC{R_4}} < e^{0.12 \bN{N_1}}$. By the divisor bound $\max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$ \citep[Theorem~2.11]{montgomery2007multiplicative}, we have $C_{r,\pNC{B_1}}(k, j) \Le \bN{W_1} \max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) = \exp(O(\bN{N_1} / \bN{N_2}))$, so
 \begin{equation*}
   I_{r,\pNC{B_1}}(k) \Le (2 \pNC{B_2} - 1) \, e^{0.12 \bN{N_1}} \bN{W_1} \max_{1 \Le m_0 < 2 \pNC{n}} \tau(m_0) < e^{\bN{N_1} / 3} \Le \pNC{p_0}
 \end{equation*}
@@ -792,17 +808,17 @@ For channel $t = \pNC{B_1}$, split each $I_{r,\pNC{B_1}}(k)$ into $\pNC{R_4}$-bi
 \end{equation*}
 for all $0 \Le t < \pNC{B_1}$ and $0 \Le j \Le 2 \pNC{B_2} - 2$, so bit $j \pNC{R_4}$ of $I_{r,t}(k)$ equals $C_{r,t}(k, j) \bmod 2$ identically. Conversely, whenever $\sum_{j \Ge 0} d_j < E_r(k)$, emit the indices of the at most $2 \pNC{B_2} - 1$ $\pNC{W_2}$-blocks inside $\mathcal{I}$ containing $\bN{W_1}$-subblock $(r \bmod \bN{Q})$ in $\bN{W_3}$-block $x_0 / \bN{W_3} + k \pNC{B_2} + j + \lfloor r / \bN{Q} \rfloor$ for $0 \Le j \Le 2 \pNC{B_2} - 2$. Any such failure forces $C_{r,\pNC{B_1}}(k, j) \Ge 2^{\pNC{R_4}}$ for some $j$, and hence $\tau(m_0) \Ge 2^{\pNC{R_4}} / \bN{W_1}$ for some $m_0 \in [x_0, x_0 + 2 m) \cap [1, 2 \pNC{n})$ by \eqref{eq:I-rep}. Because $m_0 - x_0$ uniquely fixes $r \bmod \bN{Q}$ and $k \pNC{B_2} + j + \lfloor r / \bN{Q} \rfloor$, at most $2$ choices of $r \in [0, 2 \bN{Q})$ and, since $0 \Le j \Le 2 \pNC{B_2} - 2$, at most $2$ choices of $k$ can contain $m_0$. Each witness $m_0$ therefore enters at most $4$ pairs $(r, k)$ and triggers $O(\pNC{B_2})$ raw flags.
 
-For each channel $t \in \{0, \dotsc, \pNC{B_1} - 1\}$, write $r' := r \bmod \bN{Q}$ and let $\ell$ index the $\bN{W_3}$-blocks of $\mathcal{I}$. As $k$ ascends along each row $r$, extract bit $j \pNC{R_4}$ of $I_{r,t}(k)$ and fold the $(\pNC{B_2} - 1)$-bit overlap between $k - 1$ and $k$ with a $(\pNC{B_2} - 1)$-bit rolling buffer in one linear sweep. Write the clipped output indices onto two zero-initialized $\bN{Q} \times (|\mathcal{I}| / \bN{W_3})$ bit arrays in $(r', \ell)$ order: the first scratch tape holds rows $0 \Le r < \bN{Q}$, while the second holds rows $\bN{Q} \Le r < 2 \bN{Q}$ shifted by $+1$ in $\ell$, discarding indices past $\mathcal{I}$. XORing these two arrays bit-by-bit in one synchronized linear scan combines the $r \Ge \bN{Q}$ carries into a single $\bN{Q} \times (|\mathcal{I}| / \bN{W_3})$ bit matrix.
+For each channel $t \in \{0, \dotsc, \pNC{B_1} - 1\}$, write $r' := r \bmod \bN{Q}$. As $k$ ascends along each row $r$, extract bit $j \pNC{R_4}$ of $I_{r,t}(k)$ and fold the $(\pNC{B_2} - 1)$-bit overlap between $k - 1$ and $k$ with a $(\pNC{B_2} - 1)$-bit rolling buffer in one linear sweep, flushing the final $(\pNC{B_2} - 1)$-bit buffer after $k = J - 1$. Write the output bits at shifted $\bN{W_3}$-block index $\ell := (x_0 - \min \mathcal{I}) / \bN{W_3} + k \pNC{B_2} + j + \lfloor r / \bN{Q} \rfloor$, clipped to $0 \Le \ell < |\mathcal{I}| / \bN{W_3}$, onto two zero-initialized $\bN{Q} \times (|\mathcal{I}| / \bN{W_3})$ bit arrays in $(r', \ell)$ order: the first scratch tape holds rows $0 \Le r < \bN{Q}$ and the second holds rows $\bN{Q} \Le r < 2 \bN{Q}$. XORing these two arrays bit-by-bit in one synchronized linear scan combines the $r \Ge \bN{Q}$ carries into a single $\bN{Q} \times (|\mathcal{I}| / \bN{W_3})$ bit matrix.
 
 Transpose this $1$-bit matrix to $(\ell, r')$ order via the MTM transposition subroutine in
 \begin{equation*}
   O\biggl(\frac{|\mathcal{I}|}{\bN{W_1}} \log(\bN{Q} + 2)\biggr) = O\biggl(\frac{m \bN{N_2} \bN{N_3}}{\bN{N_1}}\biggr)
 \end{equation*}
-bit operations and $O(m / \bN{W_1})$ bits of scratch space, and XOR the resulting $(|\mathcal{I}| / \bN{W_1})$-bit stream into bit position $t$ of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ in one linear scan of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$. By Lemma~\ref{lem:tau-moment}, \eqref{eq:conv-tau}, part~(b), and $m \Ge \pNC{n} / \bN{N_1^6}$, emitting the raw overflow flags writes $o(m / \bN{N_1^{12}})$ indices and costs $o(m / \bN{N_1^{10}})$ bit operations and scratch space. Across all $\pNC{B_1} + 1$ channels, the $\pNC{B_1}$ scans of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ and the transpositions therefore give
+bit operations and $O(m / \bN{W_1})$ bits of scratch space, and XOR the resulting $(|\mathcal{I}| / \bN{W_1})$-bit stream into bit position $t$ of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ in one linear scan of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$. By Lemma~\ref{lem:tau-moment}, \eqref{eq:conv-tau}, part~(b), and $m \Ge \pNC{n} / \bN{N_1^6}$, emitting the raw overflow flags writes $o(m / \bN{N_1^{12}})$ indices and takes $o(m / \bN{N_1^{10}})$ bit operations and $o(m / \bN{N_1^{10}})$ bits of scratch space. Across all $\pNC{B_1} + 1$ channels, the $\pNC{B_1}$ scans of $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ and the transpositions therefore give
 \begin{equation*}
   O\biggl(\frac{|\mathcal{I}|}{\bN{W_1}} \pNC{B_1^2} + \frac{m \bN{N_2^3} \bN{N_3}}{\bN{N_1}}\biggr) = O\biggl(\frac{m \bN{N_2^4}}{\bN{N_1}}\biggr)
 \end{equation*}
-bit operations by \eqref{eq:param-scales}, using $O(m \bN{N_2} / \bN{W_1})$ bits of scratch space. Because $\bN{N_1^{\kC{-\kappa}}} = o\bigl(\exp(-(\log 2) \bN{N_2} / \bN{N_3})\bigr)$, combining all four stages yields \eqref{eq:single-conv-time}.
+bit operations by \eqref{eq:W1-W2} and \eqref{eq:param-scales}, using $O(m \bN{N_2} / \bN{W_1})$ bits of scratch space. Combining all four stages yields \eqref{eq:single-conv-time}, since $\bN{N_1^{\kC{-\kappa}}} = o\bigl(\exp(-(\log 2) \bN{N_2} / \bN{N_3})\bigr)$.
 \end{proof}
 
 We now evaluate the compressed indicator of odd square-primes $A$ on each segment $\pNC{\mathcal{S}_{\kC{s}}}$ in \eqref{eq:segments} in $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits of working space.
@@ -827,8 +843,15 @@ Given the pre-sorted list of higher-power triples $(m, p, \nu)$ with $m \Ge 1$ o
 \end{enumerate}
 \end{proposition}
 
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_conv_carry.pdf}
+\caption{Exact digit-sum carry detection and compressed convolution. (a)~Base-$2^{\pNC{R_4}}$ slot packing of Lemma~\ref{lem:carry} and \eqref{eq:carry}, contrasting the carry-free case ($\sum_{j \Ge 0} d_j = E$) with a slot overflow ($C_j \Ge 2^{\pNC{R_4}}$) propagating a carry $\gamma_{j+1} \Ge 1$ that is detected on the companion channel. (b)~Four-stage pipeline of Lemma~\ref{lem:single-conv} producing the compressed syndrome tape $\pNC{\mathcal{T}_{\kC{s}}}$ and overflow flag list $\pNC{\mathcal{F}_{\kC{s}}}$ of Proposition~\ref{prop:compressed-A}.}
+\label{fig:conv-carry}
+\end{figure}
+
 \begin{proof}[Proof of Proposition~\ref{prop:compressed-A}]
-Initialize $\pNC{\mathcal{T}_{\kC{s}}}$ to zero, occupying $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits, and set $\pNC{\mathcal{S}_{-1}} := \emptyset$. Since $\bN{W_3}$ is odd, $\gcd(2, \bN{W_3}) = \gcd(4, \bN{W_3}) = 1$, and $2 \bN{W_3} \mid \pNC{L_1}$ by \eqref{eq:params}. For $H_1$, loop over $0 \Le i \Le s$ with $a^2 \in \pNC{\mathcal{S}_{\kC{i}}}$ and $4 b^2 \in \pNC{\mathcal{S}_{\kC{s - i - 1}}} \cup \pNC{\mathcal{S}_{\kC{s - i}}}$. Shifting $a^2$ by $i \pNC{L_1}$ and $4 b^2$ by $\max(0, s - i - 1) \pNC{L_1}$ yields a shifted convolution of length $m = 2 \pNC{L_1}$ with shift $x_0 = \max(i, s - 1) \pNC{L_1}$ and all contributing sums in $[1, 2 \pNC{n})$. Handle $H_2$ identically with $2 b^2$ in place of $4 b^2$. By Lemma~\ref{lem:multiplicity}, each pair satisfies the hypotheses of Lemma~\ref{lem:single-conv} with $\mathcal{I} = \pNC{\mathcal{S}_{\kC{s}}}$, using $O(\pNC{L_1} \bN{N_2} / \bN{W_1}) = O(\bN{N} / \bN{N_1})$ bits of scratch space.
+Initialize $\pNC{\mathcal{T}_{\kC{s}}}$ to zero, occupying $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits, and set $\pNC{\mathcal{S}_{\kC{-1}}} := \emptyset$; Figure~\ref{fig:conv-carry} illustrates the carry-detection check and four-stage convolution pipeline invoked below. Since $\bN{W_3}$ is odd, $\gcd(2, \bN{W_3}) = \gcd(4, \bN{W_3}) = 1$, and $2 \bN{W_3} \mid \pNC{L_1}$ by \eqref{eq:params}. For $H_1$, loop over $0 \Le i \Le s$ with $a^2 \in \pNC{\mathcal{S}_{\kC{i}}}$ and $4 b^2 \in \pNC{\mathcal{S}_{\kC{s - i - 1}}} \cup \pNC{\mathcal{S}_{\kC{s - i}}}$. Shifting $a^2$ by $i \pNC{L_1}$ and $4 b^2$ by $\max(0, s - i - 1) \pNC{L_1}$ yields a shifted convolution of length $m = 2 \pNC{L_1}$ with shift $x_0 = \max(i, s - 1) \pNC{L_1}$ and all contributing sums in $[1, 2 \pNC{n})$. Handle $H_2$ identically with $2 b^2$ in place of $4 b^2$. By Lemma~\ref{lem:multiplicity}, each pair satisfies the hypotheses of Lemma~\ref{lem:single-conv} with $\mathcal{I} = \pNC{\mathcal{S}_{\kC{s}}}$, using $O(\pNC{L_1} \bN{N_2} / \bN{W_1}) = O(\bN{N} / \bN{N_1})$ bits of scratch space.
 
 For $H_3$, any contributing pair $(a, b)$ with $a \Ge 2 b$ and $a^2 - 2 b^2 \in \pNC{\mathcal{S}_{\kC{s}}}$ satisfies $2 b^2 < (s + 1) \pNC{L_1}$. Thus $4 b^2 \in [j \pNC{L_1}, (j + 1) \pNC{L_1})$ for some $0 \Le j \Le 2 s + 1$, and
 \begin{equation*}
@@ -841,7 +864,7 @@ For $s \Ge 1$ and $j \Le 2 s - 2$, we have $(2 s + j) \pNC{L_1} / 2 \Ge (j + 1) 
 \end{equation*}
 gives $a^2 - 2 b^2 = (s - 1/2) \pNC{L_1} + \tilde{a} + \tilde{b}$, a shifted convolution of length $m = 2 \pNC{L_1}$ with shift $x_0 = (s - 1 / 2) \pNC{L_1} > 0$. Because $\pNC{B_2} \bN{W_3} \mid x_0$ by \eqref{eq:params}, this case is handled by Lemma~\ref{lem:single-conv}.
 
-For the remaining indices $j \in \{2 s - 1, 2 s, 2 s + 1\} \cap \Z_{\Ge 0}$, set $\pNC{y_{\kC{s}}} := \max(0, 2 s - 1) \pNC{L_1}$. Then both $a^2$ and $4 b^2$ lie in $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})$, an interval of length $2 \pNC{L_1}$ or $3 \pNC{L_1}$. Set $\bN{h} := 2^{\lceil 5 \log_2 \bN{\widehat{N}_1} \rceil}$ and let $\pNC{L_2}$ be the smallest multiple of $2 \pNC{B_2} \bN{W_3}$ with $\bN{h} \pNC{L_2} \Ge (2 s + 2) \pNC{L_1} - \pNC{y_{\kC{s}}}$. By \eqref{eq:Nhat} and \eqref{eq:param-scales}, $\bN{h} \in [\bN{N_1^5}, 3 \bN{N_1^5})$ and
+For the remaining indices $j \in \{2 s - 1, 2 s, 2 s + 1\} \cap \Z_{\Ge 0}$, set $\pNC{y_{\kC{s}}} := \max(0, 2 s - 1) \pNC{L_1}$ (see Figure~\ref{fig:h3-geometry}). Then both $a^2$ and $4 b^2$ lie in $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})$, an interval of length $2 \pNC{L_1}$ or $3 \pNC{L_1}$. Set $\bN{h} := 2^{\lceil 5 \log_2 \bN{\widehat{N}_1} \rceil}$ and let $\pNC{L_2}$ be the smallest multiple of $2 \pNC{B_2} \bN{W_3}$ with $\bN{h} \pNC{L_2} \Ge (2 s + 2) \pNC{L_1} - \pNC{y_{\kC{s}}}$. By \eqref{eq:Nhat}, \eqref{eq:W-est}, \eqref{eq:param-scales}, and \eqref{eq:B3-def}, $\bN{h} \in [\bN{N_1^5}, 3 \bN{N_1^5})$ and
 \begin{equation}
 \label{eq:J1-size}
   \pNC{L_2} \asymp \frac{\pNC{L_1}}{\bN{N_1^5}}, \qquad \pNC{J_1} := \frac{2 \pNC{L_2}}{\pNC{B_2} \bN{W_3}} - 1 = \Theta\biggl(\frac{\pNC{L_2} \pNC{R_4}}{\bN{N_1} \bN{W_3}}\biggr), \qquad \sqrt{\bN{N}} \Le 7 \pNC{J_1} \pNC{B_3} = O(\pNC{n} \bN{N_1}).
@@ -878,7 +901,7 @@ and packing
 \end{equation}
 keeps all $2 \bN{Q}$-slices disjoint because $\deg_X(X^\eta \widetilde{U}_{\sigma,\alpha} \widetilde{V}_{\sigma',\alpha,t,\eta}) \Le 2 \bN{Q} - 1$, placing every pair $(\tilde{\sigma}, \tilde{\sigma}')$ into the slice indexed by $2 \tilde{\sigma} + \tilde{\sigma}' = w - \sigma_0$ and automatically summing pairs with the same $w$.
 
-At each level $\ell$, process the midpoints $\sigma_0 \equiv d_\ell \pmod{4 d_\ell}$ and $\sigma_0 \equiv 3 d_\ell \pmod{4 d_\ell}$ in two ascending passes; in each pass, the output $w$-intervals $[\sigma_0, \sigma_0 + 3 d_\ell - 3]$ are strictly disjoint and monotone. Each factor in \eqref{eq:h3-pack} has degree less than $4 \bN{Q} d_\ell$, so their product $\mathcal{U}(X) \mathcal{V}(X)$ has degree less than $6 \bN{Q} d_\ell$ and takes $O(d_\ell \bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations by \eqref{eq:K-mul} since $\log(6 \bN{Q} d_\ell \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$. Summing $\sum_{\sigma_0} d_\ell = \bN{h} / 2$ across $\log_2 \bN{h} = O(\bN{N_2})$ levels, all $\pNC{B_1} + 1$ channels, and $\pNC{J_1}$ nodes accumulates $Z_{\cdot, t, k}$ in two linear tape passes per level. Using $\bN{h} \pNC{J_1} \bN{N_1} = \Theta(\pNC{L_1} \bN{N_2} / \bN{W_3})$ from \eqref{eq:J1-size}, \eqref{eq:W1-W2}, and \eqref{eq:param-scales}, Stage~2 takes $O\bigl(\pNC{L_1} \exp(-(\log 2 - o(1)) \bN{N_2} / \bN{N_3})\bigr)$ bit operations and $O(\bN{h} \pNC{J_1} \bN{Q} \bN{N_1}) = O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits of scratch space per channel.
+At each level $\ell$, process the midpoints $\sigma_0 \equiv d_\ell \pmod{4 d_\ell}$ and $\sigma_0 \equiv 3 d_\ell \pmod{4 d_\ell}$ in two ascending passes; in each pass, the output $w$-intervals $[\sigma_0, \sigma_0 + 3 d_\ell - 3]$ are strictly disjoint and monotone. Each factor in \eqref{eq:h3-pack} has degree less than $4 \bN{Q} d_\ell$, so their product $\mathcal{U}(X) \mathcal{V}(X)$ has degree less than $6 \bN{Q} d_\ell$ and takes $O(d_\ell \bN{Q} \bN{N_1} \bN{N_2} \bN{N_3})$ bit operations by \eqref{eq:K-mul} with the multiplication algorithm of \citet{harvey2021integer}, since $\log(28 \bN{Q} d_\ell \pNC{B_3}) = O(\bN{N_2} \bN{N_3})$. Summing $\sum_{\sigma_0} d_\ell = \bN{h} / 2$ across $\log_2 \bN{h} = O(\bN{N_2})$ levels, all $\pNC{B_1} + 1$ channels, and $\pNC{J_1}$ nodes accumulates $Z_{\cdot, t, k}$ in two linear tape passes per level. Using $\bN{h} \pNC{J_1} \bN{N_1} = \Theta(\pNC{L_1} \bN{N_2} / \bN{W_3})$ from \eqref{eq:J1-size} and \eqref{eq:param-scales}, together with \eqref{eq:W1-W2} and \eqref{eq:params}, Stage~2 takes $O\bigl(\pNC{L_1} \exp(-(\log 2 - o(1)) \bN{N_2} / \bN{N_3})\bigr)$ bit operations and $O(\bN{h} \pNC{J_1} \bN{Q} \bN{N_1}) = O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits of scratch space per channel.
 
 In Stage~3, transposing $(k, w, r) \mapsto (w, r, k)$ and running inverse geometric interpolation once per output block $w$ in ascending order via Theorem~\ref{thm:openai}, \eqref{eq:openai-mul}, \eqref{eq:geom}, and \eqref{eq:J1-size} take
 \begin{equation*}
@@ -888,7 +911,7 @@ bit operations across all channels and $O(\pNC{L_1} \bN{N_2} / \bN{W_1})$ bits o
 
 In Stage~4, run carry detection via Lemma~\ref{lem:carry} and \eqref{eq:carry} on $t = \pNC{B_1}$ to emit raw overflow flags inside $\pNC{\mathcal{S}_{\kC{s}}}$. For each $t \in \{0, \dotsc, \pNC{B_1} - 1\}$ and each ascending block $w$, fold the $r \Ge \bN{Q}$ carries across two scratch tapes and transpose the resulting $\bN{Q} \times (2 \pNC{L_2} / \bN{W_3})$ parity bit matrix in $O((\pNC{L_2} / \bN{W_1}) \bN{N_2} \bN{N_3})$ bit operations. Maintain a rolling overlap buffer tape $(c_0, c_1, c_2)$ of three zero-initialized chunks of $\pNC{L_2} / (2 \bN{W_1})$ bits each. For each incoming four-chunk transposed block $(d_0, d_1, d_2, d_3)$, emit $c_0 \oplus d_0$ clipped to $\pNC{\mathcal{S}_{\kC{s}}}$ and update the buffer to $(c_1 \oplus d_1,\, c_2 \oplus d_2,\, d_3)$, then XOR the emitted stream into bit $t$ of $\pNC{\mathcal{T}_{\kC{s}}}$ in one linear pass.
 
-At the boundaries, for $s = 0$ no off-diagonal pair satisfies $a^2 - 2 b^2 < \pNC{L_2} / 2$ by \eqref{eq:h3-shift}, so the initial $\pNC{L_2} / (2 \bN{W_1})$ blocks of $\pNC{\mathcal{T}_{0}}$ are skipped. After $w = 2 \bN{h} - 3$, the three buffered chunks start at $\pNC{y_{\kC{s}}} / 2 + (\bN{h} - 1) \pNC{L_2} > (s + 1) \pNC{L_1}$ and lie strictly outside $\pNC{\mathcal{S}_{\kC{s}}}$. Across all $\pNC{B_1} + 1$ channels, Stage~4 takes $O(\pNC{L_1} \bN{N_2^4} / \bN{N_1})$ bit operations.
+At the boundaries, for $s = 0$ no off-diagonal pair satisfies $a^2 - 2 b^2 < \pNC{L_2} / 2$ by \eqref{eq:h3-shift}, so the initial $\pNC{L_2} / (2 \bN{W_1})$ blocks of $\pNC{\mathcal{T}_{\kC{0}}}$ are skipped. After $w = 2 \bN{h} - 3$, the three buffered chunks start at $\pNC{y_{\kC{s}}} / 2 + (\bN{h} - 1) \pNC{L_2} > (s + 1) \pNC{L_1}$ and lie strictly outside $\pNC{\mathcal{S}_{\kC{s}}}$. Across all $\pNC{B_1} + 1$ channels, Stage~4 takes $O(\pNC{L_1} \bN{N_2^4} / \bN{N_1})$ bit operations.
 
 For diagonal pairs with $\sigma' = \sigma$, $a \Ge 2 b$, and $a^2 - 2 b^2 \in \pNC{\mathcal{S}_{\kC{s}}}$, each block $\sigma$ constrains both $a$ and $2 b$ to an interval of length $O\bigl(\pNC{L_2} / \sqrt{\pNC{y_{\kC{s}}} + (\sigma + 1) \pNC{L_2}}\bigr)$, yielding
 \begin{equation*}
@@ -897,7 +920,7 @@ For diagonal pairs with $\sigma' = \sigma$, $a \Ge 2 b$, and $a^2 - 2 b^2 \in \p
   = O(\pNC{L_2} \bN{N_2})
   = O\biggl(\frac{\bN{N}}{\bN{N_1^5}}\biggr)
 \end{equation*}
-diagonal pairs by \eqref{eq:J1-size}. Generating and merge-sorting them with multiplicities preserved takes $O(\bN{N} / \bN{N_1^3})$ bit operations and $O(\bN{N} / \bN{N_1^4})$ bits of scratch space, and streaming them together with the pre-sorted higher-power triples in $\pNC{\mathcal{S}_{\kC{s}}}$ into $\pNC{\mathcal{T}_{\kC{s}}}$ in one linear pass takes $O(\bN{N} \bN{N_2} / \bN{N_1})$ bit operations. By Theorem~\ref{thm:harvey}, \eqref{eq:harvey-id}, and Lemma~\ref{lem:single-conv}(a), this establishes part~(a).
+diagonal pairs by \eqref{eq:J1-size}. Generating and merge-sorting them with multiplicities preserved takes $O(\bN{N} / \bN{N_1^3})$ bit operations and $O(\bN{N} / \bN{N_1^4})$ bits of scratch space, and streaming them together with the pre-sorted higher-power triples in $\pNC{\mathcal{S}_{\kC{s}}}$ into $\pNC{\mathcal{T}_{\kC{s}}}$ in one linear pass takes $O(\bN{N} \bN{N_2} / \bN{N_1})$ bit operations. Combining all shifted convolutions, the off-diagonal and diagonal contributions to $H_3$, and the higher-power triples with Theorem~\ref{thm:harvey}, \eqref{eq:harvey-id}, and Lemma~\ref{lem:single-conv}(a) establishes part~(a).
 
 Across all $O(\bN{R_1})$ convolutions invoked for segment $\pNC{\mathcal{S}_{\kC{s}}}$, the combined convolution length is $O(\bN{R_1} \pNC{L_1}) = O(\bN{N})$, yielding bit time \eqref{eq:compressed-A-time} by Lemma~\ref{lem:single-conv} and \eqref{eq:single-conv-time}, and peak working space $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits. Summing over all $\bN{R_1} = O(\bN{N_2})$ segments multiplies the time by $O(\bN{N_2})$, which is absorbed into the $o(1)$ term in \eqref{eq:compressed-A-time}, establishing part~(c).
 
@@ -906,16 +929,23 @@ For part~(b), by Lemma~\ref{lem:tau-moment}, \eqref{eq:tau-moment}, Markov's ine
 \label{eq:tau-markov}
   \frac{2 \pNC{n} \bigl(\log(2 \pNC{n}) + 1\bigr)^3}{(2^{\pNC{R_4}} / \bN{W_1})^2} = O\bigl(\pNC{n} \bN{N_1^5} \cdot \bN{N_1^{\kC{-(2 \log 2)(3} \pNC{c} \kC{+ 22)}}}\bigr)
 \end{equation}
-integers $m_0 \in [1, 2 \pNC{n})$ satisfy $\tau(m_0) \Ge 2^{\pNC{R_4}} / \bN{W_1}$. Because each segment $\pNC{\mathcal{S}_{\kC{s}}}$ only involves witness ranges within $O(\pNC{L_1})$ of $s \pNC{L_1}$, any given $m_0$ enters $O(1)$ segments and hence $O(\bN{R_1})$ shifted convolutions or off-diagonal sums $H_{3,w}$ in total, with at most $4$ values of $w$ per segment because $0 \Le v < 2 \pNC{L_2}$ in \eqref{eq:h3-shift}. Each such invocation triggers $O(\pNC{B_2})$ raw $\pNC{W_2}$-block flags by Lemma~\ref{lem:single-conv}(b). Combining \eqref{eq:tau-markov} with $\bN{R_1} \pNC{B_2} = O(\bN{N_1})$, sorting and deduplicating the raw flags per segment into $\pNC{\mathcal{F}_{\kC{s}}}$ takes $o(\bN{N} / \bN{N_1^2})$ bit operations and $o(\bN{N} / \bN{N_1^{10}})$ bits of working space, and yields \eqref{eq:overflow-count}. Because $2 \log 2 > 4 / 3$, we have $(2 \log 2)(3 \pNC{c} + 22) - (3 \pNC{c} + 18) > \pNC{c} + 11 > 11$, so by \eqref{eq:aks-cost}, \eqref{eq:W1-W2}, and \eqref{eq:overflow-count}, testing every integer in every flagged $\pNC{W_2}$-block via AKS takes
+integers $m_0 \in [1, 2 \pNC{n})$ satisfy $\tau(m_0) \Ge 2^{\pNC{R_4}} / \bN{W_1}$. Because each segment $\pNC{\mathcal{S}_{\kC{s}}}$ only involves witness ranges within $O(\pNC{L_1})$ of $s \pNC{L_1}$, any given $m_0$ enters $O(1)$ segments and hence $O(\bN{R_1})$ shifted convolutions or off-diagonal sums $H_{3,w}$ in total, with at most $4$ values of $w$ per segment because the sum $v$ of the two offset terms in \eqref{eq:h3-shift} satisfies $0 \Le v < 2 \pNC{L_2}$. Each such invocation triggers $O(\pNC{B_2})$ raw $\pNC{W_2}$-block flags by Lemma~\ref{lem:single-conv}(b). Combining \eqref{eq:tau-markov} with $\bN{R_1} \pNC{B_2} = O(\bN{N_1})$, sorting and deduplicating the raw flags per segment into $\pNC{\mathcal{F}_{\kC{s}}}$ takes $o(\bN{N} / \bN{N_1^2})$ bit operations and $o(\bN{N} / \bN{N_1^{10}})$ bits of working space, and yields \eqref{eq:overflow-count}. Because $2 \log 2 > 4 / 3$, we have $(2 \log 2)(3 \pNC{c} + 22) - (3 \pNC{c} + 18) > \pNC{c} + 11 > 11$, so by \eqref{eq:aks-cost}, \eqref{eq:W1-W2}, and \eqref{eq:overflow-count}, testing every integer in every flagged $\pNC{W_2}$-block via AKS takes
 \begin{equation*}
   O\bigl(\pNC{n} \bN{N_1^{\kC{3} \pNC{c} \kC{+ 18}}} \cdot \bN{N_1^{\kC{-(2 \log 2)(3} \pNC{c} \kC{+ 22)}}}\bigr) = o\biggl(\frac{\bN{N}}{\bN{N_1^2}}\biggr)
 \end{equation*}
 bit operations, completing the proof.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_h3_geometry.pdf}
+\caption{Geometric decomposition of the $(4 b^2, a^2)$-plane for $H_3(x) = \sum_{a \Ge 2 b} x^{a^2 - 2 b^2}$ restricted to segment $\pNC{\mathcal{S}_{\kC{s}}}$ ($s = 3$ shown). Left: vertical cut at $4 b^2 = \pNC{y_{\kC{s}}} = (2 s - 1) \pNC{L_1}$ separating off-diagonal shifted convolutions ($4 b^2 < \pNC{y_{\kC{s}}}$, above the diagonal $a^2 = 4 b^2$) from the near-diagonal square $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})^2$. Right: dyadic partition of the $\bN{h} \times \bN{h}$ grid of $\pNC{L_2} \times \pNC{L_2}$ sub-blocks ($\bN{h} = 8$ shown) into off-diagonal dyadic squares ($\sigma' < \sigma$) grouped along constant-$w$ lines $w = 2 \sigma - \sigma' - 1$ in \eqref{eq:h3-shift} and diagonal blocks ($\sigma' = \sigma$).}
+\label{fig:h3-geometry}
+\end{figure}
+
 \begin{remark}
 \label{rem:interval-A}
-The proof of Proposition~\ref{prop:compressed-A} extends directly to any $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I} = [X, X + L) \subset [0, \pNC{n})$ with $L \Ge \pNC{n} / \bN{N_1}$ and $r := \lceil X / L \rceil \Le \bN{N_1}$. Partition $[0, X + L)$ into blocks of length $L$. For $H_1$ and $H_2$, every index $i$ with $(i + 1) L \Le X$ yields a shifted convolution of length $m = 3 L$ with the identical shift $x_0 = X - L$, while the $O(1)$ boundary indices with $X - L < i L < X + L$ have $a^2 < X + L$ and $4 b^2$, or $2 b^2$, clipped to $[0, X + L - i L) \subset [0, 2 L)$, so each is evaluated as a separate shifted convolution of length $2 L$ with shift $i L$ and all sums strictly below $2 (X + L) \Le 2 \pNC{n}$. For $H_3$, every off-diagonal index $j \Le \lfloor 2 X / L \rfloor - 2$ satisfies $X + j L / 2 \Ge (j + 1) L > 4 b^2$, enforcing $a > 2 b$ automatically with the common $\pNC{B_2} \bN{W_3}$-aligned shift $x_0 = X - L / 2$. The remaining $O(1)$ near-diagonal indices have $a^2, 4 b^2 \in [\max(0, 2 X - 2 L), 2 X + 2 L)$ of length at most $4 L$; clipping $a^2, 4 b^2 < 2 X + 2 L \Le 2 \pNC{n}$ inside $U_\sigma, V_\sigma$ keeps all off-diagonal sums below $2 \pNC{n}$ and handles them identically to Proposition~\ref{prop:compressed-A}.
+The proof of Proposition~\ref{prop:compressed-A} extends directly to any $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I} = [X, X + L) \subset [0, \pNC{n})$ with $L \Ge \pNC{n} / \bN{N_1}$ and $r := \lceil X / L \rceil \Le \bN{N_1}$. Partition $[0, X + L)$ into blocks of length $L$. For $H_1$ and $H_2$, every index $i$ with $(i + 1) L \Le X$ pairs $a^2 \in [i L, (i + 1) L)$ (shifted by $i L$) with $4 b^2$ (for $H_1$) or $2 b^2$ (for $H_2$) in $[X - L - i L,\, X + L - i L)$ (shifted by $X - L - i L$), yielding a shifted convolution of length $m = 2 L$ with the identical shift $x_0 = X - L$, while the $O(1)$ boundary indices with $X - L < i L < X + L$ have $a^2 < X + L$ and $4 b^2$ (for $H_1$) or $2 b^2$ (for $H_2$) clipped to $[0, X + L - i L) \subset [0, 2 L)$, so each is evaluated as a separate shifted convolution of length $2 L$ with shift $i L$ and all sums strictly below $2 (X + L) \Le 2 \pNC{n}$. For $H_3$, every off-diagonal index $j \Le \lfloor 2 X / L \rfloor - 2$ satisfies $X + j L / 2 \Ge (j + 1) L > 4 b^2$, enforcing $a > 2 b$ automatically with the common $\pNC{B_2} \bN{W_3}$-aligned shift $x_0 = X - L / 2$. With $y := \max(0, \lfloor 2 X / L \rfloor - 1) L$ (which is divisible by $2 \pNC{B_2} \bN{W_3}$ and separates $4 b^2 < y$ from $4 b^2 \Ge y$), the remaining $O(1)$ near-diagonal indices have $a^2, 4 b^2 \in [y, 2 X + 2 L)$ of length in $[2 L, 4 L)$; clipping $a^2, 4 b^2 < 2 X + 2 L \Le 2 \pNC{n}$ inside $U_\sigma, V_\sigma$ keeps all off-diagonal sums below $2 \pNC{n}$ and handles them identically to Proposition~\ref{prop:compressed-A}.
 
 Because the contributing pairs $(a, b)$ are disjoint across $i$ and across $j$, the combined sum over all such shifted convolutions still satisfies the multiplicity bound $\Le \tau(m_0)$ from Lemma~\ref{lem:multiplicity}. The Stage~1 tapes for all $O(r + 1)$ pairs together occupy $(r + 1) \cdot o(L / \bN{N_1^{10}}) = o(L / \bN{N_1^9})$ bits, so they can be retained while accumulating the Stage~2 polynomials $Z_{t, k}(X)$ of \eqref{eq:Z-stage2} channel by channel before executing Stage~3 and Stage~4 once per interval. This runs Stage~3 only $O(1)$ times per $\mathcal{I}$, giving worst-case cost
 \begin{equation}
@@ -972,7 +1002,7 @@ Set the disagreement radius
 \label{eq:Delta0}
   \pNC{\Delta_0} := \biggl\lceil \frac{4 \pNC{n} (\pNC{\lambda} + 1)}{\pNC{T}} \biggr\rceil = O(\pNC{\lambda^{\kC{\pNC{c} + 7}}}).
 \end{equation}
-Since $\pNC{f}(p) \Ge \pNC{T}$ for every prime $p \Ge 2$ and $\pNC{D} \Le \pNC{T} \pNC{\lambda} - 1$, any divisor $d \mid \pNC{\Pi_0}$ with $\sum_{p \mid d} \pNC{f}(p) \Le \pNC{D}$ satisfies $\omega(d) \Le \pNC{\lambda} - 1$. Whenever a pair $(k, d)$ with $1 \Le k \Le \pNC{n}$ and $d \mid \pNC{\Pi_0}$ disagrees between the two conditions
+Since $\pNC{f}(p) \Ge \pNC{T}$ for every prime $p \Ge 2$ and $\pNC{D} \Le \pNC{T} \pNC{\lambda} - 1$, any divisor $d \mid \pNC{\Pi_0}$ with $\sum_{p \mid d} \pNC{f}(p) \Le \pNC{D}$ satisfies $\omega(d) \Le \pNC{\lambda} - 1$; likewise, any $d \mid \pNC{\Pi_0}$ with $d \Le \pNC{n} < 2^{\pNC{\lambda}}$ satisfies $2^{\omega(d)} \Le d < 2^{\pNC{\lambda}}$ and hence $\omega(d) \Le \pNC{\lambda} - 1$. Whenever a pair $(k, d)$ with $1 \Le k \Le \pNC{n}$ and $d \mid \pNC{\Pi_0}$ disagrees between the two conditions
 \begin{equation*}
   k d \Le x \qquad \text{and} \qquad \pNC{f}(k) + \sum_{p \mid d} \pNC{f}(p) \Le \pNC{f}(x)
 \end{equation*}
@@ -1016,7 +1046,7 @@ bit operations and $O(\pNC{D} \pNC{\lambda}) = O(\bN{N} / \bN{N_1^2})$ bits of w
 \label{eq:C-tilde}
   \pNC{\widetilde{C}}(v) := \sum_{i=0}^{v} [Z^i]\bigl(\pNC{H}(Z) \pNC{G}(Z)\bigr), \qquad 0 \Le v \Le \pNC{D}.
 \end{equation}
-By the disagreement bound above at $x = \pNC{n}$, every pair $(k, d)$ contributing to $\pNC{\widetilde{C}}(v)$ satisfies $k d \Le 2 \pNC{n}$. Because $\pNC{q_1} \pNC{q_2} / 2 > (\pNC{D} + 1)^2 > \pNC{D^{2}}$ and $\pNC{D^{2}} = \Theta(\pNC{n^{2}} / \pNC{\lambda^{\kC{2 \pNC{c} + 10}}})$ by \eqref{eq:count-params}, for large $\bN{N}$ we obtain
+By the disagreement bound above at $x = \pNC{n}$, every pair $(k, d)$ contributing to $\pNC{\widetilde{C}}(v)$ satisfies $k d \Le 2 \pNC{n}$. Because $\pNC{q_1} \pNC{q_2} / 2 > (\pNC{D} + 1)^2 > \pNC{D^{2}}$ and $\pNC{D^{2}} = \Theta(\pNC{n^{2}} / \pNC{\lambda^{\kC{2 \pNC{c} + 10}}})$ by \eqref{eq:count-params} and the definition of $\pNC{D}$, for large $\bN{N}$ we obtain
 \begin{equation*}
   \bigl|\pNC{\widetilde{C}}(v)\bigr|
   \Le \sum_{m \Le 2 \pNC{n}} \tau(m)
@@ -1100,7 +1130,7 @@ Represent an ascending integer stream $x_1 < \dotsb < x_m$ in $[X, X')$ in gap-e
 \label{eq:jensen}
   O\bigl(\log(X' + 2)\bigr) + m \biggl(\log_2\biggl(\frac{X' - X}{m} + 1\biggr) + 3\biggr).
 \end{equation}
-All discovered primes $p < X$ are stored on a work tape $\bN{\mathcal{P}}$ in gap-encoded form, occupying $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits.
+All discovered primes $p < X$ (for any threshold $X \Le \pNC{n}$) are stored on a work tape $\bN{\mathcal{P}}$ in gap-encoded form, occupying $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits by \eqref{eq:jensen}.
 
 We first bound the bit cost of merging two disjoint gap-encoded streams without maintaining $\bN{N_1}$-bit absolute coordinates.
 
@@ -1126,27 +1156,27 @@ Applying Lemma~\ref{lem:merge} across dyadic bands of odd multipliers eliminates
 
 \begin{proposition}
 \label{prop:elim}
-Set $\pNC{n_0} := \bN{W_3} \lceil \pNC{n^{\kC{3/5}}} / \bN{W_3} \rceil$, and fix an interval $[X, X') \subset [\pNC{n_0}, \pNC{n})$ with $\bN{W_3} \mid X, X'$ and $\Delta := X' - X$ satisfying $X / \bN{N_1} \Le \Delta \Le 8 X$. Let $A \Ge 3$ be an integer, and suppose $\bN{\mathcal{P}}$ contains all primes $p < X' / A^2$; for $A = 3$, this holds whenever $\bN{\mathcal{P}}$ contains all primes $p < X$. Given $\bN{\mathcal{P}}$ and the compressed $\bN{W_1}$-block tape for $[X, X')$, a deterministic MTM can XOR $\pNC{\phi}(a^2 p \bmod \bN{W_1})$ from \eqref{eq:Phi} into the $\bN{W_1}$-block encoding of every odd square multiple $a^2 p \in [X, X')$ with $a \Ge A$ odd and $p \Ge 3$ prime with worst-case cost
+Set $\pNC{n_0} := \bN{W_3} \lceil \pNC{n^{\kC{3/5}}} / \bN{W_3} \rceil$, and fix an interval $[X, X') \subset [\pNC{n_0}, \pNC{n})$ with $\bN{W_3} \mid X, X'$ and $\Delta := X' - X$ satisfying $X / \bN{N_1} \Le \Delta \Le 8 X$. Let $A_0 \Ge 3$ be an integer, and suppose $\bN{\mathcal{P}}$ contains all primes $p < X' / A_0^2$; for $A_0 = 3$, this holds whenever $\bN{\mathcal{P}}$ contains all primes $p < X$. Given $\bN{\mathcal{P}}$ and the compressed $\bN{W_1}$-block tape for $[X, X')$, a deterministic MTM can XOR $\pNC{\phi}(a^2 p \bmod \bN{W_1})$ from \eqref{eq:Phi} into the $\bN{W_1}$-block encoding of every odd square multiple $a^2 p \in [X, X')$ with $a \Ge A_0$ odd and $p \Ge 3$ prime with worst-case cost
 \begin{equation}
 \label{eq:elim-cost}
-  \text{time } O\biggl(\frac{X \bN{N_2}}{A \bN{N_1}} + \frac{\Delta \bN{N_2^3}}{\bN{N_1}}\biggr) \text{ bit operations}, \qquad \text{working space } O\biggl(\frac{\Delta \bN{N_2}}{\bN{N_1}} + \frac{\Delta \pNC{B_1}}{\bN{W_1}}\biggr) \text{ bits.}
+  \text{time } O\biggl(\frac{X \bN{N_2}}{A_0 \bN{N_1}} + \frac{\Delta \bN{N_2^3}}{\bN{N_1}}\biggr) \text{ bit operations}, \qquad \text{working space } O\biggl(\frac{\Delta \bN{N_2}}{\bN{N_1}} + \frac{\Delta \pNC{B_1}}{\bN{W_1}}\biggr) \text{ bits.}
 \end{equation}
 \end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:elim}]
-Set $r_0 := \lfloor (\log_2 X) / 4 \rfloor$ and split odd integers $a \in [A, \sqrt{X'}]$ into the dyadic bands
+Set $r_0 := \lfloor (\log_2 X) / 4 \rfloor$ and split odd integers $a \in [A_0, \sqrt{X'}]$ into the dyadic bands
 \begin{equation}
 \label{eq:bands}
   \begin{aligned}
-    \mathcal{A}_r &:= \bigl\{a \text{ odd} : \max(A, 2^r + 1) \Le a \Le \min(2^{r+1}, X^{1/4})\bigr\}, \qquad 1 \Le r \Le r_0,\; 2^{r+1} \Ge A, \\
-    \mathcal{A}_0 &:= \bigl\{a \text{ odd} : \max(A, \lfloor X^{1/4} \rfloor + 1) \Le a \Le \sqrt{X'}\bigr\}.
+    \mathcal{A}_r &:= \bigl\{a \text{ odd} : \max(A_0, 2^r + 1) \Le a \Le \min(2^{r+1}, X^{1/4})\bigr\}, \qquad 1 \Le r \Le r_0,\; 2^{r+1} \Ge A_0, \\
+    \mathcal{A}_0 &:= \bigl\{a \text{ odd} : \max(A_0, \lfloor X^{1/4} \rfloor + 1) \Le a \Le \sqrt{X'}\bigr\}.
   \end{aligned}
 \end{equation}
-For each odd $a \Ge A$, define the square-multiple run
+For each odd $a \Ge A_0$, define the square-multiple run
 \begin{equation*}
   \mathcal{R}_a := \bigl\{a^2 p \in [X, X') : p \Ge 3 \text{ prime}\bigr\}.
 \end{equation*}
-By unique factorization, the runs $\mathcal{R}_a$ are pairwise disjoint. Initialize an empty gap-encoded accumulator $\mathcal{M}$ and iterate $r$ downward from $r_0$ to the smallest index $r_{\min} \Ge 1$ with $2^{r_{\min} + 1} \Ge A$, skipping any empty band $\mathcal{A}_r$; when $A > X^{1/4}$, every band $\mathcal{A}_r$ with $1 \Le r \Le r_0$ is empty.
+By unique factorization, the runs $\mathcal{R}_a$ are pairwise disjoint. Initialize an empty gap-encoded accumulator $\mathcal{M}$ and iterate $r$ downward from $r_0$ to the smallest index $r_{\min} \Ge 1$ with $2^{r_{\min} + 1} \Ge A_0$, skipping any empty band $\mathcal{A}_r$; when $A_0 > X^{1/4}$, every band $\mathcal{A}_r$ with $1 \Le r \Le r_0$ is empty.
 
 For each $a \in \mathcal{A}_r$ in \eqref{eq:bands}, we have $a^2 p \in [X, X')$ if and only if $p \in [\beta_a, \beta_a')$, where
 \begin{equation*}
@@ -1154,7 +1184,7 @@ For each $a \in \mathcal{A}_r$ in \eqref{eq:bands}, we have $a^2 p \in [X, X')$ 
   \beta_a' := \biggl\lceil \frac{X'}{a^2} \biggr\rceil, \qquad
   |\mathcal{R}_a| = O\biggl(\frac{\Delta}{a^2 \bN{N_1}}\biggr)
 \end{equation*}
-by the Brun--Titchmarsh theorem \citep[Theorem~3.9]{montgomery2007multiplicative}, since $\Delta / a^2 \Ge X^{1/2} / \bN{N_1} \Ge \pNC{n^{\kC{3/10}}} / \bN{N_1}$. The prefix of $\bN{\mathcal{P}}$ up to $\beta_a' \Le 9 X / a^2$ has bit length $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1})$ by \eqref{eq:jensen}, so scanning $\bN{\mathcal{P}}$ with two LSB-first stripped countdown registers $\beta_a - p$ and $\beta_a' - p$ takes $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1^2})$ bit operations by the potential argument \eqref{eq:potential} of Lemma~\ref{lem:merge}. Writing $\delta_k$ for the consecutive prime gaps in $[\beta_a, \beta_a')$, computing the scaled gaps $a^2 \delta_k$ by schoolbook multiplication takes $O(r \bN{N_2} \Delta / (a^2 \bN{N_1}))$ bit operations by \eqref{eq:jensen}. Summing over $a \in \mathcal{A}_r$ yields
+by the Brun--Titchmarsh theorem \citep[Theorem~3.9]{montgomery2007multiplicative}, since $\Delta / a^2 \Ge X^{1/2} / \bN{N_1} \Ge \pNC{n^{\kC{3/10}}} / \bN{N_1}$. The prefix of $\bN{\mathcal{P}}$ up to $\beta_a' < 9 X / a^2 + 1$ has bit length $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1})$ by \eqref{eq:jensen}, so scanning $\bN{\mathcal{P}}$ with two LSB-first stripped countdown registers $\beta_a - p$ and $\beta_a' - p$ takes $O(X \bN{N_2} / (a^2 \bN{N_1}) + \bN{N_1^2})$ bit operations by the potential argument \eqref{eq:potential} of Lemma~\ref{lem:merge}. Writing $\delta_k$ for the consecutive prime gaps in $[\beta_a, \beta_a')$, computing the scaled gaps $a^2 \delta_k$ by schoolbook multiplication takes $O(r \bN{N_2} \Delta / (a^2 \bN{N_1}))$ bit operations by \eqref{eq:jensen}. Summing over $a \in \mathcal{A}_r$ yields
 \begin{equation*}
   O\biggl(\frac{X \bN{N_2}}{2^r \bN{N_1}} + \frac{r \bN{N_2} \Delta}{2^r \bN{N_1}} + 2^r \bN{N_1^2}\biggr)
 \end{equation*}
@@ -1169,16 +1199,16 @@ By Lemma~\ref{lem:merge}, all $r$ passes take $O\bigl(r 2^r \bN{N_1} + r (r + \b
 \begin{equation*}
   |\mathcal{M}| = \sum_{j = r + 1}^{r_0} m_j = O\biggl(\frac{\Delta}{2^r \bN{N_1}}\biggr)
 \end{equation*}
-items, so merging $\mathcal{G}_r$ and $\mathcal{M}$ takes $O\bigl(\bN{N_1} + (r + \bN{N_2}) \Delta / (2^r \bN{N_1})\bigr)$ bit operations. Summing over $r_{\min} \Le r \Le r_0$ with $2^{r_{\min}} \asymp A$ gives $O(X \bN{N_2} / (A \bN{N_1}) + \Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
+items, so merging $\mathcal{G}_r$ and $\mathcal{M}$ takes $O\bigl(\bN{N_1} + (r + \bN{N_2}) \Delta / (2^r \bN{N_1})\bigr)$ bit operations. Summing over $r_{\min} \Le r \Le r_0$ with $2^{r_{\min}} \asymp A_0$ gives $O(X \bN{N_2} / (A_0 \bN{N_1}) + \Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
 
-For the tail band $\mathcal{A}_0$ in \eqref{eq:bands}, every prime $p$ with $a^2 p < X'$ for some $a \in \mathcal{A}_0$ satisfies
+For the tail band $\mathcal{A}_0$ in \eqref{eq:bands}, every prime $p \Ge 3$ with $a^2 p < X'$ for some $a \in \mathcal{A}_0$ satisfies
 \begin{equation*}
-  p < \frac{X'}{\max(A^2, X^{1/2})} \Le \frac{X'}{A^2}, \qquad
-  \#\bigl\{(a, p) : a \in \mathcal{A}_0,\, p \text{ prime},\, a^2 p < X'\bigr\} \Le \sum_{p < 9 X^{1/2}} \sqrt{\frac{X'}{p}} = O(X^{3/4}),
+  p < \frac{X'}{\max(A_0^2, X^{1/2})} \Le \frac{X'}{A_0^2}, \qquad
+  \#\bigl\{(a, p) : a \in \mathcal{A}_0,\, p \Ge 3 \text{ prime},\, a^2 p < X'\bigr\} \Le \sum_{p < 9 X^{1/2}} \sqrt{\frac{X'}{p}} = O(X^{3/4}),
 \end{equation*}
-so every such prime already lies on $\bN{\mathcal{P}}$. Scan that prefix of $\bN{\mathcal{P}}$ once, testing both $p A^2 < X'$ and $p^2 X < (X')^2$ purely in integers; for each such $p$, compute the starting odd $a \in \mathcal{A}_0$ via $\lceil \sqrt{X / p} \rceil$ in $O(\bN{N_1^2})$ bit operations and iterate over odd $a \in \mathcal{A}_0$ with $X \Le a^2 p < X'$. Generating, merge-sorting, and merging these multiples with $\mathcal{M}$, bypassing Lemma~\ref{lem:merge} whenever a stream is empty, take $O(\Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
+so every such prime already lies on $\bN{\mathcal{P}}$. Scan the odd primes $p \Ge 3$ in that prefix of $\bN{\mathcal{P}}$ once, testing both $p A_0^2 < X'$ and $p^2 X < (X')^2$ purely in integers; for each such $p$, compute the starting odd $a \in \mathcal{A}_0$ via $\lceil \sqrt{X / p} \rceil$ in $O(\bN{N_1^2})$ bit operations and iterate over odd $a \in \mathcal{A}_0$ with $X \Le a^2 p < X'$. Generating, merge-sorting, and merging these multiples with $\mathcal{M}$, bypassing Lemma~\ref{lem:merge} whenever a stream is empty, take $O(\Delta \bN{N_2} / \bN{N_1})$ bit operations and $O(\Delta \bN{N_2} / \bN{N_1})$ bits of working space.
 
-This produces a gap-encoded ascending list $(x_1; \delta_2, \dotsc, \delta_m)$ of all $m = O(\Delta / \bN{N_1})$ odd square multiples in $[X, X')$ with $a \Ge A$. Scanning this list once along the compressed tape divides each $b_k$-bit gap $\delta_k$ by $\bN{W_1}$ in $O((b_k + \bN{N_2}) \bN{N_2})$ bit operations to obtain quotient $q_k$ and remainder $r_k \in [0, \bN{W_1})$, updating $u_k := (u_{k-1} + r_k) \bmod \bN{W_1}$ with carry $c_k \in \{0, 1\}$. Advancing the tape head by $q_k + c_k$ blocks of $\pNC{B_1}$ bits using an LSB-first stripped decrement counter takes $O(\Delta \pNC{B_1} / \bN{W_1} + \Delta \bN{N_2} / \bN{N_1})$ bit operations across the scan. Computing and XORing $\pNC{\phi}(u_k)$ on the fly takes $O(\bN{N_2^3})$ bit operations per item, giving $O(\Delta \bN{N_2^3} / \bN{N_1})$ bit operations in total and proving \eqref{eq:elim-cost}.
+This produces a gap-encoded ascending list $(x_1; \delta_2, \dotsc, \delta_m)$ of all $m = O(\Delta / \bN{N_1})$ odd square multiples in $[X, X')$ with $a \Ge A_0$. Scanning this list once along the compressed tape divides each $b_k$-bit gap $\delta_k$ by $\bN{W_1}$ in $O((b_k + \bN{N_2}) \bN{N_2})$ bit operations to obtain quotient $q_k$ and remainder $r_k \in [0, \bN{W_1})$, updating $u_k := (u_{k-1} + r_k) \bmod \bN{W_1}$ with carry $c_k \in \{0, 1\}$. Advancing the tape head by $q_k + c_k$ blocks of $\pNC{B_1}$ bits using an LSB-first stripped decrement counter takes $O(\Delta \pNC{B_1} / \bN{W_1} + \Delta \bN{N_2} / \bN{N_1})$ bit operations across the scan. Computing and XORing $\pNC{\phi}(u_k)$ on the fly takes $O(\bN{N_2^3})$ bit operations per item, giving $O(\Delta \bN{N_2^3} / \bN{N_1})$ bit operations in total and proving \eqref{eq:elim-cost}.
 \end{proof}
 
 \subsection{Proofs of Theorems~\ref{thm:linear} and~\ref{thm:gap}}
@@ -1191,23 +1221,23 @@ Construct the moduli and parameters of Lemma~\ref{lem:moduli} and \eqref{eq:para
 
 Process the $\bN{R_1} = \lceil \bN{N_2} \rceil$ disjoint segments $\pNC{\mathcal{S}_{\kC{s}}}$ in \eqref{eq:segments} in ascending order of $s$. For each segment $\pNC{\mathcal{S}_{\kC{s}}}$, invoke Proposition~\ref{prop:compressed-A} with the slice of pre-sorted higher-power triples falling in $\pNC{\mathcal{S}_{\kC{s}}}$ to build the compressed $\bN{W_1}$-block tape $\pNC{\mathcal{T}_{\kC{s}}}$ of length $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits and the sorted overflow list $\pNC{\mathcal{F}_{\kC{s}}}$, discarding $\pNC{\mathcal{T}_{\kC{s}}}$ and $\pNC{\mathcal{F}_{\kC{s}}}$ before advancing to $\pNC{\mathcal{S}_{\kC{s+1}}}$. By Proposition~\ref{prop:compressed-A}(c), total convolution bit time across all $\bN{R_1}$ segments satisfies \eqref{eq:compressed-A-time} in $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits of working space.
 
-On $\pNC{\mathcal{S}_{0}}$, enumerate all primes below $\pNC{n_0}$ from Proposition~\ref{prop:elim} via a merge-based segmented sieve in $\bN{N^{\kC{3/5 + o(1)}}}$ bit operations and $\bN{N^{\kC{3/10 + o(1)}}}$ bits of working space, and record them on $\bN{\mathcal{P}}$. Partition $[\pNC{n_0}, \pNC{L_1})$ into geometric epochs $\pNC{\mathcal{I}_{\kC{t}}} := [\pNC{X_{\kC{t}}}, \pNC{X_{\kC{t+1}}})$ starting at $\pNC{X_{0}} := \pNC{n_0}$, setting $\pNC{X_{\kC{t+1}}} := \pNC{L_1}$ whenever $\pNC{L_1} \Le 5 \pNC{X_{\kC{t}}}$ and $\pNC{X_{\kC{t+1}}} := 4 \pNC{X_{\kC{t}}}$ otherwise. Every epoch $\pNC{\mathcal{I}_{\kC{t}}}$ has $\bN{W_3}$-aligned endpoints and satisfies
+On $\pNC{\mathcal{S}_{\kC{0}}}$, enumerate all primes below $\pNC{n_0}$ from Proposition~\ref{prop:elim} via a merge-based segmented sieve in $\bN{N^{\kC{3/5 + o(1)}}}$ bit operations and $\bN{N^{\kC{3/10 + o(1)}}}$ bits of working space, and record them on $\bN{\mathcal{P}}$. Partition $[\pNC{n_0}, \pNC{L_1})$ into geometric epochs $\pNC{\mathcal{I}_{\kC{t}}} := [\pNC{X_{\kC{t}}}, \pNC{X_{\kC{t+1}}})$ starting at $\pNC{X_{\kC{0}}} := \pNC{n_0}$, setting $\pNC{X_{\kC{t+1}}} := \pNC{L_1}$ whenever $\pNC{L_1} \Le 5 \pNC{X_{\kC{t}}}$ and $\pNC{X_{\kC{t+1}}} := 4 \pNC{X_{\kC{t}}}$ otherwise. Every epoch $\pNC{\mathcal{I}_{\kC{t}}}$ has $\bN{W_3}$-aligned endpoints and satisfies
 \begin{equation}
 \label{eq:epoch-bounds}
   \frac{\pNC{X_{\kC{t}}}}{\bN{N_1}} \Le \pNC{X_{\kC{t+1}}} - \pNC{X_{\kC{t}}} \Le 4 \pNC{X_{\kC{t}}} < 8 \pNC{X_{\kC{t}}}, \qquad \pNC{X_{\kC{t+1}}} \Le 5 \pNC{X_{\kC{t}}} < 9 \pNC{X_{\kC{t}}}.
 \end{equation}
-Process the epochs $\pNC{\mathcal{I}_{\kC{t}}}$ sequentially, updating $\bN{\mathcal{P}}$ after each epoch before advancing to the next. Because $a \Ge 3$ implies $a^2 \Ge 9$, \eqref{eq:epoch-bounds} guarantees that every nontrivial odd square multiple $a^2 p \in \pNC{\mathcal{I}_{\kC{t}}}$ satisfies $p < \pNC{X_{\kC{t+1}}} / 9 < \pNC{X_{\kC{t}}}$, so all required primes already lie on $\bN{\mathcal{P}}$ and Proposition~\ref{prop:elim} with $A = 3$ applies to every $\pNC{\mathcal{I}_{\kC{t}}}$ with cost \eqref{eq:elim-cost}.
+Process the epochs $\pNC{\mathcal{I}_{\kC{t}}}$ sequentially, updating $\bN{\mathcal{P}}$ after each epoch before advancing to the next. Because $a \Ge 3$ implies $a^2 \Ge 9$, \eqref{eq:epoch-bounds} guarantees that every nontrivial odd square multiple $a^2 p \in \pNC{\mathcal{I}_{\kC{t}}}$ satisfies $p < \pNC{X_{\kC{t+1}}} / 9 < \pNC{X_{\kC{t}}}$, so all required primes already lie on $\bN{\mathcal{P}}$ and Proposition~\ref{prop:elim} with $A_0 = 3$ applies to every $\pNC{\mathcal{I}_{\kC{t}}}$ with cost \eqref{eq:elim-cost}.
 
-For every $s \Ge 1$, any nontrivial odd square multiple $a^2 p \in \pNC{\mathcal{S}_{\kC{s}}}$ similarly satisfies $p < (s + 1) \pNC{L_1} / 9 < s \pNC{L_1}$, so all required primes are already on $\bN{\mathcal{P}}$. Proposition~\ref{prop:elim} with $A = 3$ therefore applies directly to $\pNC{\mathcal{S}_{\kC{s}}}$ with $X = s \pNC{L_1}$ and $\Delta = \pNC{L_1} \Ge X / \bN{N_1}$ in $O(s \pNC{L_1} \bN{N_2} / \bN{N_1} + \pNC{L_1} \bN{N_2^3} / \bN{N_1})$ bit operations and $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits of working space by \eqref{eq:elim-cost}. Summing elimination over $\pNC{\mathcal{S}_{0}}, \dotsc, \pNC{\mathcal{S}_{\kC{\bN{R_1} - 1}}}$ takes $O(\bN{N} \bN{N_2^3} / \bN{N_1})$ bit operations.
+For every $s \Ge 1$, any nontrivial odd square multiple $a^2 p \in \pNC{\mathcal{S}_{\kC{s}}}$ similarly satisfies $p < (s + 1) \pNC{L_1} / 9 < s \pNC{L_1}$, so all required primes are already on $\bN{\mathcal{P}}$. Proposition~\ref{prop:elim} with $A_0 = 3$ therefore applies directly to $\pNC{\mathcal{S}_{\kC{s}}}$ with $X = s \pNC{L_1}$ and $\Delta = \pNC{L_1} \Ge X / \bN{N_1}$ in $O(s \pNC{L_1} \bN{N_2} / \bN{N_1} + \pNC{L_1} \bN{N_2^3} / \bN{N_1})$ bit operations and $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits of working space by \eqref{eq:elim-cost}. Summing elimination over $\pNC{\mathcal{S}_{\kC{0}}}, \dotsc, \pNC{\mathcal{S}_{\kC{\bN{R_1} - 1}}}$ takes $O(\bN{N} \bN{N_2^3} / \bN{N_1})$ bit operations.
 
-After elimination on each epoch of $\pNC{\mathcal{S}_{0}}$ or each segment $\pNC{\mathcal{S}_{\kC{s}}}$, note that $\pNC{W_2} \mid \bN{W_3} \mid \pNC{n_0}$ and $\pNC{n_0} \Ge \sqrt{\pNC{n}}$, so $[\pNC{n_0}, \pNC{n})$ decomposes cleanly into $\pNC{W_2}$-blocks $\pNC{\mathcal{B}_{\kC{j}}} = [j \pNC{W_2}, (j + 1) \pNC{W_2}) \subset [\sqrt{\pNC{n}}, \pNC{n})$. Scan these blocks in ascending order of $j$ in parallel with $\pNC{\mathcal{F}_{\kC{s}}}$ and the boundary-count tape. If $j \in \pNC{\mathcal{F}_{\kC{s}}}$, find all primes in $\pNC{\mathcal{B}_{\kC{j}}}$ directly via AKS. Otherwise decode every nonzero $\bN{W_1}$-subblock $i \in \{0, \dotsc, \pNC{W_2} / \bN{W_1} - 1\}$ using $\pNC{\mathcal{D}}$ from Lemma~\ref{lem:decode} to collect the candidate list $\mathcal{C}_j$. On every $j \notin \pNC{\mathcal{F}_{\kC{s}}}$, Propositions~\ref{prop:compressed-A}(a) and~\ref{prop:elim} guarantee that $\pNC{\mathcal{T}_{\kC{s}}}$ holds the exact binary syndromes \eqref{eq:Phi} of the prime indicator on $\pNC{\mathcal{B}_{\kC{j}}}$.
+After elimination on each epoch of $\pNC{\mathcal{S}_{\kC{0}}}$ or each segment $\pNC{\mathcal{S}_{\kC{s}}}$, note that $\pNC{W_2} \mid \bN{W_3} \mid \pNC{n_0}$ and $\pNC{n_0} \Ge \sqrt{\pNC{n}}$, so $[\pNC{n_0}, \pNC{n})$ decomposes cleanly into $\pNC{W_2}$-blocks $\pNC{\mathcal{B}_{\kC{j}}} = [j \pNC{W_2}, (j + 1) \pNC{W_2}) \subset [\sqrt{\pNC{n}}, \pNC{n})$. Scan these blocks in ascending order of $j$ in parallel with $\pNC{\mathcal{F}_{\kC{s}}}$ and the boundary-count tape. If $j \in \pNC{\mathcal{F}_{\kC{s}}}$, find all primes in $\pNC{\mathcal{B}_{\kC{j}}}$ directly via AKS. Otherwise decode every nonzero $\bN{W_1}$-subblock $i \in \{0, \dotsc, \pNC{W_2} / \bN{W_1} - 1\}$ using $\pNC{\mathcal{D}}$ from Lemma~\ref{lem:decode} to collect the candidate list $\mathcal{C}_j$. On every $j \notin \pNC{\mathcal{F}_{\kC{s}}}$, Propositions~\ref{prop:compressed-A}(a) and~\ref{prop:elim} guarantee that $\pNC{\mathcal{T}_{\kC{s}}}$ holds the exact binary syndromes \eqref{eq:Phi} of the prime indicator on $\pNC{\mathcal{B}_{\kC{j}}}$.
 
 By Lemma~\ref{lem:decode}, each $\bN{W_1}$-subblock with true prime count $\pi_i$ returns $\pi_i$ exact primes when $\pi_i \Le \pNC{R_3}$ and at most $\pNC{R_3} < \pi_i$ positions when $\pi_i > \pNC{R_3}$. Therefore
 \begin{equation}
 \label{eq:cert-ineq}
   |\mathcal{C}_j| \Le \sum_{i=0}^{\pNC{W_2} / \bN{W_1} - 1} \pi_i = \pi\bigl((j + 1) \pNC{W_2} - 1\bigr) - \pi(j \pNC{W_2} - 1),
 \end{equation}
-with equality if and only if every subblock has $\pi_i \Le \pNC{R_3}$ and is decoded exactly. Whenever $|\mathcal{C}_j|$ falls short in \eqref{eq:cert-ineq}, discard $\mathcal{C}_j$ and rebuild the exact primes in $\pNC{\mathcal{B}_{\kC{j}}}$ via AKS. All decoding calls take $O((\bN{N} / \bN{N_1}) \bN{R_2^4} \pNC{R_3^2}) = O(\bN{N} \bN{N_2^6} / \bN{N_1})$ bit operations. By Lemma~\ref{lem:crowded-aks}, Proposition~\ref{prop:compressed-A}(b), and \eqref{eq:overflow-count}, all AKS repairs on crowded and overflow blocks take $o(\bN{N} / \bN{N_1^2})$ bit operations. Append discovered primes to $\bN{\mathcal{P}}$, occupying $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits.
+with equality if and only if every subblock has $\pi_i \Le \pNC{R_3}$ and is decoded exactly. Whenever $|\mathcal{C}_j|$ falls short in \eqref{eq:cert-ineq}, discard $\mathcal{C}_j$ and rebuild the exact primes in $\pNC{\mathcal{B}_{\kC{j}}}$ via AKS. All decoding calls take $O((\bN{N} / \bN{N_1}) \bN{R_2^4} \pNC{R_3^2}) = O(\bN{N} \bN{N_2^6} / \bN{N_1})$ bit operations. By Lemma~\ref{lem:crowded-aks}, Proposition~\ref{prop:compressed-A}(b), and \eqref{eq:overflow-count}, all AKS repairs on crowded and overflow blocks take $o(\bN{N} / \bN{N_1^2})$ bit operations. The discovered primes are appended to $\bN{\mathcal{P}}$ (as detailed next), occupying $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits.
 
 It remains to emit the certified primes in gap-encoded form within the target bit time. Peak working space across all phases is $O(\bN{N} \bN{N_2} / \bN{N_1})$ bits. First emit the primes below $\pNC{n_0}$ in gap-encoded form directly from the segmented sieve. Letting $\pNC{p'}$ be the largest prime below $\pNC{n_0}$, initialize an unbounded LSB-first stripped counter $\ell$ of elapsed $\bN{W_1}$-blocks, the previous offset $u_0$, and an LSB-first stripped countdown register $\pNC{D_1}$ by
 \begin{equation*}
@@ -1229,38 +1259,38 @@ By \eqref{eq:jensen}, gap emission takes $O(\bN{N} \bN{N_2^2} / \bN{N_1})$ bit o
 To achieve the sharper working space \eqref{eq:opt-space}, set the segment count
 \begin{equation}
 \label{eq:K-max}
-  \bN{K} := \biggl\lfloor \frac{\bN{W_1}}{\rho(\bN{W_1}) \bN{R_1^6}} \biggr\rfloor
+  \bN{K_0} := \biggl\lfloor \frac{\bN{W_1}}{\rho(\bN{W_1}) \bN{R_1^6}} \biggr\rfloor
   = \exp\biggl(\bigl(\log 2 - o(1)\bigr) \frac{\bN{N_2}}{\bN{N_3}}\biggr),
 \end{equation}
 which is computable from $\bN{W_1}$ and $\rho(\bN{W_1})$ in $\operatorname{poly}(\bN{N_2})$ bit operations by Lemma~\ref{lem:moduli}. With $\bN{W_3}$ from \eqref{eq:W-est} and $\pNC{B_2}$ from \eqref{eq:params}, set
 \begin{equation}
 \label{eq:L0-def}
-  \pNC{L_0} := 2 \pNC{B_2} \bN{W_3} \biggl\lceil \frac{\bN{N} + 1}{2 \bN{K} \pNC{B_2} \bN{W_3}} \biggr\rceil,
+  \pNC{L_0} := 2 \pNC{B_2} \bN{W_3} \biggl\lceil \frac{\bN{N} + 1}{2 \bN{K_0} \pNC{B_2} \bN{W_3}} \biggr\rceil,
 \end{equation}
-so that $2 \pNC{B_2} \bN{W_3} \mid \bN{K} \pNC{L_0} = (1 + o(1)) \bN{N}$, partitioning $[0, \bN{K} \pNC{L_0})$ into $\bN{K}$ segments $[s \pNC{L_0}, (s + 1) \pNC{L_0})$ ($0 \Le s < \bN{K}$).
+so that $2 \pNC{B_2} \bN{W_3} \mid \bN{K_0} \pNC{L_0} = (1 + o(1)) \bN{N}$, partitioning $[0, \bN{K_0} \pNC{L_0})$ into $\bN{K_0}$ segments $[s \pNC{L_0}, (s + 1) \pNC{L_0})$ ($0 \Le s < \bN{K_0}$).
 
-First run the Theorem~\ref{thm:gap} algorithm up to $2 \pNC{L_0}$ from \eqref{eq:L0-def} to construct a gap-encoded base prime tape holding all primes $p \Le 2 \pNC{L_0}$ in $O(\bN{N} / \bN{K})$ bit operations and $O(\bN{N} \bN{N_2} / (\bN{K} \bN{N_1}))$ bits of working space. Applying Theorem~\ref{thm:counting} on $[0, \bN{K} \pNC{L_0})$, precompute the boundary counts $\pi(j \pNC{W_2} - 1)$ ($1 \Le j \Le \bN{K} \pNC{L_0} / \pNC{W_2}$) and the sorted higher-power triples $(m, p, \nu)$ ($\nu \Ge 2$, $m^2 p^\nu < \bN{K} \pNC{L_0}$) once; both occupy $o(\bN{N} / \bN{N_1^2})$ bits.
+First run the Theorem~\ref{thm:gap} algorithm up to $2 \pNC{L_0}$ from \eqref{eq:L0-def} to construct a gap-encoded base prime tape holding all primes $p \Le 2 \pNC{L_0}$ in $O(\bN{N} / \bN{K_0})$ bit operations and $O(\bN{N} \bN{N_2} / (\bN{K_0} \bN{N_1}))$ bits of working space. Precompute the boundary counts $\pi(j \pNC{W_2} - 1)$ ($1 \Le j \Le \bN{K_0} \pNC{L_0} / \pNC{W_2}$) via Theorem~\ref{thm:counting} on $[0, \bN{K_0} \pNC{L_0})$ (using $O(\bN{N} / \bN{N_1^2})$ bit operations and bits of working space) and generate the sorted higher-power triples $(m, p, \nu)$ ($\nu \Ge 2$, $m^2 p^\nu < \bN{K_0} \pNC{L_0}$) once; both tapes occupy $o(\bN{N} / \bN{N_1^2})$ bits.
 
-We define a recursive deterministic procedure $\pNC{\mathsf{Rec}}(X, L, M)$ for any $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I} = [X, X + L) \subset [2 \pNC{L_0}, \bN{K} \pNC{L_0})$ indexed by an odd integer $M < \sqrt{\bN{K}}$ satisfying the invariant
+We define a recursive deterministic procedure $\pNC{\mathsf{Rec}}(X, L, M)$ for any $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I} = [X, X + L) \subset [2 \pNC{L_0}, \bN{K_0} \pNC{L_0})$ indexed by an odd integer $M < \sqrt{\bN{K_0}}$ satisfying the invariant
 \begin{equation}
 \label{eq:rec-inv}
-  \frac{X}{L} < \bN{K}, \qquad \frac{\pNC{L_0}}{M^2} \Le L \Le \frac{2 \pNC{L_0}}{M^2}, \qquad X + L \Le \frac{2 \bN{K} \pNC{L_0}}{M^2}.
+  \frac{X}{L} < \bN{K_0}, \qquad \frac{\pNC{L_0}}{M^2} \Le L \Le \frac{2 \pNC{L_0}}{M^2}, \qquad X + L \Le \frac{2 \bN{K_0} \pNC{L_0}}{M^2}.
 \end{equation}
-First invoke Remark~\ref{rem:interval-A} (with upper bound $\bN{K} \pNC{L_0}$) to build the compressed syndrome tape and overflow list for $\mathcal{I}$ with cost \eqref{eq:interval-A-cost}. Set
+First invoke Remark~\ref{rem:interval-A} (with upper bound $\bN{K_0} \pNC{L_0}$) to build the compressed syndrome tape and overflow list for $\mathcal{I}$ with cost \eqref{eq:interval-A-cost}. Set
 \begin{equation*}
-  \bN{A_{\kC{M}}} := \max\biggl(3,\; \biggl\lceil \frac{\sqrt{\bN{K}}}{M} \biggr\rceil\biggr).
+  \bN{A_{\kC{M}}} := \max\biggl(3,\; \biggl\lceil \frac{\sqrt{\bN{K_0}}}{M} \biggr\rceil\biggr).
 \end{equation*}
 By \eqref{eq:rec-inv}, every odd multiplier $a \Ge \bN{A_{\kC{M}}}$ with $a^2 p < X + L$ satisfies
 \begin{equation*}
-  p < \frac{X + L}{\bN{A_{\kC{M}}^2}} \Le \frac{2 \bN{K} \pNC{L_0}}{M^2 \bN{A_{\kC{M}}^2}} \Le 2 \pNC{L_0},
+  p < \frac{X + L}{\bN{A_{\kC{M}}^2}} \Le \frac{2 \bN{K_0} \pNC{L_0}}{M^2 \bN{A_{\kC{M}}^2}} \Le 2 \pNC{L_0},
 \end{equation*}
-so all required primes already lie on the base prime tape; eliminate all odd multipliers $a \Ge \bN{A_{\kC{M}}}$ in one call to Proposition~\ref{prop:elim} with $A = \bN{A_{\kC{M}}} \Ge 3$.
+so all required primes already lie on the base prime tape; eliminate all odd multipliers $a \Ge \bN{A_{\kC{M}}}$ in one call to Proposition~\ref{prop:elim} with $A_0 = \bN{A_{\kC{M}}} \Ge 3$.
 
 For each odd $a \in [3, \bN{A_{\kC{M}}})$ sequentially, cover $[X / a^2, (X + L) / a^2)$ by the minimal $2 \pNC{B_2} \bN{W_3}$-aligned interval $\mathcal{I}_a = [X_a, X_a + L_a)$. For every integer $m \Ge 1$, the multiple $2 m \pNC{L_0}$ is divisible by $2 \pNC{B_2} \bN{W_3}$ by \eqref{eq:L0-def}. Consequently, rounding endpoints downward and upward to multiples of $2 \pNC{B_2} \bN{W_3}$ preserves $X \Ge 2 m \pNC{L_0}$ whenever $s \Ge 2 m M^2$, and preserves $X + L \Le 2 m \pNC{L_0}$ whenever $s + 1 \Le 2 m M^2$, inductively along every root-to-leaf path from $[s \pNC{L_0}, (s + 1) \pNC{L_0})$. Taking $m = 1$ at multiplier $M a$ ensures that $\mathcal{I}_a$ never straddles $2 \pNC{L_0}$. If $X_a + L_a \Le 2 \pNC{L_0}$, read the primes in $[X / a^2, (X + L) / a^2)$ from the base prime tape; otherwise $X_a \Ge 2 \pNC{L_0}$, and invoke $\pNC{\mathsf{Rec}}(X_a, L_a, M a)$ recursively, clipping its gap-encoded output to $[X / a^2, (X + L) / a^2)$ and scaling gaps by $a^2$.
 
-Because $2 \pNC{B_2} \bN{W_3} / (\pNC{L_0} / \bN{K}) = \bN{N^{\kC{-1 + o(1)}}} < \bN{N_1^{-10}} / 2$ for large $\bN{N}$, each rounding step inflates both $L_a$ and $X_a + L_a$ by a factor at most $1 + \bN{N_1^{-10}}$ while preserving $X_a / L_a \Le X / L < \bN{K}$. Since $(1 + \bN{N_1^{-10}})^{\lceil \log_9 \bN{K} \rceil} < 2$, the invariant \eqref{eq:rec-inv} holds at every depth up to $\lceil \log_9 \bN{K} \rceil$.
+Because $2 \pNC{B_2} \bN{W_3} / (\pNC{L_0} / \bN{K_0}) = \bN{N^{\kC{-1 + o(1)}}} < \bN{N_1^{-10}} / 2$ for large $\bN{N}$, each rounding step inflates both $L_a$ and $X_a + L_a$ by a factor at most $1 + \bN{N_1^{-10}}$ while preserving $X_a / L_a \Le X / L < \bN{K_0}$. Since $(1 + \bN{N_1^{-10}})^{\lceil \log_9 \bN{K_0} \rceil} < 2$, the invariant \eqref{eq:rec-inv} holds at every depth up to $\lceil \log_9 \bN{K_0} \rceil$.
 
-As each scaled run for odd $a \in [3, \bN{A_{\kC{M}}})$ is produced, merge them online using a rank-ordered stack of at most $\lceil \log_2 \bN{A_{\kC{M}}} \rceil = O(\bN{N_2} / \bN{N_3})$ streams and merging equal-rank streams via Lemma~\ref{lem:merge}. Since their combined size is $O(L / \bN{N_1})$ and $\log(\bN{A_{\kC{M}}} \bN{N_1}) = O(\bN{N_2})$, \eqref{eq:jensen} bounds this online merge by $O(L \bN{N_2^2} / \bN{N_1})$ bit operations and $O(L \bN{N_2} / \bN{N_1})$ bits of working space. Scan the merged stream once along the syndrome tape of $\mathcal{I}$, then decode and certify every $\pNC{W_2}$-block in $\mathcal{I}$ via Lemma~\ref{lem:decode}, \eqref{eq:cert-ineq}, and AKS to emit the gap-encoded primes of $\mathcal{I}$.
+As each nonempty scaled run for odd $a \in [3, \bN{A_{\kC{M}}})$ is produced (skipping any empty run), push it onto a rank-ordered stack of at most $\lceil \log_2 \bN{A_{\kC{M}}} \rceil = O(\bN{N_2} / \bN{N_3})$ streams, merging equal-rank streams online via Lemma~\ref{lem:merge}. Since their combined size is $O(L / \bN{N_1})$ and $\log(\bN{A_{\kC{M}}} \bN{N_1}) = O(\bN{N_2})$, \eqref{eq:jensen} bounds this online merge by $O(L \bN{N_2^2} / \bN{N_1})$ bit operations and $O(L \bN{N_2} / \bN{N_1})$ bits of working space. Scan the merged stream once along the syndrome tape of $\mathcal{I}$, then decode and certify every $\pNC{W_2}$-block in $\mathcal{I}$ via Lemma~\ref{lem:decode}, \eqref{eq:cert-ineq}, and AKS to emit the gap-encoded primes of $\mathcal{I}$.
 
 To bound the total work across all recursive calls, we first estimate the sum of inverse-square scales over the recursion tree. By elementary telescoping, the squared reciprocals of odd integers $a \Ge 3$ satisfy
 \begin{equation}
@@ -1269,33 +1299,40 @@ To bound the total work across all recursive calls, we first estimate the sum of
   \Le \frac{1}{9} + \sum_{k = 2}^{\infty} \frac{1}{(2 k - 1)(2 k + 1)}
   = \frac{1}{9} + \frac{1}{6} = \frac{5}{18} < \frac{1}{3}.
 \end{equation}
-Let $\bN{\mathcal{U}_K}$ be the set of tuples $(a_1, \dotsc, a_d)$ of odd integers $a_i \Ge 3$ with $d \Ge 0$ and $a_1 \dotsm a_d < \sqrt{\bN{K}}$. Each recursive call from $[s \pNC{L_0}, (s + 1) \pNC{L_0})$ with $2 \Le s < \bN{K}$ corresponds to a distinct tuple in $\bN{\mathcal{U}_K}$. By \eqref{eq:odd-sq-sum},
+Let $\bN{\mathcal{U}_{K_0}}$ be the set of tuples $(a_1, \dotsc, a_d)$ of odd integers $a_i \Ge 3$ with $d \Ge 0$ and $a_1 \dotsm a_d < \sqrt{\bN{K_0}}$. Each recursive call from $[s \pNC{L_0}, (s + 1) \pNC{L_0})$ with $2 \Le s < \bN{K_0}$ corresponds to a distinct tuple in $\bN{\mathcal{U}_{K_0}}$. By \eqref{eq:odd-sq-sum},
 \begin{equation}
 \label{eq:rec-sum}
-  \sum_{(a_1, \dotsc, a_d) \in \bN{\mathcal{U}_K}} \frac{1}{(a_1 \dotsm a_d)^2}
+  \sum_{(a_1, \dotsc, a_d) \in \bN{\mathcal{U}_{K_0}}} \frac{1}{(a_1 \dotsm a_d)^2}
   \Le \sum_{d = 0}^{\infty} \biggl(\frac{5}{18}\biggr)^d = \frac{18}{13},
   \qquad
-  |\bN{\mathcal{U}_K}| < \bN{K} \sum_{(a_1, \dotsc, a_d) \in \bN{\mathcal{U}_K}} \frac{1}{(a_1 \dotsm a_d)^2} < 2 \bN{K}.
+  |\bN{\mathcal{U}_{K_0}}| < \bN{K_0} \sum_{(a_1, \dotsc, a_d) \in \bN{\mathcal{U}_{K_0}}} \frac{1}{(a_1 \dotsm a_d)^2} < 2 \bN{K_0}.
 \end{equation}
-Emit the primes in $[0, 2 \pNC{L_0})$ directly from the base prime tape, then run $\pNC{\mathsf{Rec}}(s \pNC{L_0}, \pNC{L_0}, 1)$ for $s = 2, \dotsc, \bN{K} - 1$ sequentially, storing active recursion frames contiguously from left to right on a single stack tape so the machine works only at the active top frame with no extra tape overhead. Since depth $d$ satisfies $M \Ge 3^d$ and thus $L \Le 2 \pNC{L_0} / 9^d$ by \eqref{eq:rec-inv}, frame $d$ uses $O(\pNC{L_0} \bN{N_2^2} / (9^d \bN{N_1}))$ bits by \eqref{eq:interval-A-cost}. Total working space across all active depths plus the base prime tape is therefore
+Emit the primes in $[0, 2 \pNC{L_0})$ directly from the base prime tape, then run $\pNC{\mathsf{Rec}}(s \pNC{L_0}, \pNC{L_0}, 1)$ for $s = 2, \dotsc, \bN{K_0} - 1$ sequentially (Figure~\ref{fig:recursive-elim}), storing active recursion frames contiguously from left to right on a single stack tape so the machine works only at the active top frame with no extra tape overhead. Since depth $d$ satisfies $M \Ge 3^d$ and thus $L \Le 2 \pNC{L_0} / 9^d$ by \eqref{eq:rec-inv}, frame $d$ uses $O(\pNC{L_0} \bN{N_2^2} / (9^d \bN{N_1}))$ bits by \eqref{eq:interval-A-cost}. Total working space across all active depths plus the base prime tape is therefore
 \begin{equation*}
-  O\Biggl(\sum_{d = 0}^{\lceil \log_9 \bN{K} \rceil} \frac{\pNC{L_0} \bN{N_2^2}}{9^d \bN{N_1}} + \frac{\bN{N} \bN{N_2}}{\bN{K} \bN{N_1}}\Biggr)
-  = O\biggl(\frac{\bN{N} \bN{N_2^2}}{\bN{K} \bN{N_1}}\biggr) \text{ bits,}
+  O\Biggl(\sum_{d = 0}^{\lceil \log_9 \bN{K_0} \rceil} \frac{\pNC{L_0} \bN{N_2^2}}{9^d \bN{N_1}} + \frac{\bN{N} \bN{N_2}}{\bN{K_0} \bN{N_1}}\Biggr)
+  = O\biggl(\frac{\bN{N} \bN{N_2^2}}{\bN{K_0} \bN{N_1}}\biggr) \text{ bits,}
 \end{equation*}
-matching the space bound in \eqref{eq:opt-space} by \eqref{eq:K-max}. Summing \eqref{eq:interval-A-cost} over $2 \Le s < \bN{K}$ and all tuples in $\bN{\mathcal{U}_K}$ via \eqref{eq:rec-sum} yields total convolution bit time
+matching the space bound in \eqref{eq:opt-space} by \eqref{eq:K-max}. Summing \eqref{eq:interval-A-cost} over $2 \Le s < \bN{K_0}$ and all tuples in $\bN{\mathcal{U}_{K_0}}$ via \eqref{eq:rec-sum} yields total convolution bit time
 \begin{equation*}
-  O\biggl(\bN{K} \bN{N} \frac{\rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^4} \bN{N_3} + \bN{N} \frac{\rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^5} \bN{N_3} + \frac{\bN{N} \bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}}\biggr)
+  O\biggl(\bN{K_0} \bN{N} \frac{\rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^4} \bN{N_3} + \bN{N} \frac{\rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^5} \bN{N_3} + \frac{\bN{N} \bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}}\biggr)
   = O\biggl(\frac{\bN{N} \bN{N_3}}{\bN{N_2^2}} + \frac{\bN{N} \bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}}\biggr) = o(\bN{N})
 \end{equation*}
 by \eqref{eq:K-max}.
-For the remaining phases, by \eqref{eq:L0-def}, \eqref{eq:rec-inv}, and $\bN{A_{\kC{M}}} \Ge \sqrt{\bN{K}} / M$ we have
+For the remaining phases, by \eqref{eq:L0-def}, \eqref{eq:rec-inv}, and $\bN{A_{\kC{M}}} \Ge \sqrt{\bN{K_0}} / M$ we have
 \begin{equation*}
-  \frac{X}{\bN{A_{\kC{M}}}} \Le \frac{2 \bN{K} \pNC{L_0}}{M^2 \bN{A_{\kC{M}}}} \Le \frac{2 \sqrt{\bN{K}} \pNC{L_0}}{M} < \frac{2 \bN{K} \pNC{L_0}}{M^2},
+  \frac{X}{\bN{A_{\kC{M}}}} \Le \frac{2 \bN{K_0} \pNC{L_0}}{M^2 \bN{A_{\kC{M}}}} \Le \frac{2 \sqrt{\bN{K_0}} \pNC{L_0}}{M} < \frac{2 \bN{K_0} \pNC{L_0}}{M^2},
 \end{equation*}
-so summing \eqref{eq:elim-cost} of Proposition~\ref{prop:elim} over $2 \Le s < \bN{K}$ and $\bN{\mathcal{U}_K}$ via \eqref{eq:rec-sum} contributes $O(\bN{K} \bN{N} \bN{N_2} / \bN{N_1} + \bN{N} \bN{N_2^3} / \bN{N_1}) = o(\bN{N})$ bit operations. Whenever an odd multiplier $a \in [3, \bN{A_{\kC{M}}})$ enters the loop, we have $a < \lceil \sqrt{\bN{K}} / M \rceil$, hence $a < \sqrt{\bN{K}} / M$ and $(a_1, \dotsc, a_d, a) \in \bN{\mathcal{U}_K}$; by \eqref{eq:rec-sum}, all scans of the base prime tape across all segments number fewer than $2 \bN{K^{2}}$ and cost $O(\bN{K} \bN{N} \bN{N_2} / \bN{N_1}) = o(\bN{N})$ bit operations. Summing the $O(L \bN{N_2^6} / \bN{N_1})$ per-call cost of decoding, online merging, and tape scans via \eqref{eq:rec-sum} adds $O(\bN{N} \bN{N_2^6} / \bN{N_1}) = o(\bN{N})$ bit operations. Meanwhile, since $2 \bN{K^{2}} = \bN{N_1^{\kC{o(1)}}} < \bN{N_1}$ for large $\bN{N}$, the fewer than $2 \bN{K^{2}}$ calls from \eqref{eq:rec-sum} add $o(\bN{N} / \bN{N_1})$ bit operations from boundary-tape scans, higher-power triples, and AKS repairs.
+so summing \eqref{eq:elim-cost} of Proposition~\ref{prop:elim} over $2 \Le s < \bN{K_0}$ and $\bN{\mathcal{U}_{K_0}}$ via \eqref{eq:rec-sum} contributes $O(\bN{K_0} \bN{N} \bN{N_2} / \bN{N_1} + \bN{N} \bN{N_2^3} / \bN{N_1}) = o(\bN{N})$ bit operations. Whenever an odd multiplier $a \in [3, \bN{A_{\kC{M}}})$ enters the loop, we have $a < \lceil \sqrt{\bN{K_0}} / M \rceil$, hence $a < \sqrt{\bN{K_0}} / M$ and $(a_1, \dotsc, a_d, a) \in \bN{\mathcal{U}_{K_0}}$; by \eqref{eq:rec-sum}, all scans of the base prime tape across all segments number fewer than $2 \bN{K_0^{2}}$ and cost $O(\bN{K_0} \bN{N} \bN{N_2} / \bN{N_1}) = o(\bN{N})$ bit operations. Summing the $O(L \bN{N_2^6} / \bN{N_1})$ per-call cost of decoding, online merging, and tape scans via \eqref{eq:rec-sum} adds $O(\bN{N} \bN{N_2^6} / \bN{N_1}) = o(\bN{N})$ bit operations. Meanwhile, since $2 \bN{K_0^{2}} = \bN{N_1^{\kC{o(1)}}} < \bN{N_1}$ for large $\bN{N}$, the fewer than $2 \bN{K_0^{2}}$ calls from \eqref{eq:rec-sum} add $o(\bN{N} / \bN{N_1})$ bit operations from boundary-tape scans, higher-power triples, and AKS repairs.
 
-Finally, consume the resulting gap stream \eqref{eq:gap-delta} and halting rule while maintaining a running binary prime initialized at $2$, updating it by each emitted gap and copying its $O(\bN{N_1})$ bits to the output tape. Across all $\pi(\bN{N})$ primes $p \Le \bN{N}$, this takes $\Theta(\bN{N})$ bit operations, matching the output-size lower bound \eqref{eq:output-lb} and proving Theorem~\ref{thm:linear}.
+Finally, consume the resulting gap stream \eqref{eq:gap-delta} under the same halting rule while maintaining a running binary prime initialized at $2$, updating it by each emitted gap and copying its $O(\bN{N_1})$ bits to the output tape. Across all $\pi(\bN{N})$ primes $p \Le \bN{N}$, this takes $\Theta(\bN{N})$ bit operations, matching the output-size lower bound \eqref{eq:output-lb} and proving Theorem~\ref{thm:linear}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_recursive_elim.pdf}
+\caption{Self-recursive odd-square elimination $\pNC{\mathsf{Rec}}(X, L, M)$ in the proof of Theorem~\ref{thm:linear}. Top: partition of $[0, \bN{K_0} \pNC{L_0})$ into the base prime tape $[0, 2 \pNC{L_0})$ and segments $\mathcal{I} = [s \pNC{L_0}, (s + 1) \pNC{L_0})$. Middle: split between large odd multipliers $a \Ge \bN{A_{\kC{M}}}$ processed in a single amortized pass over $[0, 2 \pNC{L_0})$ via Proposition~\ref{prop:elim} and small odd multipliers $a \in [3, \bN{A_{\kC{M}}})$ mapped to non-straddling aligned intervals $\mathcal{I}_a \supset [X / a^2, (X + L) / a^2)$, evaluated recursively and merged via Lemma~\ref{lem:merge}. Bottom: contiguous stack-tape layout across recursion depths $d = 0, 1, \dotsc, \lceil \log_9 \bN{K_0} \rceil$.}
+\label{fig:recursive-elim}
+\end{figure}
 
 \section{Formal verification in Lean~4}
 \label{sec:lean}

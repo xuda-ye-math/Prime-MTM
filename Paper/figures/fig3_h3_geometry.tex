@@ -1,0 +1,176 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{patterns,decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{depN}{rgb}{0.0,0.18,0.58}
+\definecolor{depNC}{rgb}{0.68,0.06,0.44}
+\definecolor{depNfill}{rgb}{0.83,0.90,0.99}
+\definecolor{depNCfill}{rgb}{0.97,0.84,0.92}
+\definecolor{amberfill}{rgb}{0.88,0.52,0.08}
+\definecolor{grayfill}{rgb}{0.93,0.93,0.94}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\bN}[1]{{\color{depN}#1}}
+\newcommand{\pNC}[1]{{\color{depNC}#1}}
+\newcommand{\kC}[1]{{\color{black}#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  brace/.style={decorate, decoration={brace, amplitude=4pt}, semithick},
+  mbrace/.style={decorate, decoration={brace, amplitude=4pt, mirror}, semithick}
+]
+
+% ============================================================
+% Left panel: Exact (4 b^2, a^2)-plane geometry for s = 3
+% ============================================================
+\def\u{0.78}
+
+\begin{scope}[shift={(0,0)}]
+  % Forbidden region a^2 < 4 b^2
+  \fill[grayfill] (0,0) -- (8*\u, 0) -- (8*\u, 8*\u) -- cycle;
+  \fill[pattern=north east lines, pattern color=black!22]
+    (0,0) -- (8*\u, 0) -- (8*\u, 8*\u) -- cycle;
+
+  % Off-diagonal shifted convolution columns: j = 0..4
+  \foreach \j in {0,1,2,3,4} {
+    \pgfmathsetmacro{\ybot}{3 + 0.5*\j}
+    \pgfmathsetmacro{\ytop}{4 + 0.5*(\j+1)}
+    \fill[depNfill!55] (\j*\u, \ybot*\u) rectangle ({(\j+1)*\u}, \ytop*\u);
+  }
+  \fill[depNfill] (0, 3*\u) -- (5*\u, 5.5*\u) -- (5*\u, 6.5*\u) -- (0, 4*\u) -- cycle;
+  \foreach \j in {1,2,3,4} {
+    \pgfmathsetmacro{\ybot}{3 + 0.5*\j}
+    \pgfmathsetmacro{\ytop}{4 + 0.5*\j}
+    \draw[depN, thick] (\j*\u, \ybot*\u) -- (\j*\u, \ytop*\u);
+  }
+  \foreach \j in {0,1,2,3,4} {
+    \pgfmathsetmacro{\ybot}{3 + 0.5*\j}
+    \pgfmathsetmacro{\ytop}{4 + 0.5*(\j+1)}
+    \draw[depN!55, densely dotted] (\j*\u, \ybot*\u) rectangle ({(\j+1)*\u}, \ytop*\u);
+  }
+
+  % Strip inside near-diagonal square [5, 8]^2 above y = x
+  \fill[depNCfill] (5*\u, 5.5*\u) -- (6*\u, 6*\u) -- (8*\u, 8*\u) -- (5*\u, 6.5*\u) -- cycle;
+
+  % Strip boundary lines
+  \draw[depN, thick] (0, 3*\u) -- (6*\u, 6*\u);
+  \draw[depN, thick] (0, 4*\u) -- (8*\u, 8*\u);
+
+  % Diagonal a^2 = 4 b^2
+  \draw[black, very thick] (0,0) -- (8.18*\u, 8.18*\u);
+
+  % Vertical dashed separator at 4 b^2 = y_s = 5 L_1
+  \draw[black!80, dashed, semithick] (5*\u, -0.10) -- (5*\u, 8.55*\u);
+  \draw[semithick] (5*\u, -0.08) -- (5*\u, 0.08);
+  \node[above=2pt, font=\small] at (5*\u, 8.55*\u) {$\pNC{y_{\kC{s}}} = (2s - 1)\pNC{L_1}$};
+  \node[below=3pt, font=\small] at (5*\u, -0.06) {$\pNC{y_{\kC{s}}}$};
+
+  % Tick for (2s+2) L_1 = 8 L_1
+  \draw[semithick] (8*\u, -0.08) -- (8*\u, 0.08);
+  \node[below=3pt, font=\small] at (8*\u, -0.06) {$(2s + 2)\pNC{L_1}$};
+
+  % Near-diagonal crimson square [y_s, (2s+2) L_1)^2 = [5, 8]^2
+  \draw[depNC, very thick] (5*\u, 5*\u) rectangle (8*\u, 8*\u);
+
+  % Axes
+  \draw[-{Stealth[length=6.5pt, width=4.5pt]}, semithick] (0,0) -- (8.8*\u, 0)
+    node[right=2pt] {$4 b^2$};
+  \draw[-{Stealth[length=6.5pt, width=4.5pt]}, semithick] (0,0) -- (0, 8.9*\u)
+    node[above=1pt] {$a^2$};
+  \node[below left=2pt, font=\small] at (0,0) {$0$};
+
+  % Clean non-overlapping labels on left plot
+  \node[font=\footnotesize, rotate=26.565, anchor=south] at (2.15*\u, 5.42*\u)
+    {$a^2 = 2b^2 + (s+1)\pNC{L_1}$};
+  \node[font=\footnotesize, rotate=26.565, anchor=north] at (2.55*\u, 3.85*\u)
+    {$a^2 = 2b^2 + s\pNC{L_1}$};
+  \node[font=\small, anchor=west] at (8.10*\u, 8.32*\u) {$a^2 = 4b^2$};
+
+  \draw[brace, depN] (0.08*\u, 7.12*\u) -- (4.86*\u, 7.12*\u)
+    node[midway, above=5pt, align=center, font=\footnotesize, black]
+    {Off-diagonal shifted\\convolutions ($a > 2b$)};
+
+  % Cleanly positioned strictly left of dashed line x = 5 u
+  \node[align=center, font=\small, fill=grayfill, fill opacity=0.85, text opacity=1, inner sep=2pt]
+    at (3.25*\u, 1.50*\u) {$a^2 < 4b^2$\\(forbidden)};
+\end{scope}
+
+% ============================================================
+% Right panel: Zoom-in of [y_s, (2s+2) L_1)^2 with h x h dyadic split
+% ============================================================
+\def\xG{8.85}
+\def\yG{0.45}
+\def\sC{0.72}
+
+\draw[depNC, densely dashed, thick] (8*\u, 8*\u) -- (\xG, \yG + 8*\sC);
+\draw[depNC, densely dashed, thick] (8*\u, 5*\u) -- (\xG, \yG);
+
+\begin{scope}[shift={(\xG, \yG)}]
+  % Below-diagonal forbidden cells
+  \foreach \sp in {1,...,7} {
+    \foreach \sg in {0,...,\numexpr\sp-1\relax} {
+      \fill[grayfill] (\sp*\sC, \sg*\sC) rectangle ({(\sp+1)*\sC}, {(\sg+1)*\sC});
+      \fill[pattern=north east lines, pattern color=black!22]
+        (\sp*\sC, \sg*\sC) rectangle ({(\sp+1)*\sC}, {(\sg+1)*\sC});
+    }
+  }
+
+  % Dyadic split of upper triangle (0 <= sigma' < sigma < 8)
+  \fill[depNfill] (0, 4*\sC) rectangle (4*\sC, 8*\sC);
+  \fill[depNCfill] (0, 2*\sC) rectangle (2*\sC, 4*\sC);
+  \fill[depNCfill] (4*\sC, 6*\sC) rectangle (6*\sC, 8*\sC);
+  \fill[depNfill] (0, 1*\sC) rectangle (1*\sC, 2*\sC);
+  \fill[depNfill] (2*\sC, 3*\sC) rectangle (3*\sC, 4*\sC);
+  \fill[depNfill] (4*\sC, 5*\sC) rectangle (5*\sC, 6*\sC);
+  \fill[depNfill] (6*\sC, 7*\sC) rectangle (7*\sC, 8*\sC);
+
+  % Diagonal cells (sigma' = sigma)
+  \foreach \d in {0,...,7} {
+    \fill[amberfill!88] (\d*\sC, \d*\sC) rectangle ({(\d+1)*\sC}, {(\d+1)*\sC});
+  }
+
+  % Fine h x h grid lines
+  \foreach \k in {1,...,7} {
+    \draw[thin, black!60] (\k*\sC, 0) -- (\k*\sC, 8*\sC);
+    \draw[thin, black!60] (0, \k*\sC) -- (8*\sC, \k*\sC);
+  }
+
+  % Slope-1/2 lines of constant w = 2 sigma - sigma' - 1
+  \draw[depN, thick, densely dashdotted] (0, 5.5*\sC) -- (4*\sC, 7.5*\sC);
+  \draw[depN, thick, densely dashdotted] (0, 4.5*\sC) -- (4*\sC, 6.5*\sC);
+  \node[font=\scriptsize, rotate=26.565, fill=depNfill, inner sep=1pt]
+    at (2.0*\sC, 6.55*\sC) {$w = 2\sigma - \sigma' - 1$};
+
+  % Dyadic block borders
+  \draw[depN, very thick] (0, 4*\sC) rectangle (4*\sC, 8*\sC);
+  \draw[depNC, very thick] (0, 2*\sC) rectangle (2*\sC, 4*\sC);
+  \draw[depNC, very thick] (4*\sC, 6*\sC) rectangle (6*\sC, 8*\sC);
+
+  % Outer magenta square frame
+  \draw[depNC, very thick] (0,0) rectangle (8*\sC, 8*\sC);
+
+  % Title & axis labels
+  \node[above=4pt, font=\small] at (4*\sC, 8*\sC)
+    {Dyadic split ($\sigma' < \sigma$) of $[\pNC{y_{\kC{s}}}, (2s+2)\pNC{L_1})^2$};
+  \node[below=5pt, font=\normalsize] at (4*\sC, 0) {$\sigma'$};
+  \node[left=5pt, font=\normalsize] at (0, 4*\sC) {$\sigma$};
+
+  \draw[mbrace] (0.04, -0.07) -- (\sC - 0.04, -0.07)
+    node[midway, below=4pt, font=\footnotesize] {$\pNC{L_2}$};
+  \draw[brace] (-0.07, 0.04) -- (-0.07, \sC - 0.04)
+    node[midway, left=4pt, font=\footnotesize] {$\pNC{L_2}$};
+
+  \node[
+    draw=black!75, fill=white, rounded corners=3pt,
+    align=center, font=\footnotesize, inner sep=4pt
+  ] (diagbox) at (5.65*\sC, 1.85*\sC) {Direct diagonal\\enumeration ($\sigma' = \sigma$)};
+  \draw[-{Stealth[length=5.5pt, width=4pt]}, semithick]
+    (diagbox.north west) -- (4.55*\sC, 4.15*\sC);
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

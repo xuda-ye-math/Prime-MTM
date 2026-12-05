@@ -1,0 +1,130 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{depN}{rgb}{0.0,0.18,0.58}
+\definecolor{depNC}{rgb}{0.68,0.06,0.44}
+\definecolor{darkgreen}{rgb}{0.0,0.48,0.14}
+\definecolor{depNfill}{rgb}{0.89,0.93,0.99}
+\definecolor{depNCfill}{rgb}{0.98,0.89,0.94}
+\definecolor{amberfill}{rgb}{1.0,0.90,0.68}
+\definecolor{slatefill}{rgb}{0.84,0.88,0.94}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\bN}[1]{{\color{depN}#1}}
+\newcommand{\pNC}[1]{{\color{depNC}#1}}
+\newcommand{\kC}[1]{{\color{black}#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  brace/.style={decorate, decoration={brace, amplitude=4pt}, semithick},
+  mbrace/.style={decorate, decoration={brace, amplitude=4.5pt, mirror}, semithick}
+]
+
+% ============================================================
+% Panel (a): Exact Digit-Sum Carry Detection in B_2-Slot Packing
+% ============================================================
+\def\xS{3.0}
+\def\wSlot{2.45}
+\def\hSlot{0.76}
+
+% Row 1: No overflow
+\def\yTop{7.35}
+\node[anchor=east, font=\normalsize] at (\xS - 0.25, \yTop + \hSlot/2) {No overflow:};
+
+\foreach \idx/\lbl in {0/{C_{j+2} < 2^{\pNC{R_4}}}, 1/{C_{j+1} < 2^{\pNC{R_4}}}, 2/{C_j < 2^{\pNC{R_4}}}, 3/{C_{j-1} < 2^{\pNC{R_4}}}, 4/{C_{j-2} < 2^{\pNC{R_4}}}} {
+  \pgfmathsetmacro{\xa}{\xS + \idx*\wSlot}
+  \fill[depNfill] (\xa, \yTop) rectangle (\xa + \wSlot, \yTop + \hSlot);
+  \draw[depN, very thick] (\xa, \yTop) rectangle (\xa + \wSlot, \yTop + \hSlot);
+  \node[font=\small] at (\xa + \wSlot/2, \yTop + \hSlot/2) {$\lbl$};
+  \draw[brace] (\xa + 0.08, \yTop + \hSlot + 0.08) -- (\xa + \wSlot - 0.08, \yTop + \hSlot + 0.08)
+    node[midway, above=4pt, font=\footnotesize] {$\pNC{R_4}$ bits};
+}
+
+\draw[mbrace] (\xS + 0.04, \yTop - 0.08) -- (\xS + 5*\wSlot - 0.04, \yTop - 0.08)
+  node[midway, below=6pt, font=\normalsize]
+  {$\sum_{j \Ge 0} d_j = E = \sum_{j=0}^{L-1} C_j$ \quad {\color{darkgreen}\small (zero carries: $d_j = C_j$ for all $j$)}};
+
+% Row 2: Carry overflow (generous separation below Row 1!)
+\def\yMid{4.35}
+\node[anchor=east, font=\normalsize] at (\xS - 0.25, \yMid + \hSlot/2) {Carry overflow:};
+
+\foreach \idx/\lbl/\fl in {
+  0/{C_{j+2}}/{depNfill},
+  1/{C_{j+1}}/{slatefill},
+  2/{C_j \Ge 2^{\pNC{R_4}}}/{amberfill},
+  3/{C_{j-1}}/{depNfill},
+  4/{C_{j-2}}/{depNfill}%
+} {
+  \pgfmathsetmacro{\xa}{\xS + \idx*\wSlot}
+  \fill[\fl] (\xa, \yMid) rectangle (\xa + \wSlot, \yMid + \hSlot);
+  \draw[depN, very thick] (\xa, \yMid) rectangle (\xa + \wSlot, \yMid + \hSlot);
+  \node[font=\small] at (\xa + \wSlot/2, \yMid + \hSlot/2) {$\lbl$};
+}
+% Highlight overflowed slot border in depNC
+\draw[depNC, very thick] (\xS + 2*\wSlot, \yMid) rectangle (\xS + 3*\wSlot, \yMid + \hSlot);
+
+% Curved carry arrow cleanly between Row 1 and Row 2
+\draw[-{Stealth[length=6pt, width=4.5pt]}, depNC, very thick]
+  (\xS + 2.5*\wSlot, \yMid + \hSlot + 0.04)
+  to[bend right=30]
+  node[midway, above=3pt, font=\small\bfseries, depNC] {$+\gamma_{j+1} \Ge 1$}
+  (\xS + 1.5*\wSlot, \yMid + \hSlot + 0.04);
+
+\draw[mbrace] (\xS + 0.04, \yMid - 0.08) -- (\xS + 5*\wSlot - 0.04, \yMid - 0.08);
+\node[anchor=east, font=\normalsize] at (\xS + 3.45*\wSlot, \yMid - 0.65)
+  {$E - \sum_{j \Ge 0} d_j = (2^{\pNC{R_4}} - 1)\sum_{j \Ge 1} \gamma_j > 0$};
+
+\draw[-{Stealth[length=6pt, width=4.5pt]}, depNC, thick]
+  (\xS + 3.55*\wSlot, \yMid - 0.65) -- (\xS + 3.92*\wSlot, \yMid - 0.65);
+
+\node[
+  anchor=west, draw=depNC, fill=depNC, text=white,
+  rounded corners=3pt, inner xsep=6pt, inner ysep=4pt,
+  align=center, font=\footnotesize\bfseries
+] at (\xS + 3.96*\wSlot, \yMid - 0.65) {Overflow flag\\[-1pt](companion channel)};
+
+\node[font=\normalsize\bfseries] at (7.85, 2.95) {(a) Exact digit-sum carry detection in base-$2^{\pNC{R_4}}$ ($\pNC{B_2}$-slot packing)};
+
+% ============================================================
+% Panel (b): Four-Stage Compressed Convolution Pipeline
+% ============================================================
+\def\yBox{0.58}
+\def\hBox{1.75}
+\def\hHead{0.50}
+\def\wBox{3.45}
+\def\gap{0.58}
+\def\xStart{0.15}
+
+\newcommand{\stagecard}[4]{%
+  \pgfmathsetmacro{\xb}{#1}
+  \fill[white, rounded corners=4pt] (\xb, \yBox) rectangle ({\xb + \wBox}, {\yBox + \hBox});
+  \begin{scope}
+    \clip[rounded corners=4pt] (\xb, \yBox) rectangle ({\xb + \wBox}, {\yBox + \hBox});
+    \fill[#3] (\xb, {\yBox + \hBox - \hHead}) rectangle ({\xb + \wBox}, {\yBox + \hBox});
+  \end{scope}
+  \draw[#3, very thick, rounded corners=4pt] (\xb, \yBox) rectangle ({\xb + \wBox}, {\yBox + \hBox});
+  \node[white, font=\small\bfseries] at ({\xb + \wBox/2}, {\yBox + \hBox - \hHead/2}) {#2};
+  \node[align=center, font=\footnotesize] at ({\xb + \wBox/2}, {\yBox + (\hBox - \hHead)/2}) {#4};
+}
+
+\stagecard{\xStart}{Stage 1}{depN}{Pack $\pNC{B_2}$ slots \&\\geometric transform\\over $\pNC{K} \cong \F_{\pNC{p_0^4}}$}
+\stagecard{\xStart + \wBox + \gap}{Stage 2}{depNC}{Residue-class conv.\\mod $\bN{W_1}$ (carry split\\$\eta \in \{0, 1\}$ in $\pNC{K}[X]$)}
+\stagecard{\xStart + 2*\wBox + 2*\gap}{Stage 3}{depN}{Transpose array \&\\inverse geometric\\transform}
+\stagecard{\xStart + 3*\wBox + 3*\gap}{Stage 4}{depN}{Unpack base-$2^{\pNC{R_4}}$ \&\\carry check $\to$ tape\\$\pNC{\mathcal{T}_{\kC{s}}}$ + flags $\pNC{\mathcal{F}_{\kC{s}}}$}
+
+\foreach \i in {0,1,2} {
+  \pgfmathsetmacro{\xa}{\xStart + (\i+1)*\wBox + \i*\gap + 0.05}
+  \pgfmathsetmacro{\xb}{\xa + \gap - 0.10}
+  \draw[-{Stealth[length=6.5pt, width=4.5pt]}, thick] (\xa, \yBox + \hBox/2) -- (\xb, \yBox + \hBox/2);
+}
+
+\node[font=\normalsize\bfseries] at (7.85, 0.08) {(b) Four-stage compressed convolution pipeline};
+
+\end{tikzpicture}
+\end{document}
