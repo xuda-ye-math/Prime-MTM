@@ -143,6 +143,11 @@ which exceeds $1$.
 Eliminating the $\rho(W_1)$ loop in Stage~2 also meets a structural obstruction: separating block carries $\alpha + \beta < W_1$ from $\alpha + \beta \Ge W_1$ applies a triangular indicator matrix of rank $\Theta(\rho(W_1))$, whereas forming the uncompressed degree-$W_3$ convolution over the quartic extension field, for the primorial modulus $W_3$ of Section~\ref{subsec:moduli}, has bit volume $\Theta(N R_4) = \Theta(N \log\log N)$ because AKS repair of overflow blocks requires guard width $R_4 = \Omega(\log\log N)$. For the same reason, reducing working space to $N^{1 - \varepsilon}$ at $\Theta(N)$ time by taking $K = N^\varepsilon$ segments multiplies cross-segment convolution work by $K$ and exceeds linear time.
 \end{remark}
 
+\begin{remark}
+\label{rem:word-ram}
+In the uniform word-RAM model with word length $w = \Theta(\log N)$ supporting constant-time word memory access, arithmetic, and bitwise operations, outputting all $\pi(N) \sim N / \log N$ primes up to $N$ in one word per prime requires $\Omega(N / \log N)$ word operations by the prime number theorem \citep{montgomery2007multiplicative}. Theorem~\ref{thm:linear} matches this bound deterministically in $\Theta(N / \log N)$ word operations via block-table simulation. Let $M$ be the fixed MTM of Theorem~\ref{thm:linear} with $k$ tapes, state set $Q$, and alphabet $\Sigma$ as in Definition~\ref{def:mtm}, and set $b := \lfloor (\log_2 N) / (6 k \log_2 |\Sigma|) \rfloor = \Theta(\log N)$. Store each tape as an array of $b$-symbol blocks packed into single machine words, initializing visited blocks on demand. In $b$ consecutive steps, each tape head moves by at most $b$ cells and stays within the three-block window centered at its current block. Precomputing the $b$-step transition table over all $|Q| b^k |\Sigma|^{3 k b} = N^{1/2 + o(1)}$ local configurations takes $N^{1/2 + o(1)} = o(N / \log N)$ word operations, after which simulating $M$'s $\Theta(N)$ bit steps requires $O(N / b) = O(N / \log N)$ table lookups. Scanning the simulated binary output tape in $b$-symbol blocks with a $2^{O(b)}$-entry parsing table then unpacks all $\pi(N)$ primes into individual machine words in $O(N / \log N)$ word operations. Equivalently, simulating Theorem~\ref{thm:gap} produces the packed gap stream in $o(N / \log N)$ word operations, and decoding the gaps adds $\Theta(N / \log N)$ word operations. Thus deterministic prime enumeration achieves asymptotically optimal $\Theta(N / \log N)$ time in the word-RAM model as well.
+\end{remark}
+
 Table~\ref{tab:comparison} lists the computational models, determinism, and bit-time bounds of prior prime-enumeration algorithms alongside Theorems~\ref{thm:linear} and~\ref{thm:gap}.
 
 \begin{table}[!htb]
@@ -1223,7 +1228,7 @@ We define a recursive deterministic procedure $\pNC{\mathcal{E}}(X, L, M)$ for a
 \label{eq:rec-inv}
   \frac{X}{L} < \bN{K}, \qquad \frac{\pNC{L_0}}{M^2} \Le L \Le \frac{2 \pNC{L_0}}{M^2}, \qquad X + L \Le \frac{2 \pNC{n}}{M^2}.
 \end{equation}
-First invoke Remark~\ref{rem:interval-A} to build the compressed syndrome tape $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ and overflow list $\pNC{\mathcal{F}_{\kC{\mathcal{I}}}}$ with cost \eqref{eq:interval-A-cost}. Next set
+First invoke Remark~\ref{rem:interval-A} to build the compressed syndrome tape $\pNC{\mathcal{T}_{\kC{\mathcal{I}}}}$ and overflow list $\pNC{\mathcal{F}_{\kC{\mathcal{I}}}}$ with cost \eqref{eq:interval-A-cost}. Set
 \begin{equation*}
   \bN{A_{\kC{M}}} := \max\biggl(3,\; \biggl\lceil \frac{\sqrt{\bN{K}}}{M} \biggr\rceil\biggr).
 \end{equation*}
@@ -1265,7 +1270,6 @@ matching the space bound in \eqref{eq:opt-space} by \eqref{eq:K-max}. Summing \e
   = O\biggl(\frac{\bN{N} \bN{N_3}}{\bN{N_2^2}} + \frac{\bN{N} \bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}}\biggr) = o(\bN{N})
 \end{equation*}
 by \eqref{eq:K-max}.
-
 For the remaining phases, by \eqref{eq:L0-def}, \eqref{eq:rec-inv}, and $\bN{A_{\kC{M}}} \Ge \sqrt{\bN{K}} / M$ we have
 \begin{equation*}
   \frac{X}{\bN{A_{\kC{M}}}} \Le \frac{2 \bN{K} \pNC{L_0}}{M^2 \bN{A_{\kC{M}}}} \Le \frac{2 \sqrt{\bN{K}} \pNC{L_0}}{M} < \frac{2 \bN{K} \pNC{L_0}}{M^2},
