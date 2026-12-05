@@ -21,7 +21,7 @@ A *deterministic multitape Turing machine* (MTM) has a fixed finite state set $Q
 In each step, every tape head moves by an offset in $\{-1, 0, +1\}$ (with the output head moving non-negatively) and reads or writes a single symbol in $\Sigma$, transferring $O(1)$ bits. The *worst-case bit time* is the maximum number of steps until halting with the required output on the output tape, and the *worst-case working space* is the maximum total number of tape cells visited across all $r$ read-write work tapes, excluding the input and output tapes.
 
 <p align="center">
-  <img src="images/fig0_mtm.png" alt="Multitape Turing machine model" width="1200" />
+  <img src="figures/fig0_mtm.png" alt="Multitape Turing machine model" width="1200" />
 </p>
 
 <div align="center">

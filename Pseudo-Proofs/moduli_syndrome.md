@@ -173,7 +173,7 @@ $$
 Write $\phi(u) := \Phi(e_u) \in \mathbb{F}_2^{B_1}$ for the $u$-th basis column ($e_u \in \mathbb{F}_2^{W_1}$), and let $\phi_t(u) \in \{0, 1\}$ denote its $t$-th bit for $0 \leqslant t < B_1$.
 
 <p align="center">
-  <img src="images/fig1_hierarchy.png" alt="Multi-scale modulus hierarchy and syndrome map" width="1200" />
+  <img src="figures/fig1_hierarchy.png" alt="Multi-scale modulus hierarchy and syndrome map" width="1200" />
 </p>
 
 <div align="center">

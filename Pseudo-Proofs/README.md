@@ -6,7 +6,7 @@ This directory contains a complete, self-contained, modular **[Pseudo Proofs](ht
 2. **Strictly sublinear gap-encoded prime enumeration** ([gap_sublinear](main_theorems.md#main_theorems::thm::gap_sublinear)): emitting consecutive prime gaps runs in $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$ bit operations and $O(N \log\log N / \log N)$ bits of working space.
 3. **Optimal word-RAM corollary** ([word_ram_optimal](main_theorems.md#main_theorems::cor::word_ram_optimal)): Four Russians block-table simulation yields deterministic $\Theta(N / \log N)$ word-RAM prime enumeration.
 
-Every mathematical concept, parameter, modulus, finite field, generating function, and algorithm state is isolated into explicit `def::` / `as::` anchors with complete `<<` definition-dependency lists across a strictly acyclic 8-module DAG (plus `references.md` and five embedded diagrams in `images/`).
+Every mathematical concept, parameter, modulus, finite field, generating function, and algorithm state is isolated into explicit `def::` / `as::` anchors with complete `<<` definition-dependency lists across a strictly acyclic 8-module DAG (plus `references.md` and five embedded diagrams in `figures/`).
 
 ## Dependency Graph
 

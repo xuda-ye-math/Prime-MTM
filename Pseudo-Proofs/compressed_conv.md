@@ -34,7 +34,7 @@ form an *admissible shifted convolution* at shift $x_0 \geqslant 0$ if:
 For any $W_3$-aligned interval $\mathcal{I} \subset [0, n)$, a *compressed syndrome tape* $\mathcal{T}_{\mathcal{I}}$ is a contiguous bit array of length $(|\mathcal{I}| / W_1) B_1$ bits storing one $B_1$-bit syndrome<sup>[syndrome_map](moduli_syndrome.md#moduli_syndrome::def::syndrome_map)</sup> for each $W_1$-subblock inside $\mathcal{I}$. For segment $\mathcal{S}_s$, we write $\mathcal{T}_s := \mathcal{T}_{\mathcal{S}_s}$, accompanied by a sorted list $\mathcal{F}_s$ of *flagged* $W_2$-block indices inside $\mathcal{S}_s$ where carry overflow occurred.
 
 <p align="center">
-  <img src="images/fig2_conv_carry.png" alt="Exact digit-sum carry detection and four-stage compressed convolution pipeline" width="1200" />
+  <img src="figures/fig2_conv_carry.png" alt="Exact digit-sum carry detection and four-stage compressed convolution pipeline" width="1200" />
 </p>
 
 <div align="center">
@@ -178,7 +178,7 @@ H_{3, w}(x) := \sum_{\substack{0 \leqslant \sigma' < \sigma < h \\ 2 \sigma - \s
 $$
 
 <p align="center">
-  <img src="images/fig3_h3_geometry.png" alt="Geometric decomposition of the (4b^2, a^2)-plane for H_3" width="1200" />
+  <img src="figures/fig3_h3_geometry.png" alt="Geometric decomposition of the (4b^2, a^2)-plane for H_3" width="1200" />
 </p>
 
 <div align="center">

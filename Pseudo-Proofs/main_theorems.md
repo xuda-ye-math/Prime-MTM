@@ -107,7 +107,7 @@ define the deterministic recursive procedure $\mathsf{Rec}(X, L, M)$ outputting 
 4. XOR the merged stream into the syndrome tape of $\mathcal{I}$, then decode and certify every $W_2$-block in $\mathcal{I}$ via [table_free_decode](decoding_elim.md#decoding_elim::lem::table_free_decode), [block_certification](#main_theorems::lem::block_certification), and AKS (rebuilding overflow blocks in $\mathcal{F}_{\mathcal{I}}$ and any block failing count certification).
 
 <p align="center">
-  <img src="images/fig4_recursive_elim.png" alt="Self-recursive odd-square elimination and contiguous stack-tape space" width="1200" />
+  <img src="figures/fig4_recursive_elim.png" alt="Self-recursive odd-square elimination and contiguous stack-tape space" width="1200" />
 </p>
 
 <div align="center">
