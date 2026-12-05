@@ -25,27 +25,27 @@
 % ============================================================
 % Left: Finite-State Control box
 % ============================================================
-\fill[ctrlfill, rounded corners=5pt] (-0.25, 2.40) rectangle (4.40, 5.55);
-\draw[black!75, very thick, rounded corners=5pt] (-0.25, 2.40) rectangle (4.40, 5.55);
-\node[font=\normalsize\bfseries] at (2.075, 5.08) {Finite-State Control};
-\draw[black!45, semithick] (0.05, 4.76) -- (4.10, 4.76);
-\node[align=center, font=\small] at (2.075, 3.60) {%
+\fill[ctrlfill, rounded corners=5pt] (-0.50, 2.60) rectangle (4.40, 5.65);
+\draw[black!75, very thick, rounded corners=5pt] (-0.50, 2.60) rectangle (4.40, 5.65);
+\node[font=\normalsize\bfseries] at (1.95, 5.25) {Finite-State Control};
+\draw[black!45, semithick] (-0.20, 4.86) -- (4.10, 4.86);
+\node[align=center, font=\small] at (1.95, 3.73) {%
   Fixed state set $Q$, alphabet $\Sigma$\\[4pt]
   Head moves in $\{-1, 0, +1\}$\\[4pt]
   $O(1)$ bits per step%
 };
 
 % ============================================================
-% Tape geometry parameters (total width ~ 15.6 cm = 445 pt)
+% Tape geometry parameters
 % ============================================================
-\def\xT{5.75}    % left x of all tapes
-\def\wC{0.62}    % single-symbol cell width (12 cells = 7.44 cm -> xR = 13.19)
-\def\hC{0.66}    % cell height
+\def\xT{5.75}
+\def\wC{0.62}
+\def\hC{0.66}
 
 % ============================================================
-% Tape 1: Read-only input tape (y = 6.95)
+% Tape 1: Read-only input tape (y = 7.10)
 % ============================================================
-\def\yIn{6.95}
+\def\yIn{7.10}
 \node[anchor=west, font=\normalsize\bfseries, depN] at (\xT, \yIn + \hC + 0.30)
   {Read-only input tape};
 \node[anchor=east, font=\small] at (\xT + 12*\wC, \yIn + \hC + 0.30)
@@ -74,20 +74,22 @@
 \node[font=\small, black!55] at (\xInEnd + \wC/2, \yIn + \hC/2) {$\cdots$};
 \draw[depN, very thick] (\xT + 12*\wC, \yIn + \hC) -- (\xT, \yIn + \hC) -- (\xT, \yIn) -- (\xT + 12*\wC, \yIn);
 
-% Head pointer from control box to cell 2
 \pgfmathsetmacro{\xInHead}{\xT + 2.5*\wC}
 \draw[depN, very thick, -{Stealth[length=6pt, width=5pt]}]
-  (4.40, 4.45) -- (4.95, 4.45) |- (\xInHead, \yIn - 0.34) -- (\xInHead, \yIn - 0.02);
-\node[anchor=west, font=\footnotesize, depN] at (\xInHead + 0.16, \yIn - 0.28) {read-only head};
+  (4.40, 4.55) -- (4.95, 4.55) |- (\xInHead, \yIn - 0.34) -- (\xInHead, \yIn - 0.02);
+\node[anchor=west, font=\footnotesize, depN] at (\xInHead + 0.16, \yIn - 0.28)
+  {read-only head ({\color{black}$\leftrightarrow$})};
 
 % ============================================================
-% Tape 2 & 3: Read-write work tapes (y = 4.85 and y = 3.25)
+% Tape 2 & 3: Read-write work tapes (y = 5.00 and y = 3.40)
 % ============================================================
-\def\yWa{4.85}
-\def\yWb{3.25}
+\def\yWa{5.00}
+\def\yWb{3.40}
 
 \node[anchor=west, font=\normalsize\bfseries, depNC] at (\xT, \yWa + \hC + 0.30)
-  {Read-write work tapes (fixed count $k$)};
+  {Read-write work tapes};
+\node[anchor=east, font=\small] at (\xT + 12*\wC, \yWa + \hC + 0.30)
+  {fixed count $r$};
 
 % Work tape 1: 7 visited cells (0..6), 5 unvisited blank cells (7..11)
 \foreach \i/\sym/\fl in {
@@ -114,7 +116,7 @@
 \node[font=\small, black!55] at (\xWaEnd + \wC/2, \yWa + \hC/2) {$\cdots$};
 \node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yWa + \hC/2) {Work tape $1$};
 
-% Work tape k: 7 visited cells (0..6), 5 unvisited blank cells (7..11)
+% Work tape r: 7 visited cells (0..6), 5 unvisited blank cells (7..11)
 \foreach \i/\sym/\fl in {
   0/{1}/{depNCfill},
   1/{0}/{depNCfill},
@@ -137,28 +139,28 @@
 \fill[unvisfill] (\xWbEnd, \yWb) rectangle (\xWbEnd + \wC, \yWb + \hC);
 \draw[depNC, very thick] (\xT + 12*\wC, \yWb + \hC) -- (\xT, \yWb + \hC) -- (\xT, \yWb) -- (\xT + 12*\wC, \yWb);
 \node[font=\small, black!55] at (\xWbEnd + \wC/2, \yWb + \hC/2) {$\cdots$};
-\node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yWb + \hC/2) {Work tape $k$};
+\node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yWb + \hC/2) {Work tape $r$};
 
 % Head pointers cleanly routed between yWa and yWb
 \pgfmathsetmacro{\xWaHead}{\xT + 3.5*\wC}
 \pgfmathsetmacro{\xWbHead}{\xT + 4.5*\wC}
-\draw[depNC, very thick] (4.40, 3.98) -- (5.25, 3.98);
+\draw[depNC, very thick] (4.40, 4.10) -- (5.25, 4.10);
 \draw[depNC, very thick, -{Stealth[length=6pt, width=5pt]}]
-  (5.25, 3.98) |- (\xWaHead, \yWa - 0.30) -- (\xWaHead, \yWa - 0.02);
+  (5.25, 4.10) |- (\xWaHead, \yWa - 0.30) -- (\xWaHead, \yWa - 0.02);
 \draw[depNC, very thick, -{Stealth[length=6pt, width=5pt]}]
-  (5.25, 3.98) |- (\xWbHead, \yWb + \hC + 0.30) -- (\xWbHead, \yWb + \hC + 0.02);
+  (5.25, 4.10) |- (\xWbHead, \yWb + \hC + 0.30) -- (\xWbHead, \yWb + \hC + 0.02);
 
-\node[font=\footnotesize, depNC, anchor=west] at (\xWbHead + 0.18, \yWb + \hC + 0.38)
-  {read/write heads ($\leftrightarrow$)};
+\node[font=\footnotesize, depNC, anchor=west] at (\xWbHead + 0.16, \yWb + \hC + 0.38)
+  {read/write heads ({\color{black}$\leftrightarrow$})};
 
-% Vertical dots positioned cleanly away from all head arrows
-\node[font=\normalsize] at (\xT + 10.0*\wC, 4.42) {$\vdots$};
-\node[font=\normalsize] at (\xT + 12*\wC + 1.00, 4.42) {$\vdots$};
+% Vertical dots positioned cleanly with generous separation from text
+\node[font=\normalsize] at (\xT + 10.7*\wC, 4.56) {$\vdots$};
+\node[font=\normalsize] at (\xT + 12*\wC + 1.00, 4.56) {$\vdots$};
 
-% Working-space brace strictly spanning the 7 visited cells (0..6)
+% Centered two-line working-space brace directly under the 7 visited cells (0..6)
 \draw[mbrace, depNC] (\xT + 0.03, \yWb - 0.08) -- (\xT + 7*\wC - 0.03, \yWb - 0.08)
-  node[midway, below=5pt, font=\small, black, anchor=north west, xshift=-2.17cm]
-  {Working space (visited cells across work tapes)};
+  node[midway, below=5pt, align=center, font=\footnotesize, black]
+  {Working space\\[-1pt](visited cells across work tapes)};
 
 % ============================================================
 % Tape 4: Write-only output tape (y = 0.85)
@@ -167,9 +169,8 @@
 \node[anchor=west, font=\normalsize\bfseries, darkgreen] at (\xT, \yOut + \hC + 0.30)
   {Write-only output tape};
 \node[anchor=east, font=\footnotesize, darkgreen] at (\xT + 12*\wC, \yOut + \hC + 0.30)
-  {write-only head ($\to$)};
+  {write-only head ({\color{black}$\to$})};
 
-% One symbol per cell: 1 0 , 1 1 , 1 0 1 , ...
 \foreach \i/\sym/\fl in {
   0/{1}/{greenfill},
   1/{0}/{greenfill},
@@ -194,12 +195,10 @@
 \node[font=\small, black!55] at (\xOutEnd + \wC/2, \yOut + \hC/2) {$\cdots$};
 \node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yOut + \hC/2) {$\Theta(N)$ bits};
 
-% Head pointer from control box to frontier cell 9
 \pgfmathsetmacro{\xOutHead}{\xT + 9.5*\wC}
 \draw[darkgreen, very thick, -{Stealth[length=6pt, width=5pt]}]
-  (4.40, 3.50) -- (4.95, 3.50) |- (\xOutHead, \yOut - 0.34) -- (\xOutHead, \yOut - 0.02);
+  (4.40, 3.60) -- (4.95, 3.60) |- (\xOutHead, \yOut - 0.34) -- (\xOutHead, \yOut - 0.02);
 
-% Bottom contrast note aligned neatly within the figure width
 \node[anchor=west, font=\footnotesize] at (\xT, \yOut - 0.68)
   {Gap-encoded output $(2; 1, 2, 2, 4, \dotsc)$: $O(N \log\log N / \log N)$ bits};
 

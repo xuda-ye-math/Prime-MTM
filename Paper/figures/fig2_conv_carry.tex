@@ -5,11 +5,13 @@
 
 \definecolor{depN}{rgb}{0.0,0.18,0.58}
 \definecolor{depNC}{rgb}{0.68,0.06,0.44}
-\definecolor{darkgreen}{rgb}{0.0,0.48,0.14}
+\definecolor{darkgreen}{rgb}{0.0,0.46,0.16}
+\definecolor{slatehdr}{rgb}{0.18,0.25,0.36}
 \definecolor{depNfill}{rgb}{0.89,0.93,0.99}
 \definecolor{depNCfill}{rgb}{0.98,0.89,0.94}
 \definecolor{amberfill}{rgb}{1.0,0.90,0.68}
-\definecolor{slatefill}{rgb}{0.84,0.88,0.94}
+\definecolor{slatefill}{rgb}{0.85,0.89,0.95}
+\definecolor{stubfill}{rgb}{0.95,0.96,0.98}
 
 \newcommand{\Le}{\leqslant}
 \newcommand{\Ge}{\geqslant}
@@ -27,15 +29,31 @@
 ]
 
 % ============================================================
-% Panel (a): Exact Digit-Sum Carry Detection in B_2-Slot Packing
+% Panel (a): Exact Digit-Sum Carry Detection in Base-2^{R_4} Packing
+% (5-slot local window around index j, flanked by open ... stubs)
 % ============================================================
-\def\xS{3.0}
-\def\wSlot{2.45}
-\def\hSlot{0.76}
+\def\xStubL{2.85}
+\def\wStub{0.72}
+\def\xS{3.57}
+\def\wSlot{2.18}
+\def\hSlot{0.74}
+\pgfmathsetmacro{\xEnd}{\xS + 5*\wSlot}
+\pgfmathsetmacro{\xStubR}{\xEnd + \wStub}
 
-% Row 1: No overflow
-\def\yTop{7.35}
-\node[anchor=east, font=\normalsize] at (\xS - 0.25, \yTop + \hSlot/2) {No overflow:};
+% Row 1: No overflow (lifted +0.40 cm for generous clearance above Panel (b))
+\def\yTop{8.25}
+\node[anchor=east, font=\normalsize] at (\xStubL - 0.22, \yTop + \hSlot/2) {No overflow:};
+
+% Left and right open stubs for Row 1
+\fill[stubfill] (\xStubL, \yTop) rectangle (\xS, \yTop + \hSlot);
+\draw[depN, very thick] (\xStubL, \yTop + \hSlot) -- (\xS, \yTop + \hSlot);
+\draw[depN, very thick] (\xStubL, \yTop) -- (\xS, \yTop);
+\node[font=\small, black!65] at (\xStubL + \wStub/2, \yTop + \hSlot/2) {$\cdots$};
+
+\fill[stubfill] (\xEnd, \yTop) rectangle (\xStubR, \yTop + \hSlot);
+\draw[depN, very thick] (\xEnd, \yTop + \hSlot) -- (\xStubR, \yTop + \hSlot);
+\draw[depN, very thick] (\xEnd, \yTop) -- (\xStubR, \yTop);
+\node[font=\small, black!65] at (\xEnd + \wStub/2, \yTop + \hSlot/2) {$\cdots$};
 
 \foreach \idx/\lbl in {0/{C_{j+2} < 2^{\pNC{R_4}}}, 1/{C_{j+1} < 2^{\pNC{R_4}}}, 2/{C_j < 2^{\pNC{R_4}}}, 3/{C_{j-1} < 2^{\pNC{R_4}}}, 4/{C_{j-2} < 2^{\pNC{R_4}}}} {
   \pgfmathsetmacro{\xa}{\xS + \idx*\wSlot}
@@ -46,13 +64,24 @@
     node[midway, above=4pt, font=\footnotesize] {$\pNC{R_4}$ bits};
 }
 
-\draw[mbrace] (\xS + 0.04, \yTop - 0.08) -- (\xS + 5*\wSlot - 0.04, \yTop - 0.08)
+\draw[mbrace] (\xStubL + 0.04, \yTop - 0.08) -- (\xStubR - 0.04, \yTop - 0.08)
   node[midway, below=6pt, font=\normalsize]
-  {$\sum_{j \Ge 0} d_j = E = \sum_{j=0}^{L-1} C_j$ \quad {\color{darkgreen}\small (zero carries: $d_j = C_j$ for all $j$)}};
+  {$\sum_{i \Ge 0} d_i = E = \sum_{i=0}^{2\pNC{B_2} - 2} C_i$ \quad {\color{darkgreen}\small (zero carries: {\color{black}$d_i = C_i$})}};
 
-% Row 2: Carry overflow (generous separation below Row 1!)
-\def\yMid{4.35}
-\node[anchor=east, font=\normalsize] at (\xS - 0.25, \yMid + \hSlot/2) {Carry overflow:};
+% Row 2: Carry overflow
+\def\yMid{5.20}
+\node[anchor=east, font=\normalsize] at (\xStubL - 0.22, \yMid + \hSlot/2) {Carry overflow:};
+
+% Left and right open stubs for Row 2
+\fill[stubfill] (\xStubL, \yMid) rectangle (\xS, \yMid + \hSlot);
+\draw[depN, very thick] (\xStubL, \yMid + \hSlot) -- (\xS, \yMid + \hSlot);
+\draw[depN, very thick] (\xStubL, \yMid) -- (\xS, \yMid);
+\node[font=\small, black!65] at (\xStubL + \wStub/2, \yMid + \hSlot/2) {$\cdots$};
+
+\fill[stubfill] (\xEnd, \yMid) rectangle (\xStubR, \yMid + \hSlot);
+\draw[depN, very thick] (\xEnd, \yMid + \hSlot) -- (\xStubR, \yMid + \hSlot);
+\draw[depN, very thick] (\xEnd, \yMid) -- (\xStubR, \yMid);
+\node[font=\small, black!65] at (\xEnd + \wStub/2, \yMid + \hSlot/2) {$\cdots$};
 
 \foreach \idx/\lbl/\fl in {
   0/{C_{j+2}}/{depNfill},
@@ -66,40 +95,40 @@
   \draw[depN, very thick] (\xa, \yMid) rectangle (\xa + \wSlot, \yMid + \hSlot);
   \node[font=\small] at (\xa + \wSlot/2, \yMid + \hSlot/2) {$\lbl$};
 }
-% Highlight overflowed slot border in depNC
 \draw[depNC, very thick] (\xS + 2*\wSlot, \yMid) rectangle (\xS + 3*\wSlot, \yMid + \hSlot);
 
-% Curved carry arrow cleanly between Row 1 and Row 2
+% Curved carry arrow (arrow colored for emphasis, math label strictly black!)
 \draw[-{Stealth[length=6pt, width=4.5pt]}, depNC, very thick]
   (\xS + 2.5*\wSlot, \yMid + \hSlot + 0.04)
   to[bend right=30]
-  node[midway, above=3pt, font=\small\bfseries, depNC] {$+\gamma_{j+1} \Ge 1$}
+  node[midway, above=3pt, font=\small, black] {$+\gamma_{j+1} \Ge 1$}
   (\xS + 1.5*\wSlot, \yMid + \hSlot + 0.04);
 
-\draw[mbrace] (\xS + 0.04, \yMid - 0.08) -- (\xS + 5*\wSlot - 0.04, \yMid - 0.08);
-\node[anchor=east, font=\normalsize] at (\xS + 3.45*\wSlot, \yMid - 0.65)
-  {$E - \sum_{j \Ge 0} d_j = (2^{\pNC{R_4}} - 1)\sum_{j \Ge 1} \gamma_j > 0$};
+\draw[mbrace] (\xStubL + 0.04, \yMid - 0.08) -- (\xStubR - 0.04, \yMid - 0.08);
+\node[anchor=east, font=\normalsize] at (\xS + 3.45*\wSlot, \yMid - 0.80)
+  {$E - \sum_{i \Ge 0} d_i = (2^{\pNC{R_4}} - 1)\sum_{i \Ge 1} \gamma_i > 0$};
 
 \draw[-{Stealth[length=6pt, width=4.5pt]}, depNC, thick]
-  (\xS + 3.55*\wSlot, \yMid - 0.65) -- (\xS + 3.92*\wSlot, \yMid - 0.65);
+  (\xS + 3.55*\wSlot, \yMid - 0.80) -- (\xS + 3.92*\wSlot, \yMid - 0.80);
 
 \node[
   anchor=west, draw=depNC, fill=depNC, text=white,
   rounded corners=3pt, inner xsep=6pt, inner ysep=4pt,
   align=center, font=\footnotesize\bfseries
-] at (\xS + 3.96*\wSlot, \yMid - 0.65) {Overflow flag\\[-1pt](companion channel)};
+] at (\xS + 3.96*\wSlot, \yMid - 0.80) {Overflow flag\\[-1pt](companion channel)};
 
-\node[font=\normalsize\bfseries] at (7.85, 2.95) {(a) Exact digit-sum carry detection in base-$2^{\pNC{R_4}}$ ($\pNC{B_2}$-slot packing)};
+\node[font=\normalsize\bfseries] at (8.05, 3.65) {(a) Exact digit-sum carry detection in base-$2^{\pNC{R_4}}$ ($2\pNC{B_2} - 1$ convolution slots)};
 
 % ============================================================
 % Panel (b): Four-Stage Compressed Convolution Pipeline
+% (Uniform neutral slate headers to keep blue/pink strictly for parameter dependence)
 % ============================================================
 \def\yBox{0.58}
-\def\hBox{1.75}
-\def\hHead{0.50}
-\def\wBox{3.45}
-\def\gap{0.58}
-\def\xStart{0.15}
+\def\hBox{1.78}
+\def\hHead{0.48}
+\def\wBox{3.62}
+\def\gap{0.46}
+\def\xStart{0.08}
 
 \newcommand{\stagecard}[4]{%
   \pgfmathsetmacro{\xb}{#1}
@@ -113,10 +142,16 @@
   \node[align=center, font=\footnotesize] at ({\xb + \wBox/2}, {\yBox + (\hBox - \hHead)/2}) {#4};
 }
 
-\stagecard{\xStart}{Stage 1}{depN}{Pack $\pNC{B_2}$ slots \&\\geometric transform\\over $\pNC{K} \cong \F_{\pNC{p_0^4}}$}
-\stagecard{\xStart + \wBox + \gap}{Stage 2}{depNC}{Residue-class conv.\\mod $\bN{W_1}$ (carry split\\$\eta \in \{0, 1\}$ in $\pNC{K}[X]$)}
-\stagecard{\xStart + 2*\wBox + 2*\gap}{Stage 3}{depN}{Transpose array \&\\inverse geometric\\transform}
-\stagecard{\xStart + 3*\wBox + 3*\gap}{Stage 4}{depN}{Unpack base-$2^{\pNC{R_4}}$ \&\\carry check $\to$ tape\\$\pNC{\mathcal{T}_{\kC{s}}}$ + flags $\pNC{\mathcal{F}_{\kC{s}}}$}
+\stagecard{\xStart}{Stage 1}{slatehdr}{Pack $\pNC{B_2}$ slots \&\\geometric transform\\over $\pNC{K} \cong \F_{\pNC{p_0^4}}$}
+\stagecard{\xStart + \wBox + \gap}{Stage 2}{slatehdr}{Syndrome-weighted\\$\pNC{K}[X]$ conv., $\alpha \bmod \bN{W_1}$\\(carry split $\eta \in \{0, 1\}$)}
+\stagecard{\xStart + 2*\wBox + 2*\gap}{Stage 3}{slatehdr}{Transpose array \&\\inverse geometric\\transform}
+\stagecard{\xStart + 3*\wBox + 3*\gap}{Stage 4}{slatehdr}{Unpack base-$2^{\pNC{R_4}}$ \&\\carry check $\to$ tape\\$\pNC{\mathcal{T}_{\kC{s}}}$, flags $\pNC{\mathcal{F}_{\kC{s}}}$}
+
+% Per-channel sequential brace above Stages 2--4
+\draw[brace, black!70] (\xStart + \wBox + \gap + 0.06, \yBox + \hBox + 0.08)
+  -- (\xStart + 4*\wBox + 3*\gap - 0.06, \yBox + \hBox + 0.08)
+  node[midway, above=4pt, font=\footnotesize, black]
+  {processed sequentially per channel $t \in \{0, \dotsc, \pNC{B_1}\}$};
 
 \foreach \i in {0,1,2} {
   \pgfmathsetmacro{\xa}{\xStart + (\i+1)*\wBox + \i*\gap + 0.05}
@@ -124,7 +159,7 @@
   \draw[-{Stealth[length=6.5pt, width=4.5pt]}, thick] (\xa, \yBox + \hBox/2) -- (\xb, \yBox + \hBox/2);
 }
 
-\node[font=\normalsize\bfseries] at (7.85, 0.08) {(b) Four-stage compressed convolution pipeline};
+\node[font=\normalsize\bfseries] at (8.05, 0.08) {(b) Four-stage compressed convolution pipeline};
 
 \end{tikzpicture}
 \end{document}

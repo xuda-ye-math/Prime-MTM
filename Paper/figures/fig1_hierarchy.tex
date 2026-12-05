@@ -23,7 +23,7 @@
 ]
 
 % ============================================================
-% Level 1: [0, n) partitioned into R_1 segments S_0, ..., S_{R_1 - 1}
+% Level 1: [0, n) partitioned into R_1 equal segments S_0, ..., S_{R_1 - 1}
 % ============================================================
 \def\yOne{7.65}
 \def\hBar{0.82}
@@ -32,93 +32,102 @@
 
 \node[anchor=east] at (\xL - 0.25, \yOne + \hBar/2) {$[0, \pNC{n})$};
 
+% 6 cells: [1.9,4.1], [4.1,6.3], [6.3,8.3], [8.3,10.5], [10.5,12.7], [12.7,15.5]
 \draw[semithick] (\xL, \yOne) rectangle (\xR, \yOne + \hBar);
-\draw[semithick] (4.0, \yOne) -- (4.0, \yOne + \hBar);
-\draw[semithick] (6.1, \yOne) -- (6.1, \yOne + \hBar);
-\draw[semithick] (8.2, \yOne) -- (8.2, \yOne + \hBar);
+\draw[semithick] (4.1, \yOne) -- (4.1, \yOne + \hBar);
+\draw[semithick] (6.3, \yOne) -- (6.3, \yOne + \hBar);
+\draw[semithick] (8.3, \yOne) -- (8.3, \yOne + \hBar);
 \draw[semithick] (10.5, \yOne) -- (10.5, \yOne + \hBar);
 \draw[semithick] (12.7, \yOne) -- (12.7, \yOne + \hBar);
 
-% Highlighted segment S_s
-\fill[depNCfill] (8.2, \yOne) rectangle (10.5, \yOne + \hBar);
-\draw[depNC, very thick] (8.2, \yOne) rectangle (10.5, \yOne + \hBar);
+\fill[depNCfill] (8.3, \yOne) rectangle (10.5, \yOne + \hBar);
+\draw[depNC, very thick] (8.3, \yOne) rectangle (10.5, \yOne + \hBar);
 
-\node at (2.95, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{0}}}$};
-\node at (5.05, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{1}}}$};
-\node at (7.15, \yOne + \hBar/2) {$\cdots$};
-\node at (9.35, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{s}}}$};
+\node at (3.0, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{0}}}$};
+\node at (5.2, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{1}}}$};
+\node at (7.3, \yOne + \hBar/2) {$\cdots$};
+\node at (9.4, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{s}}}$};
 \node at (11.6, \yOne + \hBar/2) {$\cdots$};
 \node at (14.1, \yOne + \hBar/2) {$\pNC{\mathcal{S}_{\kC{\bN{R_1} - 1}}}$};
 
-\draw[brace] (4.03, \yOne + \hBar + 0.08) -- (6.07, \yOne + \hBar + 0.08)
+\draw[brace] (4.13, \yOne + \hBar + 0.08) -- (6.27, \yOne + \hBar + 0.08)
   node[midway, above=5pt] {$\pNC{L_1}$};
 \node[anchor=south east, font=\small] at (\xR, \yOne + \hBar + 0.14)
   {$\pNC{n} = \bN{R_1}\pNC{L_1}$ ($\bN{R_1}$ segments)};
 
 % ============================================================
-% Level 2: Segment S_s partitioned into W_3-periods
+% Level 2: Segment S_s tiled by equal W_3-periods (8 equal cells of 1.7 cm)
 % ============================================================
 \def\yTwo{5.15}
 \node[anchor=east] at (\xL - 0.25, \yTwo + \hBar/2) {$\pNC{\mathcal{S}_{\kC{s}}}$};
 
-\draw[zoom] (8.2, \yOne) -- (\xL, \yTwo + \hBar);
+\draw[zoom] (8.3, \yOne) -- (\xL, \yTwo + \hBar);
 \draw[zoom] (10.5, \yOne) -- (\xR, \yTwo + \hBar);
 
 \draw[semithick] (\xL, \yTwo) rectangle (\xR, \yTwo + \hBar);
-\foreach \k in {1,...,16} {
-  \pgfmathsetmacro{\xk}{\xL + 0.8*\k}
-  \draw[thin, black!65] (\xk, \yTwo) -- (\xk, \yTwo + \hBar);
+% 8 equal W_3-periods of width 1.7 cm (8 * 1.7 = 13.6 cm)
+\foreach \k in {1,...,7} {
+  \pgfmathsetmacro{\xk}{\xL + 1.7*\k}
+  \draw[semithick] (\xk, \yTwo) -- (\xk, \yTwo + \hBar);
 }
-% Highlight one W_3-period [7.5, 9.9]
-\fill[depNfill] (7.5, \yTwo) rectangle (9.9, \yTwo + \hBar);
-\draw[depN, very thick] (7.5, \yTwo) rectangle (9.9, \yTwo + \hBar);
-\foreach \t in {1,...,5} {
-  \pgfmathsetmacro{\xt}{7.5 + 0.4*\t}
-  \draw[depN, thin] (\xt, \yTwo + \hBar) -- (\xt, \yTwo + \hBar - 0.14);
-}
-\node at (8.7, \yTwo + \hBar/2) {$\bN{W_3}$-period};
+% Highlight single W_3-period cell #4: [1.9 + 4*1.7, 1.9 + 5*1.7] = [8.7, 10.4]
+% Better: cell #3 is [7.0, 8.7], cell #4 is [8.7, 10.4]; highlight cell #3.5? No, cell #3 [7.0, 8.7] or #4 [8.7, 10.4]!
+% Even better: 6 equal cells of 2.2667 cm? Let's use 6 equal cells of 2.2667 cm, highlighting cell #3 [8.7, 10.97]?
+% 8 equal cells of 1.7 cm is super crisp; let's highlight cell #4 [8.7, 10.4] (or #3 [7.0, 8.7] — centered right under S_s!)
+\fill[depNfill] (7.0, \yTwo) rectangle (8.7, \yTwo + \hBar);
+\draw[depN, very thick] (7.0, \yTwo) rectangle (8.7, \yTwo + \hBar);
+\node[font=\small] at (7.85, \yTwo + \hBar/2) {$\bN{W_3}$};
+\node[font=\small] at (2.75, \yTwo + \hBar/2) {$\bN{W_3}$};
+\node[font=\small] at (4.45, \yTwo + \hBar/2) {$\bN{W_3}$};
+\node at (6.15, \yTwo + \hBar/2) {$\cdots$};
+\node[font=\small] at (9.55, \yTwo + \hBar/2) {$\bN{W_3}$};
+\node at (11.25, \yTwo + \hBar/2) {$\cdots$};
+\node[font=\small] at (12.95, \yTwo + \hBar/2) {$\bN{W_3}$};
+\node[font=\small] at (14.65, \yTwo + \hBar/2) {$\bN{W_3}$};
 
-\draw[brace, depN] (7.52, \yTwo + \hBar + 0.08) -- (9.88, \yTwo + \hBar + 0.08)
-  node[midway, above=5pt, black] {$\bN{W_3} = \bN{Q} \cdot \bN{W_1}$};
+\draw[brace, depN] (7.02, \yTwo + \hBar + 0.08) -- (8.68, \yTwo + \hBar + 0.08)
+  node[midway, above=5pt, black] {$\bN{W_3} = \bN{Q}\bN{W_1}$};
 
 % ============================================================
-% Level 3: W_3-period partitioned into W_2-blocks B_j
+% Level 3: W_3-period partitioned into equal-width W_2-blocks B_j
 % ============================================================
 \def\yThree{2.65}
 \node[anchor=east] at (\xL - 0.25, \yThree + \hBar/2) {$\bN{W_3}$-period};
 
-\draw[zoom] (7.5, \yTwo) -- (\xL, \yThree + \hBar);
-\draw[zoom] (9.9, \yTwo) -- (\xR, \yThree + \hBar);
+\draw[zoom] (7.0, \yTwo) -- (\xL, \yThree + \hBar);
+\draw[zoom] (8.7, \yTwo) -- (\xR, \yThree + \hBar);
 
 \draw[semithick] (\xL, \yThree) rectangle (\xR, \yThree + \hBar);
-\draw[semithick] (4.1, \yThree) -- (4.1, \yThree + \hBar);
-\draw[semithick] (6.3, \yThree) -- (6.3, \yThree + \hBar);
-\draw[semithick] (8.2, \yThree) -- (8.2, \yThree + \hBar);
-\draw[semithick] (11.0, \yThree) -- (11.0, \yThree + \hBar);
-\draw[semithick] (13.1, \yThree) -- (13.1, \yThree + \hBar);
+% Equal-width W_2-blocks of width 2.4 cm:
+% [1.9, 4.1] (ellipsis), [4.1, 6.5] (B_{j-1}), [6.5, 8.9] (B_j), [8.9, 11.3] (B_{j+1}), [11.3, 15.5] (ellipsis)
+% Even cleaner: symmetric widths!
+% [1.9, 5.1] (3.2: ...), [5.1, 7.5] (2.4: B_{j-1}), [7.5, 9.9] (2.4: B_j), [9.9, 12.3] (2.4: B_{j+1}), [12.3, 15.5] (3.2: ...)
+\draw[semithick] (5.1, \yThree) -- (5.1, \yThree + \hBar);
+\draw[semithick] (7.5, \yThree) -- (7.5, \yThree + \hBar);
+\draw[semithick] (9.9, \yThree) -- (9.9, \yThree + \hBar);
+\draw[semithick] (12.3, \yThree) -- (12.3, \yThree + \hBar);
 
-% Highlighted W_2-block B_j [8.2, 11.0] and inner W_1-subblock [9.25, 9.95]
-\fill[depNCfill] (8.2, \yThree) rectangle (11.0, \yThree + \hBar);
-\fill[depNfill] (9.25, \yThree) rectangle (9.95, \yThree + \hBar);
-\draw[depN, very thick] (9.25, \yThree) rectangle (9.95, \yThree + \hBar);
-\draw[depNC, very thick] (8.2, \yThree) rectangle (11.0, \yThree + \hBar);
+% Highlighted W_2-block B_j = [7.5, 9.9] (width 2.4 cm), divided into 3 (odd!) exact 0.8 cm W_1-subblocks;
+% highlight middle subblock [8.3, 9.1] (since W_2 / W_1 is odd!)
+\fill[depNCfill] (7.5, \yThree) rectangle (9.9, \yThree + \hBar);
+\draw[depNC!60, thin] (8.3, \yThree) -- (8.3, \yThree + \hBar);
+\draw[depNC!60, thin] (9.1, \yThree) -- (9.1, \yThree + \hBar);
+\fill[depNfill] (8.3, \yThree) rectangle (9.1, \yThree + \hBar);
+\draw[depN, very thick] (8.3, \yThree) rectangle (9.1, \yThree + \hBar);
+\draw[depNC, very thick] (7.5, \yThree) rectangle (9.9, \yThree + \hBar);
 
-\node at (3.0, \yThree + \hBar/2) {$\pNC{\mathcal{B}_{\kC{0}}}$};
-\node at (5.2, \yThree + \hBar/2) {$\pNC{\mathcal{B}_{\kC{1}}}$};
-\node at (7.25, \yThree + \hBar/2) {$\cdots$};
-\node[font=\small] at (8.72, \yThree + \hBar/2) {$\pNC{\mathcal{B}_{\kC{j}}}$};
-\node[font=\footnotesize, depN] at (9.60, \yThree + \hBar/2) {$\bN{W_1}$};
-\node at (12.05, \yThree + \hBar/2) {$\cdots$};
-\node at (14.3, \yThree + \hBar/2) {$\cdots$};
+\node at (3.5, \yThree + \hBar/2) {$\cdots$};
+\node at (6.3, \yThree + \hBar/2) {$\pNC{\mathcal{B}_{\kC{j - 1}}}$};
+\node[font=\footnotesize, depN] at (8.7, \yThree + \hBar/2) {$\bN{W_1}$};
+\node at (11.1, \yThree + \hBar/2) {$\pNC{\mathcal{B}_{\kC{j + 1}}}$};
+\node at (13.9, \yThree + \hBar/2) {$\cdots$};
 
-\draw[brace, depNC] (8.22, \yThree + \hBar + 0.08) -- (10.98, \yThree + \hBar + 0.08)
+\draw[brace, depNC] (7.52, \yThree + \hBar + 0.08) -- (9.88, \yThree + \hBar + 0.08)
   node[midway, above=5pt, black] {verification block $\pNC{\mathcal{B}_{\kC{j}}}$};
 
-\draw[mbrace] (1.93, \yThree - 0.08) -- (4.07, \yThree - 0.08)
+\draw[mbrace] (9.93, \yThree - 0.08) -- (12.27, \yThree - 0.08)
   node[midway, below=5pt] {$\pNC{W_2}$};
-\draw[mbrace] (4.13, \yThree - 0.08) -- (6.27, \yThree - 0.08)
-  node[midway, below=5pt] {$\pNC{W_2}$};
-\node[anchor=north, font=\small] at (14.3, \yThree - 0.22)
+\node[anchor=north, font=\small] at (13.9, \yThree - 0.22)
   {$\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3}$};
 
 % ============================================================
@@ -127,45 +136,53 @@
 \def\yFour{0.05}
 \def\hBit{0.66}
 
-% Zoom lines strictly from inner W_1-subblock [9.25, 9.95] to v bar [1.9, 8.9]
-\draw[zoom] (9.25, \yThree) -- (\xL, \yFour + \hBit);
-\draw[zoom] (9.95, \yThree) -- (8.9, \yFour + \hBit);
+% Zoom lines strictly from aligned middle W_1-subblock [8.3, 9.1] to v bar [1.9, 8.57]
+\draw[zoom] (8.3, \yThree) -- (\xL, \yFour + \hBit);
+\draw[zoom] (9.1, \yThree) -- (8.57, \yFour + \hBit);
 
-% Label W_1-subblock cleanly to the right of the right zoom line (no overlap!)
-\node[anchor=west, font=\small, inner sep=1.5pt] at (10.12, \yThree - 0.42) {$\bN{W_1}$-subblock};
+% Label W_1-subblock cleanly in wide open space along right zoom line (zero clash with W_2!)
+\node[anchor=west, font=\small, inner sep=1.5pt] at (8.98, 1.50) {$\bN{W_1}$-subblock};
 
-% 1D bit vector v in F_2^{W_1}: 28 cells of width 0.25 cm ([1.9, 8.9])
-\fill[white] (\xL, \yFour) rectangle (8.9, \yFour + \hBit);
-\foreach \idx in {1, 6, 11, 12, 19, 24, 27} {
-  \pgfmathsetmacro{\xa}{\xL + 0.25*(\idx-1)}
-  \fill[depNC] (\xa, \yFour) rectangle (\xa + 0.25, \yFour + \hBit);
-  \node[white, font=\scriptsize\bfseries] at (\xa + 0.125, \yFour + \hBit/2) {$1$};
+% 1D bit vector v in F_2^{W_1}: 29 (odd & squarefree!) cells of width 0.23 cm ([1.9, 8.57])
+\fill[white] (\xL, \yFour) rectangle (8.57, \yFour + \hBit);
+\foreach \idx in {1, 6, 12, 13, 20, 25, 29} {
+  \pgfmathsetmacro{\xa}{\xL + 0.23*(\idx-1)}
+  \fill[depNC] (\xa, \yFour) rectangle (\xa + 0.23, \yFour + \hBit);
+  \node[white, font=\scriptsize\bfseries] at (\xa + 0.115, \yFour + \hBit/2) {$1$};
 }
-\foreach \k in {1,...,27} {
-  \pgfmathsetmacro{\xk}{\xL + 0.25*\k}
+\foreach \k in {1,...,28} {
+  \pgfmathsetmacro{\xk}{\xL + 0.23*\k}
   \draw[thin, black!55] (\xk, \yFour) -- (\xk, \yFour + \hBit);
 }
-\draw[depN, very thick] (\xL, \yFour) rectangle (8.9, \yFour + \hBit);
-\node[above=4pt] at (5.4, \yFour + \hBit) {$v \in \F_2^{\bN{W_1}}$};
-\node[below=4pt, font=\small] at (5.4, \yFour) {$\bN{W_1}$ bits};
+\draw[depN, very thick] (\xL, \yFour) rectangle (8.57, \yFour + \hBit);
+\node[above=4pt] at (5.235, \yFour + \hBit) {$v \in \F_2^{\bN{W_1}}$};
+\node[below=4pt, font=\small] at (5.235, \yFour) {$\bN{W_1}$ bits (odd)};
 
 % Compression arrow Phi
-\draw[-{Stealth[length=7pt, width=5pt]}, thick] (9.25, \yFour + \hBit/2) -- (10.75, \yFour + \hBit/2)
+\draw[-{Stealth[length=7pt, width=5pt]}, thick] (8.95, \yFour + \hBit/2) -- (10.25, \yFour + \hBit/2)
   node[midway, above=4pt] {$\pNC{\Phi}$};
 
-% Compressed syndrome vector Phi(v) in F_2^{B_1}: width 4.2 cm [11.1, 15.3]
-\fill[depNCfill] (11.1, \yFour) rectangle (15.3, \yFour + \hBit);
-\draw[depNC, semithick] (12.5, \yFour) -- (12.5, \yFour + \hBit);
-\draw[depNC, semithick] (13.9, \yFour) -- (13.9, \yFour + \hBit);
-\foreach \blk in {0,1,2} {
+% Compressed syndrome vector Phi(v) in F_2^{B_1}: 4 compartments with non-colliding index \ell
+% Total width 4.90 cm: [10.60, 15.50] -> cuts at 11.75, 12.90, 13.75 (widths 1.15, 1.15, 0.85, 1.75)
+\fill[depNCfill] (10.60, \yFour) rectangle (15.50, \yFour + \hBit);
+\draw[depNC, semithick] (11.75, \yFour) -- (11.75, \yFour + \hBit);
+\draw[depNC, semithick] (12.90, \yFour) -- (12.90, \yFour + \hBit);
+\draw[depNC, semithick] (13.75, \yFour) -- (13.75, \yFour + \hBit);
+% 4 internal ticks (= 5 bits = R_2 bits since 29 <= 2^5 - 1) inside each concrete compartment
+\foreach \xblk/\wblk in {10.60/1.15, 11.75/1.15, 13.75/1.75} {
   \foreach \t in {1,...,4} {
-    \pgfmathsetmacro{\xt}{11.1 + 1.4*\blk + 0.28*\t}
+    \pgfmathsetmacro{\xt}{\xblk + \wblk*\t/5}
     \draw[depNC, thin] (\xt, \yFour) -- (\xt, \yFour + 0.14);
   }
 }
-\draw[depNC, very thick] (11.1, \yFour) rectangle (15.3, \yFour + \hBit);
-\node[above=4pt] at (13.2, \yFour + \hBit) {$\pNC{\Phi}(v) \in \F_2^{\pNC{B_1}}$};
-\draw[mbrace, depNC] (11.12, \yFour - 0.08) -- (15.28, \yFour - 0.08)
+\node[font=\scriptsize] at (11.175, \yFour + \hBit/2 + 0.04) {$\ell\!=\!0$};
+\node[font=\scriptsize] at (12.325, \yFour + \hBit/2 + 0.04) {$\ell\!=\!1$};
+\node at (13.325, \yFour + \hBit/2) {$\cdots$};
+\node[font=\scriptsize] at (14.625, \yFour + \hBit/2 + 0.04) {$\ell\!=\!2\pNC{R_3}\!-\!1$};
+\draw[depNC, very thick] (10.60, \yFour) rectangle (15.50, \yFour + \hBit);
+
+\node[above=4pt] at (13.05, \yFour + \hBit) {$\pNC{\Phi}(v) \in \F_2^{\pNC{B_1}}$};
+\draw[mbrace, depNC] (10.62, \yFour - 0.08) -- (15.48, \yFour - 0.08)
   node[midway, below=5pt, font=\small, black] {$2\pNC{R_3}$ elements in $\bN{F} \cong \F_{2^{\bN{R_2}}}$ ($\pNC{B_1} = 2\bN{R_2}\pNC{R_3}$)};
 
 \end{tikzpicture}

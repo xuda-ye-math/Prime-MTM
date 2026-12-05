@@ -84,23 +84,22 @@
   \node[below left=2pt, font=\small] at (0,0) {$0$};
 
   % Clean non-overlapping labels on left plot
-  \node[font=\footnotesize, rotate=26.565, anchor=south] at (2.15*\u, 5.42*\u)
+  \node[font=\footnotesize, rotate=26.565, anchor=south] at (2.15*\u, 5.45*\u)
     {$a^2 = 2b^2 + (s+1)\pNC{L_1}$};
-  \node[font=\footnotesize, rotate=26.565, anchor=north] at (2.55*\u, 3.85*\u)
+  \node[font=\footnotesize, rotate=26.565, anchor=north] at (2.35*\u, 3.72*\u)
     {$a^2 = 2b^2 + s\pNC{L_1}$};
-  \node[font=\small, anchor=west] at (8.10*\u, 8.32*\u) {$a^2 = 4b^2$};
+  \node[font=\footnotesize, rotate=45, anchor=south] at (1.35*\u, 1.48*\u) {$a^2 = 4b^2$};
 
   \draw[brace, depN] (0.08*\u, 7.12*\u) -- (4.86*\u, 7.12*\u)
     node[midway, above=5pt, align=center, font=\footnotesize, black]
     {Off-diagonal shifted\\convolutions ($a > 2b$)};
 
-  % Cleanly positioned strictly left of dashed line x = 5 u
   \node[align=center, font=\small, fill=grayfill, fill opacity=0.85, text opacity=1, inner sep=2pt]
-    at (3.25*\u, 1.50*\u) {$a^2 < 4b^2$\\(forbidden)};
+    at (3.25*\u, 1.45*\u) {$a^2 < 4b^2$\\(forbidden)};
 \end{scope}
 
 % ============================================================
-% Right panel: Zoom-in of [y_s, (2s+2) L_1)^2 with h x h dyadic split
+% Right panel: Zoom-in of [y_s, (2s+2) L_1)^2 with h x h dyadic split (h = 8)
 % ============================================================
 \def\xG{8.85}
 \def\yG{0.45}
@@ -139,11 +138,17 @@
     \draw[thin, black!60] (0, \k*\sC) -- (8*\sC, \k*\sC);
   }
 
-  % Slope-1/2 lines of constant w = 2 sigma - sigma' - 1
-  \draw[depN, thick, densely dashdotted] (0, 5.5*\sC) -- (4*\sC, 7.5*\sC);
-  \draw[depN, thick, densely dashdotted] (0, 4.5*\sC) -- (4*\sC, 6.5*\sC);
+  % Exact slope-1/2 lines of constant integer w = 2 sigma - sigma' - 1 through cell centers:
+  % y = 0.5 x + (w + 1.5)/2:
+  %   w = 9 -> (0, 5.25) to (4, 7.25) passing through centers (0.5, 5.5) and (2.5, 6.5)
+  %   w = 7 -> (0, 4.25) to (4, 6.25) passing through centers (0.5, 4.5) and (2.5, 5.5)
+  \draw[depN, thick, densely dashdotted] (0, 5.25*\sC) -- (4*\sC, 7.25*\sC);
+  \draw[depN, thick, densely dashdotted] (0, 4.25*\sC) -- (4*\sC, 6.25*\sC);
+  \foreach \cx/\cy in {0.5/5.5, 2.5/6.5, 0.5/4.5, 2.5/5.5} {
+    \fill[depN] (\cx*\sC, \cy*\sC) circle (1.7pt);
+  }
   \node[font=\scriptsize, rotate=26.565, fill=depNfill, inner sep=1pt]
-    at (2.0*\sC, 6.55*\sC) {$w = 2\sigma - \sigma' - 1$};
+    at (2.0*\sC, 6.62*\sC) {$w = 2\sigma - \sigma' - 1$};
 
   % Dyadic block borders
   \draw[depN, very thick] (0, 4*\sC) rectangle (4*\sC, 8*\sC);
@@ -159,10 +164,11 @@
   \node[below=5pt, font=\normalsize] at (4*\sC, 0) {$\sigma'$};
   \node[left=5pt, font=\normalsize] at (0, 4*\sC) {$\sigma$};
 
+  % L_2 width brace on bottom-left, height brace cleanly on right edge (zero zoom-line proximity!)
   \draw[mbrace] (0.04, -0.07) -- (\sC - 0.04, -0.07)
     node[midway, below=4pt, font=\footnotesize] {$\pNC{L_2}$};
-  \draw[brace] (-0.07, 0.04) -- (-0.07, \sC - 0.04)
-    node[midway, left=4pt, font=\footnotesize] {$\pNC{L_2}$};
+  \draw[mbrace] (8*\sC + 0.07, 0.04) -- (8*\sC + 0.07, \sC - 0.04)
+    node[midway, right=4pt, font=\footnotesize] {$\pNC{L_2}$};
 
   \node[
     draw=black!75, fill=white, rounded corners=3pt,

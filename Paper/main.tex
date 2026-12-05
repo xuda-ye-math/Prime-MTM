@@ -105,7 +105,7 @@ A deterministic MTM has a fixed finite alphabet and a fixed number of one-dimens
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.96\linewidth]{figures/fig0_mtm.pdf}
-\caption{Multitape Turing machine model of Definition~\ref{def:mtm}: a finite-state control with fixed state set $Q$ and finite alphabet $\Sigma$ operates a read-only input tape holding $N \Ge 2$ in binary, a fixed number $k$ of read-write work tapes whose visited cells determine the working space, and a write-only output tape emitting either ascending binary primes ($\Theta(N)$ bits) or gap-encoded primes ($O(N \log\log N / \log N)$ bits).}
+\caption{Multitape Turing machine model of Definition~\ref{def:mtm}: a finite-state control with fixed state set $Q$ and finite alphabet $\Sigma$ operates a read-only input tape holding $N \Ge 2$ in binary, a fixed number $r$ of read-write work tapes whose visited cells determine the working space, and a write-only output tape emitting either ascending binary primes ($\Theta(N)$ bits) or gap-encoded primes ($O(N \log\log N / \log N)$ bits).}
 \label{fig:mtm}
 \end{figure}
 
@@ -242,7 +242,7 @@ $\bN{W_3}$ & least odd primorial with $\bN{W_3} \Ge \exp(20 \bN{N_2} \bN{N_3})$ 
 $\bN{Q}, \rho(U)$ & quotient $\bN{Q} := \bN{W_3} / \bN{W_1}$ in \eqref{eq:params} and quadratic-residue count $\rho(U)$ in \eqref{eq:rho-def} \\
 $\bN{R_1}, \bN{R_2}, \pNC{R_3}, \pNC{R_4}$ & $\Theta(\bN{N_2})$ parameters: segment count, degree of $\bN{F}$, crowding threshold, and guard bits in \eqref{eq:params} and \eqref{eq:param-scales} \\
 $\pNC{B_1}, \pNC{B_2}, \pNC{B_3}$ & syndrome width $\pNC{B_1}$ and packing height $\pNC{B_2}$ in \eqref{eq:params}, and Kronecker slice width $\pNC{B_3}$ in \eqref{eq:B3-def} \\
-$\pNC{L_1}, \pNC{n}, \pNC{\mathcal{S}_{\kC{s}}}, \pNC{\mathcal{B}_{\kC{j}}}$ & segment length $\pNC{L_1}$ and aligned bound $\pNC{n} = \bN{R_1} \pNC{L_1}$ in \eqref{eq:params}, segment $\pNC{\mathcal{S}_{\kC{s}}}$ in \eqref{eq:segments}, and $\pNC{W_2}$-block $\pNC{\mathcal{B}_{\kC{j}}}$ in Lemma~\ref{lem:crowded-aks} \\
+$\pNC{L_1}, \pNC{n}, \pNC{\mathcal{S}_{\kC{s}}}, \pNC{\mathcal{B}_{\kC{j}}}$ & segment length $\pNC{L_1}$ and aligned bound $\pNC{n} = \bN{R_1} \pNC{L_1}$ in \eqref{eq:params}, segment $\pNC{\mathcal{S}_{\kC{s}}}$ and $\pNC{W_2}$-block $\pNC{\mathcal{B}_{\kC{j}}}$ in \eqref{eq:segments} \\
 $\bN{K_0}, \pNC{L_0}$ & recursive segment count $\bN{K_0}$ in \eqref{eq:K-max} and segment length $\pNC{L_0}$ in \eqref{eq:L0-def} (Theorem~\ref{thm:linear}) \\
 \midrule
 \multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{fields, generating functions, and data streams}} \\
@@ -393,10 +393,11 @@ Define the quotient $\bN{Q}$, the $\Theta(\bN{N_2})$-scale parameters $\bN{R_1},
     \pNC{n} &:= \bN{R_1} \pNC{L_1}.
   \end{aligned}
 \end{equation}
-Then $\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3} \mid \pNC{L_1} \mid \pNC{n}$, and the interval $[0, \pNC{n})$ decomposes into $\bN{R_1}$ disjoint segments
+Then $\bN{W_1} \mid \pNC{W_2} \mid \bN{W_3} \mid \pNC{L_1} \mid \pNC{n}$, and the interval $[0, \pNC{n})$ decomposes into $\bN{R_1}$ disjoint segments and $\pNC{n} / \pNC{W_2}$ disjoint verification blocks
 \begin{equation}
 \label{eq:segments}
-  \pNC{\mathcal{S}_{\kC{s}}} := [s \pNC{L_1}, (s + 1) \pNC{L_1}), \qquad 0 \Le s < \bN{R_1}.
+  \pNC{\mathcal{S}_{\kC{s}}} := [s \pNC{L_1}, (s + 1) \pNC{L_1}) \quad (0 \Le s < \bN{R_1}), \qquad
+  \pNC{\mathcal{B}_{\kC{j}}} := [j \pNC{W_2}, (j + 1) \pNC{W_2}) \quad (0 \Le j < \pNC{n} / \pNC{W_2}).
 \end{equation}
 Moreover, $\pNC{n} = (1 + o(1)) \bN{N}$, and \eqref{eq:W1-W2} and \eqref{eq:params} give
 \begin{equation}
@@ -540,7 +541,7 @@ Call a $\bN{W_1}$-block $[i \bN{W_1}, (i + 1) \bN{W_1}) \subset [\sqrt{\pNC{n}},
 
 \begin{lemma}
 \label{lem:crowded-aks}
-The number of blocks $\pNC{\mathcal{B}_{\kC{j}}} := [j \pNC{W_2}, (j + 1) \pNC{W_2}) \subset [\sqrt{\pNC{n}}, \pNC{n})$ containing a crowded $\bN{W_1}$-block is
+The number of $\pNC{W_2}$-blocks $\pNC{\mathcal{B}_{\kC{j}}} \subset [\sqrt{\pNC{n}}, \pNC{n})$ in \eqref{eq:segments} containing a crowded $\bN{W_1}$-block is
 \begin{equation*}
   O\biggl(\frac{\pNC{n}}{\bN{W_1}} \bN{N_1^{\kC{-(3} \pNC{c} \kC{+ 15)}}} + \pNC{n^{\kC{2/3 + o(1)}}}\biggr).
 \end{equation*}
@@ -827,7 +828,7 @@ We now evaluate the compressed indicator of odd square-primes $A$ on each segmen
 \label{prop:compressed-A}
 Given the pre-sorted list of higher-power triples $(m, p, \nu)$ with $m \Ge 1$ odd, $p \Ge 3$ prime, $\nu \Ge 2$, and $m^2 p^\nu \in \pNC{\mathcal{S}_{\kC{s}}}$, and with $\bN{R_1}, \pNC{L_1}, \pNC{B_1}$ from \eqref{eq:params}, a deterministic MTM can compute for any segment $\pNC{\mathcal{S}_{\kC{s}}}$ with $0 \Le s < \bN{R_1}$ a compressed $\bN{W_1}$-block tape $\pNC{\mathcal{T}_{\kC{s}}}$ of length $(\pNC{L_1} / \bN{W_1}) \pNC{B_1} = O(\bN{N} \bN{N_2} / \bN{N_1})$ bits together with a sorted list $\pNC{\mathcal{F}_{\kC{s}}}$ of flagged $\pNC{W_2}$-block indices inside $\pNC{\mathcal{S}_{\kC{s}}}$ such that:
 \begin{enumerate}
-  \item[\textup{(a)}] for every $j \notin \pNC{\mathcal{F}_{\kC{s}}}$ with $\pNC{\mathcal{B}_{\kC{j}}} \subset \pNC{\mathcal{S}_{\kC{s}}}$ (as in Lemma~\ref{lem:crowded-aks}) and every $\bN{W_1}$-subblock $i$ inside $\pNC{\mathcal{B}_{\kC{j}}}$, the corresponding $\pNC{B_1}$-bit field of $\pNC{\mathcal{T}_{\kC{s}}}$ equals $\pNC{\Phi}\bigl((A(i \bN{W_1} + u))_{u=0}^{\bN{W_1} - 1}\bigr)$ in \eqref{eq:Phi};
+  \item[\textup{(a)}] for every $j \notin \pNC{\mathcal{F}_{\kC{s}}}$ with $\pNC{\mathcal{B}_{\kC{j}}} \subset \pNC{\mathcal{S}_{\kC{s}}}$ in \eqref{eq:segments} and every $\bN{W_1}$-subblock $i$ inside $\pNC{\mathcal{B}_{\kC{j}}}$, the corresponding $\pNC{B_1}$-bit field of $\pNC{\mathcal{T}_{\kC{s}}}$ equals $\pNC{\Phi}\bigl((A(i \bN{W_1} + u))_{u=0}^{\bN{W_1} - 1}\bigr)$ in \eqref{eq:Phi};
   \item[\textup{(b)}] across all $0 \Le s < \bN{R_1}$, the combined overflow count satisfies
   \begin{equation}
   \label{eq:overflow-count}
@@ -846,7 +847,7 @@ Given the pre-sorted list of higher-power triples $(m, p, \nu)$ with $m \Ge 1$ o
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_conv_carry.pdf}
-\caption{Exact digit-sum carry detection and compressed convolution. (a)~Base-$2^{\pNC{R_4}}$ slot packing of Lemma~\ref{lem:carry} and \eqref{eq:carry}, contrasting the carry-free case ($\sum_{j \Ge 0} d_j = E$) with a slot overflow ($C_j \Ge 2^{\pNC{R_4}}$) propagating a carry $\gamma_{j+1} \Ge 1$ that is detected on the companion channel. (b)~Four-stage pipeline of Lemma~\ref{lem:single-conv} producing the compressed syndrome tape $\pNC{\mathcal{T}_{\kC{s}}}$ and overflow flag list $\pNC{\mathcal{F}_{\kC{s}}}$ of Proposition~\ref{prop:compressed-A}.}
+\caption{Exact digit-sum carry detection and compressed convolution. (a)~Base-$2^{\pNC{R_4}}$ packing across the $2 \pNC{B_2} - 1$ convolution slots of Lemma~\ref{lem:carry} and \eqref{eq:carry}, contrasting the carry-free case ($\sum_{i \Ge 0} d_i = E$) with a slot overflow ($C_j \Ge 2^{\pNC{R_4}}$) propagating a carry $\gamma_{j+1} \Ge 1$ that is detected on the companion channel. (b)~Four-stage pipeline of Lemma~\ref{lem:single-conv}, with Stages~2--4 executed sequentially per channel $t \in \{0, \dotsc, \pNC{B_1}\}$, producing the compressed syndrome tape $\pNC{\mathcal{T}_{\kC{s}}}$ and overflow flag list $\pNC{\mathcal{F}_{\kC{s}}}$ of Proposition~\ref{prop:compressed-A}.}
 \label{fig:conv-carry}
 \end{figure}
 
@@ -864,7 +865,7 @@ For $s \Ge 1$ and $j \Le 2 s - 2$, we have $(2 s + j) \pNC{L_1} / 2 \Ge (j + 1) 
 \end{equation*}
 gives $a^2 - 2 b^2 = (s - 1/2) \pNC{L_1} + \tilde{a} + \tilde{b}$, a shifted convolution of length $m = 2 \pNC{L_1}$ with shift $x_0 = (s - 1 / 2) \pNC{L_1} > 0$. Because $\pNC{B_2} \bN{W_3} \mid x_0$ by \eqref{eq:params}, this case is handled by Lemma~\ref{lem:single-conv}.
 
-For the remaining indices $j \in \{2 s - 1, 2 s, 2 s + 1\} \cap \Z_{\Ge 0}$, set $\pNC{y_{\kC{s}}} := \max(0, 2 s - 1) \pNC{L_1}$ (see Figure~\ref{fig:h3-geometry}). Then both $a^2$ and $4 b^2$ lie in $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})$, an interval of length $2 \pNC{L_1}$ or $3 \pNC{L_1}$. Set $\bN{h} := 2^{\lceil 5 \log_2 \bN{\widehat{N}_1} \rceil}$ and let $\pNC{L_2}$ be the smallest multiple of $2 \pNC{B_2} \bN{W_3}$ with $\bN{h} \pNC{L_2} \Ge (2 s + 2) \pNC{L_1} - \pNC{y_{\kC{s}}}$. By \eqref{eq:Nhat}, \eqref{eq:W-est}, \eqref{eq:param-scales}, and \eqref{eq:B3-def}, $\bN{h} \in [\bN{N_1^5}, 3 \bN{N_1^5})$ and
+For the indices $j \in \{2 s - 1, 2 s, 2 s + 1\} \cap \Z_{\Ge 0}$, set $\pNC{y_{\kC{s}}} := \max(0, 2 s - 1) \pNC{L_1}$ (see Figure~\ref{fig:h3-geometry}). Then both $a^2$ and $4 b^2$ lie in $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})$, an interval of length $2 \pNC{L_1}$ or $3 \pNC{L_1}$. Set $\bN{h} := 2^{\lceil 5 \log_2 \bN{\widehat{N}_1} \rceil}$ and let $\pNC{L_2}$ be the smallest multiple of $2 \pNC{B_2} \bN{W_3}$ with $\bN{h} \pNC{L_2} \Ge (2 s + 2) \pNC{L_1} - \pNC{y_{\kC{s}}}$. By \eqref{eq:Nhat}, \eqref{eq:W-est}, \eqref{eq:param-scales}, and \eqref{eq:B3-def}, $\bN{h} \in [\bN{N_1^5}, 3 \bN{N_1^5})$ and
 \begin{equation}
 \label{eq:J1-size}
   \pNC{L_2} \asymp \frac{\pNC{L_1}}{\bN{N_1^5}}, \qquad \pNC{J_1} := \frac{2 \pNC{L_2}}{\pNC{B_2} \bN{W_3}} - 1 = \Theta\biggl(\frac{\pNC{L_2} \pNC{R_4}}{\bN{N_1} \bN{W_3}}\biggr), \qquad \sqrt{\bN{N}} \Le 7 \pNC{J_1} \pNC{B_3} = O(\pNC{n} \bN{N_1}).
@@ -939,7 +940,7 @@ bit operations, completing the proof.
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_h3_geometry.pdf}
-\caption{Geometric decomposition of the $(4 b^2, a^2)$-plane for $H_3(x) = \sum_{a \Ge 2 b} x^{a^2 - 2 b^2}$ restricted to segment $\pNC{\mathcal{S}_{\kC{s}}}$ ($s = 3$ shown). Left: vertical cut at $4 b^2 = \pNC{y_{\kC{s}}} = (2 s - 1) \pNC{L_1}$ separating off-diagonal shifted convolutions ($4 b^2 < \pNC{y_{\kC{s}}}$, above the diagonal $a^2 = 4 b^2$) from the near-diagonal square $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})^2$. Right: dyadic partition of the $\bN{h} \times \bN{h}$ grid of $\pNC{L_2} \times \pNC{L_2}$ sub-blocks ($\bN{h} = 8$ shown) into off-diagonal dyadic squares ($\sigma' < \sigma$) grouped along constant-$w$ lines $w = 2 \sigma - \sigma' - 1$ in \eqref{eq:h3-shift} and diagonal blocks ($\sigma' = \sigma$).}
+\caption{Geometric decomposition of the $(4 b^2, a^2)$-plane for $H_3(x) = \sum_{a \Ge 2 b} x^{a^2 - 2 b^2}$ restricted to segment $\pNC{\mathcal{S}_{\kC{s}}}$ ($s = 3$ shown). Left: vertical cut at $4 b^2 = \pNC{y_{\kC{s}}} = (2 s - 1) \pNC{L_1}$ separating off-diagonal shifted convolutions ($4 b^2 < \pNC{y_{\kC{s}}}$, above the diagonal $a^2 = 4 b^2$) from the near-diagonal square $[\pNC{y_{\kC{s}}}, (2 s + 2) \pNC{L_1})^2$. Right: dyadic partition of the $\bN{h} \times \bN{h}$ grid of $\pNC{L_2} \times \pNC{L_2}$ subblocks ($\bN{h} = 8$ shown) into off-diagonal dyadic squares ($\sigma' < \sigma$) grouped along constant-$w$ lines $w = 2 \sigma - \sigma' - 1$ in \eqref{eq:h3-shift} and diagonal blocks ($\sigma' = \sigma$), with output sums clipped to $\pNC{\mathcal{S}_{\kC{s}}}$ in Stage~4.}
 \label{fig:h3-geometry}
 \end{figure}
 
@@ -1330,7 +1331,7 @@ Finally, consume the resulting gap stream \eqref{eq:gap-delta} under the same ha
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig4_recursive_elim.pdf}
-\caption{Self-recursive odd-square elimination $\pNC{\mathsf{Rec}}(X, L, M)$ in the proof of Theorem~\ref{thm:linear}. Top: partition of $[0, \bN{K_0} \pNC{L_0})$ into the base prime tape $[0, 2 \pNC{L_0})$ and segments $\mathcal{I} = [s \pNC{L_0}, (s + 1) \pNC{L_0})$. Middle: split between large odd multipliers $a \Ge \bN{A_{\kC{M}}}$ processed in a single amortized pass over $[0, 2 \pNC{L_0})$ via Proposition~\ref{prop:elim} and small odd multipliers $a \in [3, \bN{A_{\kC{M}}})$ mapped to non-straddling aligned intervals $\mathcal{I}_a \supset [X / a^2, (X + L) / a^2)$, evaluated recursively and merged via Lemma~\ref{lem:merge}. Bottom: contiguous stack-tape layout across recursion depths $d = 0, 1, \dotsc, \lceil \log_9 \bN{K_0} \rceil$.}
+\caption{Self-recursive odd-square elimination $\pNC{\mathsf{Rec}}(X, L, M)$ in the proof of Theorem~\ref{thm:linear}. Top: partition of $[0, \bN{K_0} \pNC{L_0})$ into the base prime tape $[0, 2 \pNC{L_0})$ and segments $\mathcal{I} = [s \pNC{L_0}, (s + 1) \pNC{L_0})$ ($2 \Le s < \bN{K_0}$). Middle: split between large odd multipliers $a \Ge \bN{A_{\kC{M}}}$ processed in a single amortized pass over $[0, 2 \pNC{L_0})$ via Proposition~\ref{prop:elim} and small odd multipliers $a \in [3, \bN{A_{\kC{M}}})$ mapped to non-straddling aligned intervals $\mathcal{I}_a \supset [X / a^2, (X + L) / a^2)$, which are either read from the base prime tape ($X_a + L_a \Le 2 \pNC{L_0}$) or evaluated recursively ($X_a \Ge 2 \pNC{L_0}$), then clipped, scaled by $a^2$, and merged via Lemma~\ref{lem:merge}. Bottom: contiguous stack-tape layout across recursion depths $d = 0, 1, \dotsc, \lceil \log_9 \bN{K_0} \rceil$.}
 \label{fig:recursive-elim}
 \end{figure}
 
