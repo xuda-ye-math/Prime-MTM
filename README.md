@@ -9,7 +9,7 @@ $$\sum_{p \le N} \bigl(\lfloor \log_2 p \rfloor + 1\bigr) = (\log_2 e + o(1)) N 
 imposing an $\Omega(N)$ step lower bound on any fixed-alphabet multitape Turing machine (MTM). This repository contains the paper, a self-contained modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) exposition (`Pseudo-Proofs/`), and the accompanying Lean 4 formalization showing that a fixed-tape deterministic MTM matches this lower bound while using sublinear working space:
 
 - **Theorem 1 (Optimal Binary Prime Enumeration):** A deterministic MTM enumerates all primes $p \le N$ in ascending binary order in worst-case bit time $\Theta(N)$ and worst-case working space $O\bigl((N / \log N) \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr) = o(N / \log N)$ bits (fewer than one bit per prime on average).
-- **Theorem 2 (Strictly Sublinear Gap-Encoded Enumeration):** Under stripped binary gap-encoded output $(2;\, p_2 - p_1,\, p_3 - p_2,\, \dots)$, the same framework runs in worst-case bit time $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$ and worst-case working space $O(N \log\log N / \log N)$ bits.
+- **Theorem 2 (Strictly Sublinear Gap-Encoded Enumeration):** Under stripped binary gap-encoded output $(2; p_2 - p_1, p_3 - p_2, \dots)$, the same framework runs in worst-case bit time $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$ and worst-case working space $O(N \log\log N / \log N)$ bits.
 
 The construction combines Harvey's binary quadratic-form generating functions, evaluation over a quartic extension $K \cong \mathbb{F}_{p_0^4}$ via OpenAI's September 23, 2026 sub-$n\log n$ deterministic integer multiplication theorem ($\kappa = 2^{-182}$), exact base-$2^{R_4}$ digit-sum carry detection, deterministic batch prime counting at decoupled spacing, table-free characteristic-two syndrome decoding, and amortized gap-encoded square-multiple elimination.
 
@@ -91,7 +91,7 @@ $$\sum_{p \le N} \bigl(\lfloor \log_2 p \rfloor + 1\bigr) = (\log_2 e + o(1)) N 
 这为任意固定字母表的多带图灵机（MTM）施加了 $\Omega(N)$ 步的时间下界。本仓库包含相应的学术论文、基于 [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) 格式撰写的自包含模块化证明（`Pseudo-Proofs/`）以及配套 Lean 4 形式化验证代码，证明存在一台固定带数的确定性 MTM，在保持次线性工作空间的同时达到该最优时间下界：
 
 - **定理 1（最优二进制素数枚举）：** 存在一台确定性 MTM，能够按升序以二进制形式枚举所有素数 $p \le N$，最坏情况比特时间复杂度为 $\Theta(N)$，最坏情况工作空间复杂度为 $O\bigl((N / \log N) \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr) = o(N / \log N)$ 比特（平均每个素数不到 1 比特工作空间）。
-- **定理 2（严格次线性差分编码枚举）：** 若采用省略前导零的二进制相邻素数差编码输出 $(2;\, p_2 - p_1,\, p_3 - p_2,\, \dots)$，同一框架的最坏情况比特时间复杂度为 $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$，最坏情况工作空间复杂度为 $O(N \log\log N / \log N)$ 比特。
+- **定理 2（严格次线性差分编码枚举）：** 若采用省略前导零的二进制相邻素数差编码输出 $(2; p_2 - p_1, p_3 - p_2, \dots)$，同一框架的最坏情况比特时间复杂度为 $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$，最坏情况工作空间复杂度为 $O(N \log\log N / \log N)$ 比特。
 
 算法构造结合了 Harvey 的二元二次型生成函数、基于 OpenAI（2026 年 9 月 23 日）亚 $n \log n$ 确定性整数乘法定理（$\kappa = 2^{-182}$）的四次扩域 $K \cong \mathbb{F}_{p_0^4}$ 求值、精确的 $2^{R_4}$ 进制数位和进位检测、解耦间距下的确定性批量素数计数、无表特征 2 伴随式解码，以及均摊的差分编码平方倍数消除。
 
