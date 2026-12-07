@@ -37,11 +37,11 @@ By part 1 of [table_free_decode](decoding_elim.md#decoding_elim::lem::table_free
 <a id="main_theorems::thm::gap_sublinear"></a>`thm::gap_sublinear` << [mtm_model::def::mtm](mtm_model.md#mtm_model::def::mtm), [mtm_model::def::output_formats](mtm_model.md#mtm_model::def::output_formats), [mtm_model::as::harvey_identity](mtm_model.md#mtm_model::as::harvey_identity), [mtm_model::as::sub_nlogn_mul](mtm_model.md#mtm_model::as::sub_nlogn_mul)
 
 **Theorem (Sublinear Gap-Encoded Prime Enumeration).**
-There exists a deterministic MTM<sup>[mtm](mtm_model.md#mtm_model::def::mtm)</sup> that, given $N \geqslant 2$ in binary, writes the ascending gap-encoded prime stream<sup>[output_formats](mtm_model.md#mtm_model::def::output_formats)</sup> for all primes $p \leqslant N$ in worst-case bit time
+There exists a deterministic MTM<sup>[mtm](mtm_model.md#mtm_model::def::mtm)</sup> that, given $N \geqslant 2$ in binary, outputs the ascending gap-encoded prime stream<sup>[output_formats](mtm_model.md#mtm_model::def::output_formats)</sup> $(2, p_2 - p_1, p_3 - p_2, \dotsc)$ for all primes $p_1 = 2 < p_2 < \dotsb \leqslant N$ with worst-case cost
 $$
-O\!\left(N \exp\!\left(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\right)\right)
+\text{time } O\!\left(N \exp\!\left(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\right)\right) \text{ bit operations}, \qquad
+\text{space } O\!\left(\frac{N \log\log N}{\log N}\right) \text{ bits.}
 $$
-and worst-case working space $O(N \log\log N / \log N)$ bits.
 
 **Proof.**
 
@@ -124,7 +124,7 @@ define the deterministic recursive procedure $\mathsf{Rec}(X, L, M)$ outputting 
 There exists a deterministic MTM<sup>[mtm](mtm_model.md#mtm_model::def::mtm)</sup> that, given $N \geqslant 2$ in binary, enumerates all primes $p \leqslant N$ in ascending binary order<sup>[output_formats](mtm_model.md#mtm_model::def::output_formats)</sup> with worst-case cost
 $$
 \text{time } \Theta(N) \text{ bit operations}, \qquad
-\text{working space } O\!\left(\frac{N}{\log N} \exp\!\left(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\right)\right) \text{ bits.}
+\text{space } O\!\left(\frac{N}{\log N} \exp\!\left(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\right)\right) \text{ bits.}
 $$
 
 **Proof.**

@@ -148,7 +148,7 @@ Fix $[X, X') \subset [n_0, n)$<sup>[dyadic_bands](#decoding_elim::def::dyadic_ba
 Given $\mathcal{P}$ and the compressed $W_1$-block tape for $[X, X')$, a deterministic MTM<sup>[mtm](mtm_model.md#mtm_model::def::mtm)</sup> XORs $\phi(a^2 p \bmod W_1)$<sup>[syndrome_map](moduli_syndrome.md#moduli_syndrome::def::syndrome_map)</sup> into the $W_1$-block encoding of every odd square multiple $a^2 p \in [X, X')$ with $a \geqslant A_0$ odd and $p \geqslant 3$ prime with worst-case cost
 $$
 \text{time } O\!\left(\frac{X N_2}{A_0 N_1} + \frac{\Delta N_2^3}{N_1}\right) \text{ bit operations}, \qquad
-\text{working space } O\!\left(\frac{\Delta N_2}{N_1} + \frac{\Delta B_1}{W_1}\right) \text{ bits.}
+\text{space } O\!\left(\frac{\Delta N_2}{N_1} + \frac{\Delta B_1}{W_1}\right) \text{ bits.}
 $$
 
 **Proof.**

@@ -12,13 +12,13 @@ This foundational module specifies the deterministic multitape Turing machine (M
 <a id="mtm_model::def::mtm"></a>`def::mtm`
 
 **Definition (Deterministic Multitape Turing Machine).**
-A *deterministic multitape Turing machine* (MTM) has a fixed finite state set $Q$, a fixed finite tape alphabet $\Sigma$, and a fixed number of one-dimensional tapes:
+A *deterministic multitape Turing machine* (MTM) has a fixed finite state set $Q$, a fixed finite tape alphabet $\Sigma$, and a fixed number of two-way infinite one-dimensional tapes:
 
 1. a read-only input tape holding an integer $N \geqslant 2$ in binary without leading zeros;
 2. a fixed number $r \geqslant 1$ of read-write work tapes;
 3. a write-only output tape.
 
-In each step, every tape head moves by an offset in $\{-1, 0, +1\}$ (with the output head moving non-negatively) and reads or writes a single symbol in $\Sigma$, transferring $O(1)$ bits. The *worst-case bit time* is the maximum number of steps until halting with the required output on the output tape, and the *worst-case working space* is the maximum total number of tape cells visited across all $r$ read-write work tapes, excluding the input and output tapes.
+In each step, every tape head moves by an offset in $\{-1, 0, +1\}$ and reads or writes a single symbol in $\Sigma$, transferring $O(1)$ bits. The *output* is the string on the output tape at halting, read from left to right, and the machine may write the cells of the output tape in any order. The *worst-case bit time* is the maximum number of steps until halting with the required output on the output tape, and the *worst-case working space* is the maximum total number of tape cells visited across all $r$ read-write work tapes, excluding the input and output tapes.
 
 <p align="center">
   <img src="figures/fig0_mtm.png" alt="Multitape Turing machine model" width="1200" />
@@ -37,8 +37,8 @@ In each step, every tape head moves by an offset in $\{-1, 0, +1\}$ (with the ou
 **Definition (Binary and Gap-Encoded Prime Output Streams).**
 Given $N \geqslant 2$, let $p_1 = 2 < p_2 = 3 < \dotsb < p_{\pi(N)} \leqslant N$ be all primes up to $N$, where $\pi(N)$ is the prime-counting function and $\vartheta(N) := \sum_{p \leqslant N} \log p$ is the first Chebyshev function.
 
-1. *(Ascending binary prime list.)* The *binary prime output* writes $p_1, p_2, \dotsc, p_{\pi(N)}$ in ascending order in binary without leading zeros, separated by a fixed delimiter symbol in $\Sigma$.
-2. *(Gap-encoded prime stream.)* The *gap-encoded prime stream* writes the initial prime $2$ followed by the consecutive prime gaps $(2;\, p_2 - p_1, p_3 - p_2, \dotsc, p_{\pi(N)} - p_{\pi(N) - 1})$ in binary with leading zeros omitted, separated by a fixed delimiter symbol.
+1. *(Ascending binary prime list.)* The *binary prime output* is the string listing $p_1, p_2, \dotsc, p_{\pi(N)}$ from left to right in ascending order in binary without leading zeros, separated by a fixed delimiter symbol in $\Sigma$.
+2. *(Gap-encoded prime stream.)* The *gap-encoded prime stream* is the string listing from left to right the initial prime $2$ followed by the consecutive prime gaps $(2, p_2 - p_1, p_3 - p_2, \dotsc, p_{\pi(N)} - p_{\pi(N) - 1})$ in binary with leading zeros omitted, separated by a fixed delimiter symbol.
 
 ---
 

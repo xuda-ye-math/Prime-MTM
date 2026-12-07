@@ -265,8 +265,8 @@ Initialize $\mathcal{T}_s$ to zero ($O(N N_2 / N_1)$ bits) and set $\mathcal{S}_
 **Proposition (General Aligned Interval Evaluation with Fourier-Space Accumulation).**
 Let $\mathcal{I} = [X, X + L) \subset [0, n)$ be any $2 B_2 W_3$-aligned interval with $L \geqslant n / N_1$ and $r := \lceil X / L \rceil \leqslant N_1$. Given the higher-power triples in $\mathcal{I}$, the construction of [compressed_A](#compressed_conv::prop::compressed_A) computes $\mathcal{T}_{\mathcal{I}}$ and its sorted overflow list $\mathcal{F}_{\mathcal{I}}$<sup>[compressed_tape](#compressed_conv::def::compressed_tape)</sup> with worst-case cost
 $$
-\text{time } O\!\left((r + 1) L \frac{\rho(W_1)}{W_1} N_2^4 N_3 + L \frac{\rho(W_1)}{W_1} N_2^5 N_3 + \frac{L N_2^3}{N_1^\kappa}\right), \qquad
-\text{working space } O\!\left(\frac{L N_2^2}{N_1}\right) \text{ bits,}
+\text{time } O\!\left((r + 1) L \frac{\rho(W_1)}{W_1} N_2^4 N_3 + L \frac{\rho(W_1)}{W_1} N_2^5 N_3 + \frac{L N_2^3}{N_1^\kappa}\right) \text{ bit operations}, \qquad
+\text{space } O\!\left(\frac{L N_2^2}{N_1}\right) \text{ bits,}
 $$
 with every emitted overflow flag witnessed by some integer $m_0 \in [1, 2 n)$ satisfying $\tau(m_0) \geqslant 2^{R_4} / W_1$ (at most $O\bigl(n N_1^5 \cdot N_1^{-(2 \log 2)(3 c + 22)}\bigr)$ such witnesses globally), each triggering $O(B_2)$ raw flags.
 

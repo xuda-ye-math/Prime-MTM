@@ -7,9 +7,13 @@
 \usepackage{authblk}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\usepackage{alltt}
 \definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
 \definecolor{depN}{rgb}{0.0,0.18,0.58}
 \definecolor{depNC}{rgb}{0.68,0.06,0.44}
+\definecolor{leankeyword}{HTML}{CF222E}
+\definecolor{leandefname}{HTML}{8250DF}
+\definecolor{leannumeral}{HTML}{0550AE}
 \usepackage[colorlinks,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
 \hypersetup{
   pdftitle={Deterministic Enumeration of Primes in Linear Bit Time on Multitape Turing Machines},
@@ -38,6 +42,9 @@
 \newcommand{\bN}[1]{{\color{depN}#1}}
 \newcommand{\pNC}[1]{{\color{depNC}#1}}
 \newcommand{\kC}[1]{{\color{black}#1}}
+\newcommand{\leankw}[1]{\textcolor{leankeyword}{#1}}
+\newcommand{\leandef}[1]{\textcolor{leandefname}{#1}}
+\newcommand{\leannum}[1]{\textcolor{leannumeral}{#1}}
 
 \title{Deterministic Enumeration of Primes in Linear Bit Time on Multitape Turing Machines}
 \author[1]{Zixuan Ye}
@@ -53,9 +60,9 @@
 Writing all primes $p \Le N$ in binary requires $\Theta(N)$ bits, imposing an $\Omega(N)$ step lower bound on any multitape Turing machine (MTM). We construct a fixed-tape deterministic MTM that matches this lower bound, enumerating all primes $p \Le N$ in ascending binary order with worst-case cost
 \begin{equation*}
   \text{time } \Theta(N) \text{ bit operations}, \qquad
-  \text{working space } o\biggl(\frac{N}{\log N}\biggr) \text{ bits.}
+  \text{space } o\biggl(\frac{N}{\log N}\biggr) \text{ bits.}
 \end{equation*}
-The algorithm evaluates Harvey's quadratic-form generating functions over a quartic extension of a prime field via the sub-$n \log n$ integer multiplication algorithm of OpenAI, combined with exact digit-sum carry detection, deterministic primality-testing repair, and recursive odd-square elimination. With gap-encoded output, the same framework achieves strictly sublinear bit time in $O(N \log\log N / \log N)$ bits of working space.
+The algorithm evaluates Harvey's quadratic-form generating functions via the sub-$n \log n$ integer multiplication algorithm of OpenAI. With gap-encoded output, the same framework achieves strictly sublinear bit time in $O(N \log\log N / \log N)$ bits of working space.
 
 \medskip
 \noindent\textbf{Keywords:} prime enumeration, multitape Turing machine, integer multiplication, complexity.
@@ -88,9 +95,9 @@ On an MTM, sorting-based segmented sieving of Eratosthenes uses $O(N (\log N)^2 
 
 Our algorithm resolves both obstacles on a deterministic MTM by allowing rare carry overflows and detecting them deterministically with zero false negatives. We evaluate the compressed convolutions over a quartic extension of a prime field of size $\Theta(N^{1/3})$ using only $\Theta(\log\log N)$ guard bits per packed coefficient. Pairing the main run with a single unweighted companion packing certifies every carry via an exact digit-sum identity. Because elements of the base prime field occupy $\Theta(\log N)$ bits, Kronecker substitution reduces polynomial multiplication over the quartic extension directly to integer multiplication on tapes with only a constant-factor bit-length overhead.
 
-Overflowed verification blocks are bounded via the divisor second moment, crowded prime blocks are certified via a decoupled batch prime counter and bounded via Selberg's sieve \citep{selberg1947elementary}, and all flagged blocks are repaired deterministically using the AKS primality test \citep{agrawal2004primes}. Accumulating cross-segment convolutions in Fourier space before interpolation and replacing the global prime archive with a self-recursive odd-square elimination across super-logarithmically many segments reduce working space to $o(N / \log N)$ bits while preserving optimal $\Theta(N)$ binary output time.
+Overflowed verification blocks are bounded via the divisor second moment, crowded prime blocks are certified via a decoupled batch prime counter and bounded via Selberg's sieve \citep{selberg1947elementary}, and all flagged blocks are repaired deterministically using the AKS primality test \citep{agrawal2004primes}. Accumulating cross-segment convolutions in Fourier space before interpolation and replacing the global prime archive with a self-recursive odd-square elimination across a number of segments exceeding every fixed power of $\log\log N$ reduce working space to $o(N / \log N)$ bits while preserving optimal $\Theta(N)$ binary output time.
 
-The remainder of the paper is organized as follows. Section~\ref{sec:results} defines the MTM model formally, states Theorems~\ref{thm:linear} and~\ref{thm:gap}, discusses the dependence on $\kappa$, and compares prior algorithms. Section~\ref{sec:prelim} sets up the iterated-logarithm notation, summarizes the main notations, records the external theorems, constructs the squarefree moduli and syndrome map, and proves the crowding, multiplicity, and divisor second-moment bounds. Section~\ref{sec:conv} constructs the quartic extension field, proves exact digit-sum carry detection, and analyzes compressed convolution and segment-level block-transform evaluation. Section~\ref{sec:counting} proves deterministic batch prime counting at decoupled spacing. Section~\ref{sec:proofs} presents table-free syndrome decoding and amortized gap-encoded elimination, and assembles the proofs of Theorems~\ref{thm:linear} and~\ref{thm:gap}. Section~\ref{sec:lean} summarizes the Lean~4 formalization, states its scope, and outlines the obstacles to an unconditional \texttt{FinTM2} proof.
+The remainder of the paper is organized as follows. Section~\ref{sec:results} defines the MTM model formally, states Theorems~\ref{thm:linear} and~\ref{thm:gap}, discusses the dependence on $\kappa$, and compares prior algorithms. Section~\ref{sec:prelim} sets up the iterated-logarithm notation, summarizes the main notations, records the external theorems, constructs the squarefree moduli and syndrome map, and proves the crowding, multiplicity, and divisor second-moment bounds. Section~\ref{sec:conv} constructs the quartic extension field, proves exact digit-sum carry detection, and analyzes compressed convolution and segment-level block-transform evaluation. Section~\ref{sec:counting} proves deterministic batch prime counting at decoupled spacing. Section~\ref{sec:proofs} presents table-free syndrome decoding and amortized gap-encoded elimination, and assembles the proofs of Theorems~\ref{thm:linear} and~\ref{thm:gap}. Section~\ref{sec:lean} describes the Lean~4 formalization of Theorems~\ref{thm:linear} and~\ref{thm:gap} in Mathlib's machine model \texttt{Turing.FinTM2}.
 
 \section{Main results}
 \label{sec:results}
@@ -99,7 +106,7 @@ We specify the computational model formally before stating the main theorems (se
 
 \begin{definition}
 \label{def:mtm}
-A deterministic MTM has a fixed finite alphabet and a fixed number of one-dimensional tapes, consisting of a read-only input tape holding $N \Ge 2$ in binary, read-write work tapes, and a write-only output tape. Time complexity is the worst-case number of steps until halting with the required output written on the output tape. Working space is the worst-case total number of tape cells visited across all read-write work tapes, excluding the input and output tapes. Because the alphabet is fixed and finite, each step transfers $O(1)$ bits, so we refer to worst-case step count equivalently as bit time or bit operations.
+A deterministic MTM has a fixed finite alphabet and a fixed number of two-way infinite one-dimensional tapes, consisting of a read-only input tape holding $N \Ge 2$ in binary, read-write work tapes, and a write-only output tape. Each tape head moves at most one cell per step. The output is the string on the output tape at halting, read from left to right, and the machine may write the cells of the output tape in any order. Time complexity is the worst-case number of steps until halting with the required output written on the output tape. Working space is the worst-case total number of tape cells visited across all read-write work tapes, excluding the input and output tapes. Because the alphabet is fixed and finite, each step transfers $O(1)$ bits, so we refer to worst-case step count equivalently as bit time or bit operations.
 \end{definition}
 
 \begin{figure}[!htb]
@@ -117,7 +124,7 @@ There exists a deterministic MTM that, given $N \Ge 2$ in binary, enumerates all
 \begin{equation}
 \label{eq:opt-space}
   \text{time } \Theta(N) \text{ bit operations}, \qquad
-  \text{working space } O\biggl(\frac{N}{\log N} \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\biggr)\biggr) \text{ bits.}
+  \text{space } O\biggl(\frac{N}{\log N} \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\biggr)\biggr) \text{ bits.}
 \end{equation}
 \end{theorem}
 
@@ -125,24 +132,24 @@ The $\Omega(N)$ barrier \eqref{eq:output-lb} stems solely from writing each prim
 
 \begin{theorem}
 \label{thm:gap}
-There exists a deterministic MTM that, given $N \Ge 2$ in binary, outputs the ascending gap-encoded prime stream $(2; p_2 - p_1, p_3 - p_2, \dotsc)$ for all primes $p_1 = 2 < p_2 < \dotsb \Le N$ in worst-case bit time
+There exists a deterministic MTM that, given $N \Ge 2$ in binary, outputs the ascending gap-encoded prime stream $(2, p_2 - p_1, p_3 - p_2, \dotsc)$ for all primes $p_1 = 2 < p_2 < \dotsb \Le N$ with worst-case cost
 \begin{equation}
 \label{eq:gap-time}
-  O\biggl(N \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\biggr)\biggr)
+  \text{time } O\biggl(N \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\biggr)\biggr) \text{ bit operations}, \qquad
+  \text{space } O\biggl(\frac{N \log\log N}{\log N}\biggr) \text{ bits.}
 \end{equation}
-and worst-case working space $O(N \log\log N / \log N)$ bits.
 \end{theorem}
 
 \begin{remark}
 \label{rem:kappa}
-The proofs of Theorems~\ref{thm:linear} and~\ref{thm:gap} invoke \citet{openai2026intmul} solely through its $O(M (\log M)^{1 - \kappa})$ integer-multiplication time bound for a fixed constant $\kappa \in (0, 1]$. Any saving exponent $\kappa \in (0, 1]$ yields the same asymptotic bounds in Theorems~\ref{thm:linear} and~\ref{thm:gap}, because $(\log N)^\kappa = \exp(\kappa \log\log N)$ dominates both every fixed power of $\log\log N$ and $\exp\bigl((\log 2) \log\log N / \log\log\log N\bigr)$. By contrast, the gap-encoded rate \eqref{eq:gap-time} and the working-space saving in \eqref{eq:opt-space} are governed by quadratic-residue density modulo the block modulus constructed in Lemma~\ref{lem:moduli} rather than by integer multiplication. Larger values of $\kappa$ reduce only the hidden constants and the threshold above which the asymptotic bounds take effect.
+The proofs of Theorems~\ref{thm:linear} and~\ref{thm:gap} invoke \citet{openai2026intmul} solely through its $O(M (\log M)^{1 - \kappa})$ integer-multiplication time bound for a fixed constant $\kappa \in (0, 1]$. Any saving exponent $\kappa \in (0, 1]$ yields the same asymptotic bounds in Theorems~\ref{thm:linear} and~\ref{thm:gap}, because $(\log N)^\kappa = \exp(\kappa \log\log N)$ dominates both every fixed power of $\log\log N$ and $\exp\bigl((\log 2) \log\log N / \log\log\log N\bigr)$. By contrast, the gap-encoded rate in \eqref{eq:gap-time} and the working-space saving in \eqref{eq:opt-space} are governed by quadratic-residue density modulo the block modulus constructed in Lemma~\ref{lem:moduli} rather than by integer multiplication. Larger values of $\kappa$ reduce only the hidden constants and the threshold above which the asymptotic bounds take effect.
 
 Subsequent improvements beyond $\kappa = 2^{-182}$ \citep{openai2026intmul} include the unconditional Lean~4 formalization in Mathlib's finite Turing machine model with $\kappa = 4223103985 / 2^{46} \approx 2^{-14.02}$ \citep{platypii2026lean}, the conditional parameter optimization with $\kappa = 0.00363005817$ \citep{colkitt2026integer}, and the tape algorithm claiming $\kappa = 1/2 - o(1)$ \citep{openai2026tapes}.
 \end{remark}
 
 \begin{remark}
 \label{rem:stage2-barrier}
-In Theorem~\ref{thm:gap}, every phase outside Stage~2 of Lemma~\ref{lem:single-conv} (and its block-indexed analogue for $H_3$ in Proposition~\ref{prop:compressed-A}) already runs in $O\bigl(N (\log\log N)^{O(1)} / (\log N)^\kappa\bigr)$ bit operations; up to $(\log\log N)^{O(1)}$ factors, the gap-encoded rate \eqref{eq:gap-time} is limited solely by the Stage~2 factor $B_1 \rho(W_1) / W_1$, where $W_1$, $\rho(W_1)$, and $B_1$ denote the block modulus, quadratic-residue count, and syndrome width defined in Section~\ref{subsec:moduli}. Enlarging the block modulus to $W_1 = (\log N)^\theta$ with $\theta > 1$ does not sharpen this rate: typical blocks of length $W_1$ then contain $\Theta(W_1 / \log N)$ primes, forcing syndrome width $B_1 = \Omega\bigl((W_1 / \log N) \log W_1\bigr)$. Since $\rho(W_1) = W_1^{1 - o(1)}$,
+In Theorem~\ref{thm:gap}, every phase outside Stage~2 of Lemma~\ref{lem:single-conv} (and its block-indexed analogue for $H_3$ in Proposition~\ref{prop:compressed-A}) already runs in $O\bigl(N (\log\log N)^{O(1)} / (\log N)^\kappa\bigr)$ bit operations; up to $(\log\log N)^{O(1)}$ factors, the gap-encoded rate in \eqref{eq:gap-time} is limited solely by the Stage~2 factor $B_1 \rho(W_1) / W_1$, where $W_1$, $\rho(W_1)$, and $B_1$ denote the block modulus, quadratic-residue count, and syndrome width defined in Section~\ref{subsec:moduli}. Enlarging the block modulus to $W_1 = (\log N)^\theta$ with $\theta > 1$ does not sharpen this rate: typical blocks of length $W_1$ then contain $\Theta(W_1 / \log N)$ primes, forcing syndrome width $B_1 = \Omega\bigl((W_1 / \log N) \log W_1\bigr)$. Since $\rho(W_1) = W_1^{1 - o(1)}$,
 \begin{equation*}
   \frac{B_1 \rho(W_1)}{W_1} = \Omega\biggl(\frac{\rho(W_1) \log W_1}{\log N}\biggr) = \Omega\bigl((\log N)^{\theta - 1 - o(1)}\bigr),
 \end{equation*}
@@ -263,7 +270,7 @@ We use five standard deterministic MTM subroutines. Bottom-up binary merge sort 
 \begin{equation}
 \label{eq:aks-cost}
   \text{time } O(\bN{N_1^{\pNC{c}}}) \text{ bit operations}, \qquad
-  \text{working space } O(\bN{N_1^{\pNC{c}}}) \text{ bits.}
+  \text{space } O(\bN{N_1^{\pNC{c}}}) \text{ bits.}
 \end{equation}
 
 We rely on two external theorems. The first is the quadratic-form identity of \citet[Theorem~2.6]{harvey2026primes}.
@@ -953,7 +960,7 @@ Because the contributing pairs $(a, b)$ are disjoint across $i$ and across $j$, 
 \label{eq:interval-A-cost}
   \begin{aligned}
     \text{time } &O\biggl((r + 1) L \frac{\rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^4} \bN{N_3} + L \frac{\rho(\bN{W_1})}{\bN{W_1}} \bN{N_2^5} \bN{N_3} + \frac{L \bN{N_2^3}}{\bN{N_1^{\kC{\kappa}}}}\biggr) \text{ bit operations,} \\
-    \text{working space } &O\biggl(\frac{L \bN{N_2^2}}{\bN{N_1}}\biggr) \text{ bits,}
+    \text{space } &O\biggl(\frac{L \bN{N_2^2}}{\bN{N_1}}\biggr) \text{ bits,}
   \end{aligned}
 \end{equation}
 while preserving the overflow witness bound \eqref{eq:tau-markov} with $O(\pNC{B_2})$ raw flags per witness $m_0 \in [1, 2 \pNC{n})$.
@@ -1160,7 +1167,7 @@ Applying Lemma~\ref{lem:merge} across dyadic bands of odd multipliers eliminates
 Set $\pNC{n_0} := \bN{W_3} \lceil \pNC{n^{\kC{3/5}}} / \bN{W_3} \rceil$, and fix an interval $[X, X') \subset [\pNC{n_0}, \pNC{n})$ with $\bN{W_3} \mid X, X'$ and $\Delta := X' - X$ satisfying $X / \bN{N_1} \Le \Delta \Le 8 X$. Let $A_0 \Ge 3$ be an integer, and suppose $\bN{\mathcal{P}}$ contains all primes $p < X' / A_0^2$; for $A_0 = 3$, this holds whenever $\bN{\mathcal{P}}$ contains all primes $p < X$. Given $\bN{\mathcal{P}}$ and the compressed $\bN{W_1}$-block tape for $[X, X')$, a deterministic MTM can XOR $\pNC{\phi}(a^2 p \bmod \bN{W_1})$ from \eqref{eq:Phi} into the $\bN{W_1}$-block encoding of every odd square multiple $a^2 p \in [X, X')$ with $a \Ge A_0$ odd and $p \Ge 3$ prime with worst-case cost
 \begin{equation}
 \label{eq:elim-cost}
-  \text{time } O\biggl(\frac{X \bN{N_2}}{A_0 \bN{N_1}} + \frac{\Delta \bN{N_2^3}}{\bN{N_1}}\biggr) \text{ bit operations}, \qquad \text{working space } O\biggl(\frac{\Delta \bN{N_2}}{\bN{N_1}} + \frac{\Delta \pNC{B_1}}{\bN{W_1}}\biggr) \text{ bits.}
+  \text{time } O\biggl(\frac{X \bN{N_2}}{A_0 \bN{N_1}} + \frac{\Delta \bN{N_2^3}}{\bN{N_1}}\biggr) \text{ bit operations}, \qquad \text{space } O\biggl(\frac{\Delta \bN{N_2}}{\bN{N_1}} + \frac{\Delta \pNC{B_1}}{\bN{W_1}}\biggr) \text{ bits.}
 \end{equation}
 \end{proposition}
 
@@ -1253,7 +1260,7 @@ At each prime with offset $u \in [0, \bN{W_1})$, compute the stripped gap
 \end{equation}
 of bit length $b_\delta$ in $O\bigl(\bN{R_2} (\log(\ell + 2) + 1)\bigr)$ bit operations and subtract $\delta$ in \eqref{eq:gap-delta} from $\pNC{D_1}$ in amortized $O(b_\delta + 1)$ bit operations by the potential argument \eqref{eq:potential} of Lemma~\ref{lem:merge}. If $\delta > \pNC{D_1}$, which occurs when the borrow passes the MSB sentinel, halt immediately without emitting $\delta$. Otherwise emit $\delta$ to both $\bN{\mathcal{P}}$ and the output tape, halt immediately if the updated register $\pNC{D_1}$ equals $0$, and otherwise reset $\ell \leftarrow 0$ and $u_0 \leftarrow u$. Upon finishing each $\bN{W_1}$-subblock, increment $\ell$ in amortized $O(1)$ bit operations; if the scan reaches the end of $[0, \pNC{n})$ without halting earlier, terminate.
 
-By \eqref{eq:jensen}, gap emission takes $O(\bN{N} \bN{N_2^2} / \bN{N_1})$ bit operations. All non-convolution phases therefore take $O(\bN{N} \bN{N_2^6} / \bN{N_1})$ bit operations, so the total bit time is \eqref{eq:gap-time}, proving Theorem~\ref{thm:gap}.
+By \eqref{eq:jensen}, gap emission takes $O(\bN{N} \bN{N_2^2} / \bN{N_1})$ bit operations. All non-convolution phases therefore take $O(\bN{N} \bN{N_2^6} / \bN{N_1})$ bit operations, so the total bit time matches the time bound in \eqref{eq:gap-time}, proving Theorem~\ref{thm:gap}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:linear}]
@@ -1338,43 +1345,72 @@ Finally, consume the resulting gap stream \eqref{eq:gap-delta} under the same ha
 \section{Formal verification in Lean~4}
 \label{sec:lean}
 
-The accompanying Lean~4 formalization, built under Lean~\texttt{v4.33.1} with Mathlib, is publicly available at \url{https://github.com/xuda-ye-math/Prime-MTM}. It consists of $2{,}893$ lines across nine modules and a root file, proving $55$ headline theorems with zero \texttt{sorry}, zero custom axioms, and only the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The repository \url{https://github.com/xuda-ye-math/Prime-MTM} contains two Lean~4 libraries, both built under Lean~\texttt{v4.34.1} with Mathlib. The folder \texttt{Lean-Math} proves the mathematical lemmas of Sections~\ref{sec:results}--\ref{sec:proofs} and defines no machine. The folder \texttt{Lean-FinTM2} constructs the machines of Theorems~\ref{thm:linear} and~\ref{thm:gap} in Mathlib's model \texttt{Turing.FinTM2} and proves both theorems for these machines. Neither library contains \texttt{sorry} or a custom axiom: the last file of each build checks that every declaration depends only on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Each folder holds the log of a full build.
 
-\subsection{Verified components}
+\subsection{The machine model \texttt{FinTM2}}
 
-The formalization verifies the core algebraic, combinatorial, number-theoretic, potential, and asymptotic lemmas of Sections~\ref{sec:results}--\ref{sec:proofs}. Table~\ref{tab:lean-scope} maps each Lean module to the corresponding parts of the paper.
+Mathlib does not define a multitape Turing machine. Its models are the single-tape \texttt{TM0} and \texttt{TM1} and the multi-stack \texttt{TM2}, and it states time-bounded computability, \texttt{TM2ComputableInTime}, for \texttt{Turing.FinTM2}, a \texttt{TM2} machine with finitely many stacks, labels, and internal states. The formalization therefore uses \texttt{FinTM2}. Such a machine has an input stack, an output stack, and a finite program whose statements push, pop, and read the top symbols of the stacks. It starts with the input on the input stack and halts with the output on the output stack. One step executes one statement, and the time is the number of steps.
 
-\begin{table}[!htb]
-\centering
-\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Lean module} & \textbf{Paper location} \\
-\midrule
-\texttt{Moduli.lean} & Sections~\ref{subsec:moduli}--\ref{subsec:nt-bounds}, Lemma~\ref{lem:moduli} \\
-\texttt{DivisorMoments.lean} & Lemmas~\ref{lem:multiplicity}--\ref{lem:tau-moment}, \eqref{eq:tau-moment} \\
-\texttt{BostanSchost.lean} & Section~\ref{subsec:field-K}, Lemma~\ref{lem:geom} \\
-\texttt{CarryDetection.lean} & Lemmas~\ref{lem:K-mul} and~\ref{lem:carry}, \eqref{eq:carry} \\
-\texttt{BlockConvolution.lean} & Lemma~\ref{lem:single-conv}, Proposition~\ref{prop:compressed-A} \\
-\texttt{LegendreSieve.lean} & Section~\ref{sec:counting}, \eqref{eq:legendre} \\
-\texttt{SyndromeDecoding.lean} & Lemma~\ref{lem:decode}, \eqref{eq:Phi}, \eqref{eq:cert-ineq} \\
-\texttt{AmortizedElimination.lean} & Lemma~\ref{lem:merge}, Proposition~\ref{prop:elim}, \eqref{eq:gap-delta}, \eqref{eq:odd-sq-sum}--\eqref{eq:rec-sum} \\
-\texttt{MainTheorem.lean} & Theorems~\ref{thm:linear}--\ref{thm:gap}, Remark~\ref{rem:kappa}, \eqref{eq:K-max} \\
-\bottomrule
-\end{tabular}
-\caption{Module-level mapping between the accompanying Lean~4 formalization and this paper.}
-\label{tab:lean-scope}
-\end{table}
+Mathlib measures time only, so \texttt{Lean-FinTM2} adds two definitions. The working space of a configuration is the total number of symbols on the stacks other than the input and output stacks, and a working-space bound holds at every step of the run. The input and output discipline \texttt{TM2IODiscipline} requires that the input and output stacks are distinct, that no statement pushes onto the input stack, and that no statement pops or reads the output stack. Without this discipline a machine could keep working data on these two stacks, which the working space does not count. Since the machine is fixed, each step transfers $O(1)$ bits and each stack symbol holds $O(1)$ bits, so steps and symbols are counted as bit operations and bits, as in Definition~\ref{def:mtm}.
 
-The first eight modules prove the underlying mathematical lemmas from first principles in Mathlib, while \texttt{MainTheorem.lean} checks the abstract asymptotic cost assembly, parameter margins, and working-space and gap-output profiles under assumed stage-cost bounds. The repository does not formalize a Turing machine model, tape-level execution semantics, or the cited external theorems such as Theorems~\ref{thm:harvey} and~\ref{thm:openai}, the prime number theorem, Selberg's sieve, and the AKS primality test.
+A \texttt{FinTM2} with this discipline translates into an MTM of Definition~\ref{def:mtm} with the same time and working space up to constant factors. Each stack becomes a tape whose head stays at the top of the stack. One statement performs a bounded number of stack operations, each stack operation takes a bounded number of tape steps, and the cells visited on a work tape number at most one more than the largest height of its stack. The input stack is only popped or read, so its tape is read-only, and the output stack is only pushed, so its tape is write-only. The top of the output stack is the first symbol of the output, so the machine writes the output from its last symbol to its first, which Definition~\ref{def:mtm} permits. Conversely, two stacks that hold the tape contents on the two sides of the head simulate a two-way infinite tape \citep[Theorem~8.13]{hopcroft2001introduction}, with a bounded number of stack operations per tape step. Hence multi-stack machines and MTMs simulate each other at constant cost in time. The translation between the two models is classical and is not formalized.
 
-\subsection{Obstacles to an unconditional \texttt{FinTM2} formalization}
+\subsection{Formal statements of Theorems~\ref{thm:linear} and~\ref{thm:gap}}
 
-Recent formalizations of sub-$n \log n$ integer multiplication show that unconditional Turing machine proofs in Lean~4 are feasible \citep{platypii2026lean,openai2026tapes}. Extending the present lemma-level formalization to an unconditional \texttt{Turing.FinTM2} proof of Theorems~\ref{thm:linear} and~\ref{thm:gap} requires three further developments. Removing external mathematical hypotheses demands formalizing analytic number theory not yet bundled in standard Mathlib, namely the prime number theorem, a uniform Selberg sieve for Lemma~\ref{lem:crowding}, and the quadratic-form prime classification of Theorem~\ref{thm:harvey}. The repair and preprocessing stages require mechanizing deterministic primality testing \citep{agrawal2004primes} on tapes. Finally, although the \texttt{FinTM2} multiplier of \citet{platypii2026lean} can be reused, compiling all remaining subroutines in Sections~\ref{sec:conv}--\ref{sec:proofs} into a single fixed \texttt{FinTM2} machine with compositional step and space bounds requires substantial tape-level compiler engineering.
+The statements use the following definitions. Mathlib's \texttt{encodingNatBool} encodes a natural number in binary, least significant bit first. The function \texttt{encodeNatList} encodes a list of natural numbers by writing each number in this binary encoding followed by a separator symbol. The functions \texttt{primesUpTo} and \texttt{primeGapsUpTo} map $N$ to the ascending list of all primes $p \Le N$ and to the list $(2, p_2 - p_1, p_3 - p_2, \dotsc)$ of Theorem~\ref{thm:gap}. The structure \texttt{TM2ComputableInTimeSpace} takes an input encoding, an output encoding, and a function. A term \texttt{M} of this structure consists of a \texttt{FinTM2} machine \texttt{M.tm} that computes the function in these encodings, together with two functions \texttt{M.time} and \texttt{M.space} of the input length that bound the number of steps and the working space on every input of that length.
+
+Theorem~\ref{thm:linear} is the following proposition of the file \texttt{PrimeFinTM2/Model/MainStatements.lean}.
+\begin{alltt}\footnotesize
+\leankw{def} \leandef{LinearTimePrimeEnumeration} : \leankw{Prop} :=
+  \(\exists\) M : TM2ComputableInTimeSpace encodingNatBool.encode encodeNatList primesUpTo,
+    TM2IODiscipline M.tm \(\land\)
+    (\leankw{fun} N : \(\mathbb{N}\) => (M.time (encodingNatBool.encode N).length : \(\mathbb{R}\))) =\(\Theta\)[atTop]
+      (\leankw{fun} N : \(\mathbb{N}\) => (N : \(\mathbb{R}\))) \(\land\)
+    (\(\forall\) \(\varepsilon\) : \(\mathbb{R}\), \leannum{0} < \(\varepsilon\) \(\to\)
+      (\leankw{fun} N : \(\mathbb{N}\) => (M.space (encodingNatBool.encode N).length : \(\mathbb{R}\))) =O[atTop]
+        (\leankw{fun} N : \(\mathbb{N}\) =>
+          ((N : \(\mathbb{R}\)) / Real.log N) *
+            Real.exp (-((Real.log \leannum{2} - \(\varepsilon\)) *
+              Real.log (Real.log N) / Real.log (Real.log (Real.log N))))))
+\end{alltt}
+\noindent
+Theorem~\ref{thm:gap} is the following proposition of the same file.
+\begin{alltt}\footnotesize
+\leankw{def} \leandef{SublinearTimeGapEnumeration} : \leankw{Prop} :=
+  \(\exists\) M : TM2ComputableInTimeSpace encodingNatBool.encode encodeNatList primeGapsUpTo,
+    TM2IODiscipline M.tm \(\land\)
+    (\(\forall\) N : \(\mathbb{N}\), \(\forall\) i \(\Le\) (M.outputsFun N).steps, \(\forall\) c : M.tm.Cfg,
+      (flip Bind.bind M.tm.step)^[i]
+        (some (initList M.tm (List.map M.inputAlphabet.invFun (encodingNatBool.encode N)))) = some c \(\to\)
+      (\leankw{letI} := M.tm.kFin; \(\sum\) k : M.tm.K, (c.stk k).length) \(\Le\)
+        M.space (encodingNatBool.encode N).length) \(\land\)
+    (\(\forall\) \(\varepsilon\) : \(\mathbb{R}\), \leannum{0} < \(\varepsilon\) \(\to\)
+      (\leankw{fun} N : \(\mathbb{N}\) => (M.time (encodingNatBool.encode N).length : \(\mathbb{R}\))) =O[atTop]
+        (\leankw{fun} N : \(\mathbb{N}\) =>
+          (N : \(\mathbb{R}\)) *
+            Real.exp (-((Real.log \leannum{2} - \(\varepsilon\)) *
+              Real.log (Real.log N) / Real.log (Real.log (Real.log N)))))) \(\land\)
+    (\leankw{fun} N : \(\mathbb{N}\) => (M.space (encodingNatBool.encode N).length : \(\mathbb{R}\))) =O[atTop]
+      (\leankw{fun} N : \(\mathbb{N}\) => (N : \(\mathbb{R}\)) * Real.log (Real.log N) / Real.log N)
+\end{alltt}
+
+The formal statements differ from Theorems~\ref{thm:linear} and~\ref{thm:gap} as follows. They bound the cost for every $\varepsilon > 0$ with $\log 2 - \varepsilon$ in place of $\log 2 - o(1)$; the two forms are equivalent because $\log\log N / \log\log\log N \to \infty$. In \texttt{SublinearTimeGapEnumeration}, the conjunct on the configurations \texttt{c} states that \texttt{M.space} bounds the total size of all stacks at every step, the input and output stacks included, which is stronger than a bound on the working space. The file \texttt{PrimeFinTM2/MainTheorems.lean} proves both propositions, and its theorem \texttt{primeEnumerationTimeLowerBound} proves that every \texttt{FinTM2} that computes \texttt{primesUpTo} in these encodings takes $\Omega(N)$ bit operations, the lower bound that follows from \eqref{eq:output-lb}.
+
+\subsection{The two libraries}
+
+The library \texttt{PrimeMTM} of \texttt{Lean-Math} has $2{,}942$ lines of Lean. Its $9$ modules prove the identities and inequalities behind the algorithm: the squarefree moduli and the divisor second moment of Section~\ref{sec:prelim}; the geometric-progression transforms, the digit-sum carry detection, and the block-convolution identities of Section~\ref{sec:conv}; the Legendre identity of Section~\ref{sec:counting}; and the syndrome injectivity, the amortized elimination bounds, and the asymptotic cost assembly of Section~\ref{sec:proofs}.
+
+The library \texttt{PrimeFinTM2} of \texttt{Lean-FinTM2} has $277{,}681$ lines of Lean in $119$ files, organized in $14$ modules with an acyclic import graph. The module \texttt{Model} contains the definitions of the working space and of the input and output discipline, the encodings, and the two propositions displayed above. It imports Mathlib only, so this module alone determines what the theorems state. The other modules build the machines: structured stack programs with composition rules for time and working space, the tape subroutines of Section~\ref{subsec:external}, the AKS primality test, finite-field arithmetic, batch prime counting, syndrome decoding, square-multiple elimination, compressed convolution, and the two enumeration machines. The number-theoretic inputs are proved in Lean as well: Chebyshev bounds for the lengths of the prime list and of the gap stream, the quadratic-form identity of Theorem~\ref{thm:harvey}, Selberg's sieve with the crowding bound of Lemma~\ref{lem:crowding}, and the correctness of the AKS primality test \citep{agrawal2004primes}.
+
+Apart from Mathlib and \texttt{Lean-Math}, integer multiplication is the one component that \texttt{Lean-FinTM2} imports. The library of \citet{platypii2026lean} proves in Lean that a fixed \texttt{FinTM2} multiplies two natural numbers in time $O\bigl(n (\log n)^{1 - \kappa}\bigr)$ with $\kappa = 4223103985 / 2^{46}$, where $n$ is the length of the encoded input; this is the \texttt{FinTM2} analogue of Theorem~\ref{thm:openai}. Both enumeration theorems are first proved for an arbitrary \texttt{FinTM2} multiplier with a saving exponent $\kappa > 0$, in accordance with Remark~\ref{rem:kappa}, and are then applied to this multiplier.
+
+The Lean proof departs from the algorithm of Sections~\ref{sec:prelim}--\ref{sec:proofs} in three subroutines. The polynomial products of Section~\ref{sec:conv} use a complex discrete Fourier transform in fixed-point arithmetic with exact rounding, in place of the arithmetic of the quartic extension field in Lemmas~\ref{lem:K-mul} and~\ref{lem:geom}. Syndrome decoding uses the extended Euclidean algorithm on the syndrome key equation and an exhaustive search for the roots of the locator polynomial, in place of the Berlekamp--Massey synthesis and the trace-splitting factorization of Lemma~\ref{lem:decode}. The irreducible polynomial over $\F_2$ of Section~\ref{subsec:moduli} is found by an exhaustive search with an irreducibility test, in place of the algorithm of \citet{shoup1990new}.
+
+The recorded full build of \texttt{Lean-FinTM2}, on an AMD Ryzen~9 9950X3D with $64$~GB of DDR5 memory at $6000$~MT/s, took $3{,}446$ seconds with a peak memory of $14{,}287$~MiB, and its last file checked the axioms of $53{,}989$ declarations.
 
 \section*{Declaration of AI use}
 
-The authors used Gemini 4 Neon to assist in discovering the proof and writing the accompanying Lean~4 verification code. The authors have reviewed the mathematical arguments and hold full responsibility for the results of this paper.
+The authors used Gemini 4 Neon to assist in discovering the proof and to write the original Lean~4 code, and Claude Fable 5.2 to reorganize this code into the libraries \texttt{Lean-Math} and \texttt{Lean-FinTM2}. The authors have reviewed the mathematical arguments and hold full responsibility for the results of this paper.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

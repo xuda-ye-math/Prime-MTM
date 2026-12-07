@@ -2,8 +2,20 @@
 
 This directory contains a complete, self-contained, modular **[Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) (PP)** exposition of the main results of *Deterministic Enumeration of Primes in Linear Bit Time on Multitape Turing Machines*:
 
-1. **Optimal linear-time binary prime enumeration** ([linear_enumeration](main_theorems.md#main_theorems::thm::linear_enumeration)): a fixed deterministic multitape Turing machine (MTM) enumerates all primes $p \leqslant N$ in ascending binary order in $\Theta(N)$ bit operations and $o(N / \log N)$ bits of working space, matching the $\Omega(N)$ output-size lower bound ([output_lower_bound](mtm_model.md#mtm_model::prop::output_lower_bound)).
-2. **Strictly sublinear gap-encoded prime enumeration** ([gap_sublinear](main_theorems.md#main_theorems::thm::gap_sublinear)): emitting consecutive prime gaps runs in $O\bigl(N \exp(-(\log 2 - o(1)) \log\log N / \log\log\log N)\bigr)$ bit operations and $O(N \log\log N / \log N)$ bits of working space.
+1. **Optimal linear-time binary prime enumeration** ([linear_enumeration](main_theorems.md#main_theorems::thm::linear_enumeration)): there exists a deterministic multitape Turing machine (MTM) that, given $N \geqslant 2$ in binary, enumerates all primes $p \leqslant N$ in ascending binary order with worst-case cost
+
+   $$
+   \text{time } \Theta(N) \text{ bit operations}, \qquad
+   \text{space } O\left(\frac{N}{\log N} \exp\left(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\right)\right) \text{ bits.}
+   $$
+
+   The time matches the $\Omega(N)$ output-size lower bound ([output_lower_bound](mtm_model.md#mtm_model::prop::output_lower_bound)).
+2. **Strictly sublinear gap-encoded prime enumeration** ([gap_sublinear](main_theorems.md#main_theorems::thm::gap_sublinear)): there exists a deterministic MTM that, given $N \geqslant 2$ in binary, outputs the ascending gap-encoded prime stream $(2, p_2 - p_1, p_3 - p_2, \dotsc)$ for all primes $p_1 = 2 < p_2 < \dotsb \leqslant N$ with worst-case cost
+
+   $$
+   \text{time } O\left(N \exp\left(-\bigl(\log 2 - o(1)\bigr) \frac{\log\log N}{\log\log\log N}\right)\right) \text{ bit operations}, \qquad
+   \text{space } O\left(\frac{N \log\log N}{\log N}\right) \text{ bits.}
+   $$
 3. **Optimal word-RAM corollary** ([word_ram_optimal](main_theorems.md#main_theorems::cor::word_ram_optimal)): Four Russians block-table simulation yields deterministic $\Theta(N / \log N)$ word-RAM prime enumeration.
 
 Every mathematical concept, parameter, modulus, finite field, generating function, and algorithm state is isolated into explicit `def::` / `as::` anchors with complete `<<` definition-dependency lists across a strictly acyclic 8-module DAG (plus `references.md` and five embedded diagrams in `figures/`).

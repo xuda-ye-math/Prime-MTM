@@ -29,7 +29,7 @@ A. Bostan and É. Schost, *Polynomial evaluation and interpolation on special se
 
 <a id="references::ref::Floyd_1972"></a>`ref::Floyd_1972`
 
-R. W. Floyd, *Permuting information in idealized two-level storage*, in *Complexity of Computer Computations*, Plenum Press, New York, 1972, 105–109. *(Matrix transposition on sequential tapes.)*
+R. W. Floyd, *Permuting information in idealized two-level storage*, in *Complexity of Computer Computations* (R. E. Miller, J. W. Thatcher, and J. D. Bohlinger, eds.), Plenum Press, New York, 1972, 105–109. *(Matrix transposition on sequential tapes.)*
 
 ---
 

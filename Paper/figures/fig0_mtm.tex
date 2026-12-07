@@ -72,7 +72,9 @@
 \pgfmathsetmacro{\xInEnd}{\xT + 11*\wC}
 \fill[unvisfill] (\xInEnd, \yIn) rectangle (\xInEnd + \wC, \yIn + \hC);
 \node[font=\small, black!55] at (\xInEnd + \wC/2, \yIn + \hC/2) {$\cdots$};
-\draw[depN, very thick] (\xT + 12*\wC, \yIn + \hC) -- (\xT, \yIn + \hC) -- (\xT, \yIn) -- (\xT + 12*\wC, \yIn);
+\fill[unvisfill] (\xT - 0.40, \yIn) rectangle (\xT, \yIn + \hC);
+\node[font=\small, black!55] at (\xT - 0.20, \yIn + \hC/2) {$\cdots$};
+\draw[depN, very thick] (\xT - 0.40, \yIn + \hC) -- (\xT + 12*\wC, \yIn + \hC) (\xT - 0.40, \yIn) -- (\xT + 12*\wC, \yIn);
 
 \pgfmathsetmacro{\xInHead}{\xT + 2.5*\wC}
 \draw[depN, very thick, -{Stealth[length=6pt, width=5pt]}]
@@ -112,7 +114,9 @@
 }
 \pgfmathsetmacro{\xWaEnd}{\xT + 11*\wC}
 \fill[unvisfill] (\xWaEnd, \yWa) rectangle (\xWaEnd + \wC, \yWa + \hC);
-\draw[depNC, very thick] (\xT + 12*\wC, \yWa + \hC) -- (\xT, \yWa + \hC) -- (\xT, \yWa) -- (\xT + 12*\wC, \yWa);
+\fill[unvisfill] (\xT - 0.40, \yWa) rectangle (\xT, \yWa + \hC);
+\node[font=\small, black!55] at (\xT - 0.20, \yWa + \hC/2) {$\cdots$};
+\draw[depNC, very thick] (\xT - 0.40, \yWa + \hC) -- (\xT + 12*\wC, \yWa + \hC) (\xT - 0.40, \yWa) -- (\xT + 12*\wC, \yWa);
 \node[font=\small, black!55] at (\xWaEnd + \wC/2, \yWa + \hC/2) {$\cdots$};
 \node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yWa + \hC/2) {Work tape $1$};
 
@@ -137,7 +141,9 @@
 }
 \pgfmathsetmacro{\xWbEnd}{\xT + 11*\wC}
 \fill[unvisfill] (\xWbEnd, \yWb) rectangle (\xWbEnd + \wC, \yWb + \hC);
-\draw[depNC, very thick] (\xT + 12*\wC, \yWb + \hC) -- (\xT, \yWb + \hC) -- (\xT, \yWb) -- (\xT + 12*\wC, \yWb);
+\fill[unvisfill] (\xT - 0.40, \yWb) rectangle (\xT, \yWb + \hC);
+\node[font=\small, black!55] at (\xT - 0.20, \yWb + \hC/2) {$\cdots$};
+\draw[depNC, very thick] (\xT - 0.40, \yWb + \hC) -- (\xT + 12*\wC, \yWb + \hC) (\xT - 0.40, \yWb) -- (\xT + 12*\wC, \yWb);
 \node[font=\small, black!55] at (\xWbEnd + \wC/2, \yWb + \hC/2) {$\cdots$};
 \node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yWb + \hC/2) {Work tape $r$};
 
@@ -169,7 +175,7 @@
 \node[anchor=west, font=\normalsize\bfseries, darkgreen] at (\xT, \yOut + \hC + 0.30)
   {Write-only output tape};
 \node[anchor=east, font=\footnotesize, darkgreen] at (\xT + 12*\wC, \yOut + \hC + 0.30)
-  {write-only head ({\color{black}$\to$})};
+  {write-only head ({\color{black}$\leftrightarrow$})};
 
 \foreach \i/\sym/\fl in {
   0/{1}/{greenfill},
@@ -191,7 +197,9 @@
 }
 \pgfmathsetmacro{\xOutEnd}{\xT + 11*\wC}
 \fill[unvisfill] (\xOutEnd, \yOut) rectangle (\xOutEnd + \wC, \yOut + \hC);
-\draw[darkgreen, very thick] (\xT + 12*\wC, \yOut + \hC) -- (\xT, \yOut + \hC) -- (\xT, \yOut) -- (\xT + 12*\wC, \yOut);
+\fill[unvisfill] (\xT - 0.40, \yOut) rectangle (\xT, \yOut + \hC);
+\node[font=\small, black!55] at (\xT - 0.20, \yOut + \hC/2) {$\cdots$};
+\draw[darkgreen, very thick] (\xT - 0.40, \yOut + \hC) -- (\xT + 12*\wC, \yOut + \hC) (\xT - 0.40, \yOut) -- (\xT + 12*\wC, \yOut);
 \node[font=\small, black!55] at (\xOutEnd + \wC/2, \yOut + \hC/2) {$\cdots$};
 \node[anchor=west, font=\small] at (\xT + 12*\wC + 0.16, \yOut + \hC/2) {$\Theta(N)$ bits};
 
@@ -200,7 +208,7 @@
   (4.40, 3.60) -- (4.95, 3.60) |- (\xOutHead, \yOut - 0.34) -- (\xOutHead, \yOut - 0.02);
 
 \node[anchor=west, font=\footnotesize] at (\xT, \yOut - 0.68)
-  {Gap-encoded output $(2; 1, 2, 2, 4, \dotsc)$: $O(N \log\log N / \log N)$ bits};
+  {Gap-encoded output $(2, 1, 2, 2, 4, \dotsc)$: $O(N \log\log N / \log N)$ bits};
 
 \end{tikzpicture}
 \end{document}

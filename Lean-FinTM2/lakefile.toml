@@ -1,0 +1,27 @@
+name = "PrimeFinTM2"
+version = "0.1.0"
+defaultTargets = ["PrimeFinTM2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+# The mathematical lemmas of the paper (library `PrimeMTM`), kept in the sibling folder.
+[[require]]
+name = "PrimeMTM"
+path = "../Lean-Math"
+
+# External dependency: sub-n log n integer multiplication on `Turing.FinTM2`.
+#   Kenny Daniel (GitHub user platypii), "Integer multiplication in Lean",
+#   https://github.com/platypii/integer-mult-bounds-lean  (MIT License, Copyright (c) 2026 Kenny Daniel)
+# Only the theorem `IntegerMultBounds.MathlibTM2.statement` is used; see the module
+# `PrimeFinTM2/IntegerMultiplication` and the section "External dependency" of README.md.
+[[require]]
+name = "integer_mult_bounds"
+git = "https://github.com/platypii/integer-mult-bounds-lean.git"
+rev = "94b7e77e6710fe394b1a603a8f940f2f08928f45"
+
+[[lean_lib]]
+name = "PrimeFinTM2"
+moreLeanArgs = ["-M", "32768"]

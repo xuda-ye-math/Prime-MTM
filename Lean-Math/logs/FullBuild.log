@@ -1,0 +1,71 @@
+[2026-12-06 22:17:23] === Full build of Lean-Math ===
+[2026-12-06 22:17:23] command:   systemd-run --user --scope -p MemoryMax=48G -- lake --no-ansi build
+[2026-12-06 22:17:23] build folder .lake/build at the start: absent (every file of this library is compiled)
+[2026-12-06 22:17:23] toolchain: leanprover/lean4:v4.34.1
+[2026-12-06 22:17:23] lean:      Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+[2026-12-06 22:17:23] lake:      Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+[2026-12-06 22:17:23] host:      32 cores, 60 GB RAM
+[2026-12-06 22:17:23] dependency: mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 v4.34.1
+[2026-12-06 22:17:23] dependency: plausible 118aa17ee84656b8bd727fef7c458ee8c833385c main
+[2026-12-06 22:17:23] dependency: LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707 main
+[2026-12-06 22:17:23] dependency: importGraph e928b72544873815af278d38681b31c0293588e3 main
+[2026-12-06 22:17:23] dependency: proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5 main
+[2026-12-06 22:17:23] dependency: aesop 355695d523e41d0554926416cba2a2b3544fbbc9 master
+[2026-12-06 22:17:23] dependency: Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259 master
+[2026-12-06 22:17:23] dependency: batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2 main
+[2026-12-06 22:17:23] dependency: Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204 v4.34.0
+[2026-12-06 22:17:23] === Build output ===
+[2026-12-06 22:17:25] ✔ [3214/3225] Built PrimeMTM.LegendreSieve (1.4s)
+[2026-12-06 22:17:25] ✔ [3215/3225] Built PrimeMTM.BostanSchost (1.5s)
+[2026-12-06 22:17:25] ✔ [3216/3225] Built PrimeMTM.CarryDetection (1.6s)
+[2026-12-06 22:17:25] ✔ [3217/3225] Built PrimeMTM.SyndromeDecoding (1.5s)
+[2026-12-06 22:17:25] ✔ [3218/3225] Built PrimeMTM.DivisorMoments (1.7s)
+[2026-12-06 22:17:25] ✔ [3219/3225] Built PrimeMTM.AmortizedElimination (1.8s)
+[2026-12-06 22:17:26] ✔ [3220/3225] Built PrimeMTM.Moduli (2.1s)
+[2026-12-06 22:17:26] ✔ [3221/3225] Built PrimeMTM.BlockConvolution (2.1s)
+[2026-12-06 22:17:26] ✔ [3222/3225] Built PrimeMTM.MainTheorem (2.3s)
+[2026-12-06 22:17:42] ℹ [3223/3225] Built PrimeMTM.AxiomAudit (16s)
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 45 declarations of PrimeMTM.Moduli
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 27 declarations of PrimeMTM.DivisorMoments
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 20 declarations of PrimeMTM.CarryDetection
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 26 declarations of PrimeMTM.BostanSchost
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 39 declarations of PrimeMTM.BlockConvolution
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 26 declarations of PrimeMTM.LegendreSieve
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 25 declarations of PrimeMTM.SyndromeDecoding
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 28 declarations of PrimeMTM.AmortizedElimination
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit: 31 declarations of PrimeMTM.MainTheorem
+[2026-12-06 22:17:42] info: PrimeMTM/AxiomAudit.lean:22:0: Axiom audit passed for 267 declarations of PrimeMTM; axioms used: [propext, Classical.choice, Quot.sound]
+[2026-12-06 22:17:43] ✔ [3224/3225] Built PrimeMTM (838ms)
+[2026-12-06 22:17:43] Build completed successfully (3225 jobs).
+[2026-12-06 22:17:43] peak memory of the scope: 3844 MiB (limit 49152 MiB)
+[2026-12-06 22:17:43] === Files compiled in this run (completion time, artifact) ===
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/AmortizedElimination.olean
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/BostanSchost.olean
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/CarryDetection.olean
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/DivisorMoments.olean
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/LegendreSieve.olean
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/Moduli.olean
+[2026-12-06 22:17:43] 22:17:25 PrimeMTM/SyndromeDecoding.olean
+[2026-12-06 22:17:43] 22:17:26 PrimeMTM/BlockConvolution.olean
+[2026-12-06 22:17:43] 22:17:26 PrimeMTM/MainTheorem.olean
+[2026-12-06 22:17:43] 22:17:42 PrimeMTM/AxiomAudit.olean
+[2026-12-06 22:17:43] 22:17:43 PrimeMTM.olean
+[2026-12-06 22:17:43] === SHA-256 of the sources ===
+[2026-12-06 22:17:43] d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+[2026-12-06 22:17:43] 5719d79deafd63cebf96fb24fe2880ad7291d3e916263cb41ea99338b996ff79  lakefile.toml
+[2026-12-06 22:17:43] 8e577443255014a14e59827ce63e4ee4dbf89c02ef4d8e6575acfa878505557c  lake-manifest.json
+[2026-12-06 22:17:43] 921fac8a91c27cb40df92f27d4773a87ca2743f2873a0195f68c959a36e76a9f  ./PrimeMTM/AmortizedElimination.lean
+[2026-12-06 22:17:43] 597f76f64b8a1fa0ba665ad4e11e4a023e40b9fedb38e3ca69b50965fa5b607e  ./PrimeMTM/AxiomAudit.lean
+[2026-12-06 22:17:43] 01df409eeac688bd26ab5cdd706ad4b27e3154a87ec53198b298abf2a7708428  ./PrimeMTM/BlockConvolution.lean
+[2026-12-06 22:17:43] 9b447802bb959661c98ffc6afc19d996b9ff6a6ce299b09450b9cc3889ed2420  ./PrimeMTM/BostanSchost.lean
+[2026-12-06 22:17:43] 2e2258193da858403498bd36023613cb39e5fe8e0559d49107f7e4703f43f4e9  ./PrimeMTM/CarryDetection.lean
+[2026-12-06 22:17:43] f99c6869ecdcf41734379be523286cc2ffa84df657cee0a680d8d98d62916155  ./PrimeMTM/DivisorMoments.lean
+[2026-12-06 22:17:43] bc796a37c8e22972d3f3123938fcc4015ae31dc4a394d0ba175a9d812cb7a1e8  ./PrimeMTM.lean
+[2026-12-06 22:17:43] 4b73658d470ae95dce6b938f0b9659607c45c91715927522ac0646ffe4423916  ./PrimeMTM/LegendreSieve.lean
+[2026-12-06 22:17:43] d36dbe2bbc4ee557f52712305c29708601e9cedb2ca707755d9580cdc22f71b0  ./PrimeMTM/MainTheorem.lean
+[2026-12-06 22:17:43] 4a917e537f7b132590ef10afecd15a2ffe232b6526005b65691cc449c71c4199  ./PrimeMTM/Moduli.lean
+[2026-12-06 22:17:43] a55afc1e4d13c440582ba7baf3eb09aad798fe8d1121e0bdae573e0e1eb45d9b  ./PrimeMTM/SyndromeDecoding.lean
+[2026-12-06 22:17:43] === Summary ===
+[2026-12-06 22:17:43] exit code: 0
+[2026-12-06 22:17:43] duration:  20 s
+[2026-12-06 22:17:43] RESULT: BUILD SUCCESS (Lean-Math)
