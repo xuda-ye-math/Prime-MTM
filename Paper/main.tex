@@ -62,7 +62,7 @@ Writing all primes $p \Le N$ in binary requires $\Theta(N)$ bits, imposing an $\
   \text{time } \Theta(N) \text{ bit operations}, \qquad
   \text{space } o\biggl(\frac{N}{\log N}\biggr) \text{ bits.}
 \end{equation*}
-The algorithm evaluates Harvey's quadratic-form generating functions via the sub-$n \log n$ integer multiplication algorithm of OpenAI. With gap-encoded output, the same framework achieves strictly sublinear bit time in $O(N \log\log N / \log N)$ bits of working space.
+The algorithm evaluates Harvey's quadratic-form generating functions via the sub-$n \log n$ integer multiplication algorithm of OpenAI. With gap-encoded output, the same framework achieves strictly sublinear bit time in $O(N \log\log N / \log N)$ bits of working space. All main results have been formally verified in Lean~4 using Mathlib's finite multi-stack Turing machine model.
 
 \medskip
 \noindent\textbf{Keywords:} prime enumeration, multitape Turing machine, integer multiplication, complexity.
@@ -160,20 +160,33 @@ Eliminating the $\rho(W_1)$ loop in Stage~2 also meets a structural obstruction:
 
 \begin{remark}
 \label{rem:word-ram}
-In the uniform word-RAM model with word length $w = \Theta(\log N)$ supporting constant-time word memory access, arithmetic, and bitwise operations, outputting all $\pi(N) \sim N / \log N$ primes up to $N$ in one word per prime requires $\Omega(N / \log N)$ word operations by the prime number theorem \citep{montgomery2007multiplicative}. Theorem~\ref{thm:linear} matches this bound deterministically in $\Theta(N / \log N)$ word operations via block-table simulation. Let $M$ be the fixed MTM of Theorem~\ref{thm:linear} with $k$ tapes, state set $Q$, and alphabet $\Sigma$ as in Definition~\ref{def:mtm}, and set $b := \lfloor (\log_2 N) / (6 k \log_2 |\Sigma|) \rfloor = \Theta(\log N)$. Store each tape as an array of $b$-symbol blocks packed into single machine words, initializing visited blocks on demand. In $b$ consecutive steps, each tape head moves by at most $b$ cells and stays within the three-block window centered at its current block. Precomputing the $b$-step transition table over all $|Q| b^k |\Sigma|^{3 k b} = N^{1/2 + o(1)}$ local configurations takes $N^{1/2 + o(1)} = o(N / \log N)$ word operations, after which simulating $M$'s $\Theta(N)$ bit steps requires $O(N / b) = O(N / \log N)$ table lookups. Scanning the simulated binary output tape in $b$-symbol blocks with an $|\Sigma|^b$-entry parsing table (precomputed in $O(b |\Sigma|^b) = N^{1/(6 k) + o(1)}$ word operations) then unpacks all $\pi(N)$ primes into individual machine words in $O(N / \log N)$ word operations. Equivalently, simulating Theorem~\ref{thm:gap} produces the packed gap stream in $o(N / \log N)$ word operations, and decoding the gaps adds $\Theta(N / \log N)$ word operations. Thus deterministic prime enumeration achieves asymptotically optimal $\Theta(N / \log N)$ time in the word-RAM model as well.
+In the uniform word-RAM model with word length $w = \Theta(\log N)$, listing all $\pi(N) \sim N / \log N$ primes up to $N$ in one word per prime requires $\Omega(N / \log N)$ word operations by the prime number theorem \citep{montgomery2007multiplicative}. Block-table simulation packs $b = \Theta(\log N)$ tape symbols per word and precomputes the $b$-step transition table over three-block windows in $N^{1/2 + o(1)}$ word operations; simulating Theorem~\ref{thm:linear} then takes $O(N / b) = O(N / \log N)$ lookups, and a parsing table unpacks the binary output into words in $O(N / \log N)$ word operations. Equivalently, simulating Theorem~\ref{thm:gap} produces the packed gap stream in $o(N / \log N)$ word operations before decoding in $\Theta(N / \log N)$ word operations.
+
+Independently, \citet{chen2026enumerating} constructed a deterministic word-RAM algorithm enumerating all primes $p \Le N$ in $\Theta(N / \log N)$ word operations.\footnote{An earlier informal version of this method appeared at \url{https://www.luogu.com.cn/article/wx9ugfn1}.} Both approaches combine Harvey's parity identity with exact prime-count certification at block boundaries, but the two routes differ in model requirements and algorithmic structure. The word-RAM construction of \citet{chen2026enumerating} relies on constant-time random access for online forward removal of odd-square multiples $a^2 p$, table-based syndrome decoding, and word-packed formal $\F_2$ convolution circuits of size $O(L (\log L)^{5/8})$ for length-$L$ convolutions; because random access incurs logarithmic overhead on sequential tapes, it does not yield an $O(N)$-bit-time MTM algorithm. By contrast, our MTM route eliminates random access entirely, reducing binary convolutions to integer multiplication over $\Z$ via quartic extension fields and exact digit-sum carry detection, decoding syndromes without lookup tables, and removing odd-square multiples via sequential amortized tape scans and self-recursive segmentation. This yields $\Theta(N)$ bit time with $o(N / \log N)$ bits of working space on an MTM (Theorem~\ref{thm:linear}), strictly sublinear bit time with gap-encoded output (Theorem~\ref{thm:gap}), and optimal $\Theta(N / \log N)$ word-RAM time by simulation.
 \end{remark}
 
-Table~\ref{tab:comparison} lists the computational models, determinism, and bit-time bounds of prior prime-enumeration algorithms alongside Theorems~\ref{thm:linear} and~\ref{thm:gap}.
+Table~\ref{tab:comparison} lists the computational models, determinism, and time bounds of prior prime-enumeration algorithms alongside Theorems~\ref{thm:linear} and~\ref{thm:gap} and Remark~\ref{rem:word-ram}.
 
 \begin{table}[!htb]
 \centering
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Algorithm} & \textbf{Model} & \textbf{Det.} & \textbf{Bit-time bound} \\
+\textbf{Algorithm} & \textbf{Model} & \textbf{Det.} & \textbf{Time bound} \\
 \midrule
+\multicolumn{4}{@{}l}{$\blacktriangleright$ \textit{Logarithmic-cost RAM (bit operations)}} \\
 Wheel sieve \citep{pritchard1981sublinear,pritchard1983fast} & log-cost RAM & Yes & $O(N \log N / \log\log N)$ \\
 Quadratic-form sieve \citep{atkin2004prime} & log-cost RAM & Yes & $O(N \log N / \log\log N)$ \\
+\midrule
+\multicolumn{4}{@{}l}{$\blacktriangleright$ \textit{Word RAM, $w = \Theta(\log N)$ (word operations)}} \\
+Wheel sieve \citep{pritchard1981sublinear,pritchard1983fast} & word RAM & Yes & $O(N / \log\log N)$ \\
+Quadratic-form sieve \citep{atkin2004prime} & word RAM & Yes & $O(N / \log\log N)$ \\
+Deterministic sieve \citep{harvey2026primes} & word RAM & Yes & $(N / (\log N)^{1/2}) (\log\log N)^{1 + o(1)}$ \\
+Las Vegas sieve \citep{harvey2026primes} & word RAM & No & $(N / \log N) (\log\log N)^{2 + o(1)}$ (expected) \\
+Packed-syndrome sieve \citep{chen2026enumerating} & word RAM & Yes & $\Theta(N / \log N)$ \\
+Remark~\ref{rem:word-ram} (from Theorem~\ref{thm:linear}) & word RAM & Yes & $\Theta(N / \log N)$ \\
+\midrule
+\multicolumn{4}{@{}l}{$\blacktriangleright$ \textit{Multitape Turing machine (bit operations)}} \\
 Eratosthenes \citep{schonhage1994fast} & MTM & Yes & $O(N (\log N)^2 \log\log N)$ \\
 Block-sorting sieve \citep{farachcolton2015complexity} & MTM & Yes & $O(N (\log N)^2 / \log\log N)$ \\
 Multi-pass sieve \citep{sergeev2016complexity} & MTM & Yes & $O(N \log N)$ \\
@@ -184,7 +197,7 @@ Theorem~\ref{thm:linear} (binary output) & MTM & Yes & $\Theta(N)$ \\
 Theorem~\ref{thm:gap} (gap output) & MTM & Yes & $O\biggl(N \exp\biggl(-\bigl(\log 2 - o(1)\bigr) \dfrac{\log\log N}{\log\log\log N}\biggr)\biggr)$ \\
 \bottomrule
 \end{tabular}
-\caption{Prime-enumeration algorithms up to $N$, listing computational model, determinism, and worst-case bit-time bound (expected for the Las Vegas entry and conditional for the heuristic entry). RAM bit times reflect the logarithmic-cost RAM model at $O(\log N)$ bit operations per $O(\log N)$-bit integer operation.}
+\caption{Prime-enumeration algorithms up to $N$, listing computational model, determinism, and worst-case time bound (expected for Las Vegas entries and conditional for the heuristic entry). Entries for the logarithmic-cost RAM and MTM models count bit operations, with RAM bit times taken at $O(\log N)$ bit operations per $O(\log N)$-bit integer operation; entries for the word-RAM model count $\Theta(\log N)$-bit word operations.}
 \label{tab:comparison}
 \end{table}
 
